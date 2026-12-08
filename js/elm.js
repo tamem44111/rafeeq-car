@@ -8,9 +8,11 @@ import { parseDtcBytes } from './dtc.js';
 const hex2 = (n) => n.toString(16).toUpperCase().padStart(2, '0');
 
 export class Elm {
-  constructor(link, { timeoutMs = 2000 } = {}) {
+  constructor(link, { timeoutMs = 2000, settleMs = 500 } = {}) {
     this.link = link;
     this.timeoutMs = timeoutMs;
+    this.settleMs = settleMs; // after a timeout, wait this long so a late answer is not taken for the next one
+    this.settle = 0;
     this.buffer = '';
     this.pending = null;
     this.queue = Promise.resolve();
@@ -21,6 +23,7 @@ export class Elm {
   }
 
   onData(chunk) {
+    if (!this.pending) { this.buffer = ''; return; } // nobody asked: a late or stray answer
     this.buffer += chunk;
     const end = this.buffer.indexOf('>');
     if (end < 0 || !this.pending) return;
@@ -33,20 +36,36 @@ export class Elm {
 
   /** Sends one command after the ones before it finish. Resolves with the raw answer up to '>'. */
   send(cmd, timeoutMs = this.timeoutMs) {
-    const run = () => new Promise((resolve, reject) => {
-      this.buffer = '';
-      const timer = setTimeout(() => { this.pending = null; reject(new Error('TIMEOUT')); }, timeoutMs);
-      this.pending = (raw) => { clearTimeout(timer); resolve(raw); };
-      this.link.write(cmd).catch((e) => { clearTimeout(timer); this.pending = null; reject(e); });
-    });
+    const run = async () => {
+      if (this.settle) {
+        const ms = this.settle;
+        this.settle = 0;
+        await new Promise((r) => setTimeout(r, ms));
+      }
+      return this.ask(cmd, timeoutMs);
+    };
     const result = this.queue.then(run, run);
     this.queue = result.catch(() => {});
     return result;
   }
 
+  ask(cmd, timeoutMs) {
+    return new Promise((resolve, reject) => {
+      this.buffer = '';
+      const timer = setTimeout(() => { this.pending = null; this.settle = this.settleMs; reject(new Error('TIMEOUT')); }, timeoutMs);
+      this.pending = (raw) => { clearTimeout(timer); resolve(raw); };
+      this.link.write(cmd).catch((e) => { clearTimeout(timer); this.pending = null; reject(e); });
+    });
+  }
+
   async init() {
-    for (const [cmd, ms] of [['ATZ', 5000], ['ATE0'], ['ATL0'], ['ATS0'], ['ATH0'], ['ATAT1'], ['ATSP0']]) {
-      await this.send(cmd, ms);
+    // The plug itself answers these, car or no car: no answer means the plug is stuck.
+    try {
+      for (const [cmd, ms] of [['ATZ', this.timeoutMs * 2.5], ['ATE0'], ['ATL0'], ['ATS0'], ['ATH0'], ['ATAT1'], ['ATSP0']]) {
+        await this.send(cmd, ms);
+      }
+    } catch (e) {
+      throw new Error(e && e.message === 'TIMEOUT' ? 'PLUG_SILENT' : (e && e.message) || String(e));
     }
     const first = cleanResponse(await this.send('0100', 10000));
     if (!first.ok) throw new Error(first.error);
@@ -74,15 +93,25 @@ export class Elm {
     return atrvVolts(await this.send('ATRV'));
   }
 
+  /**
+   * Stored and pending codes. Throws unless every answer is clean, so a failed read never
+   * shows as "no fault codes" (the screen keeps the last good list instead).
+   */
   async dtcs() {
     const status = await this.pid(0x01);
-    const codes = async (cmd) => {
+    if (!status) throw new Error('NO_STATUS');
+    const codes = async (cmd, mode) => {
       const r = cleanResponse(await this.send(cmd, 5000));
-      return r.ok ? parseDtcBytes(r.bytes, this.isCan) : [];
+      if (!r.ok) {
+        if (r.error === 'NO_DATA') return [];
+        throw new Error(r.error);
+      }
+      if (r.bytes[0] !== mode) throw new Error('BAD_DATA');
+      return parseDtcBytes(r.bytes, this.isCan);
     };
-    const stored = await codes('03');
-    const pending = await codes('07');
-    return { stored, pending, milOn: status ? status.milOn : false };
+    const stored = await codes('03', 0x43);
+    const pending = await codes('07', 0x47);
+    return { stored, pending, milOn: status.milOn };
   }
 
   /** Mode 04. The screen only offers it while stopped, after a confirm. */

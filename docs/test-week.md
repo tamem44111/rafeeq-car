@@ -29,7 +29,9 @@ Open `https://tamem44111.github.io/rafeeq-car/` in Bluefy and bookmark it.
 | S5 | Settings → Destinations: add Home (press and hold the place in Google Maps, copy the numbers, paste) | A Home button appears at the bottom | |
 | S6 | Tap Home; come back to Bluefy | Maps opens with the route; Rafeeq reconnects by itself | |
 | S7 | Press and hold Home | Choice of Google Maps or Waze; the choice is kept | |
-| S8 | Only if the service sheet shows **Send km to AutoCare**: tap it, save the file, then in AutoCare: Restore a backup → pick the file → **Add to what is here** | AutoCare shows the new reading. **Never tap "Replace everything"** with this file: it would empty AutoCare | |
+| S8 | Only if the service sheet shows **Send km to AutoCare**: tap it, save the file, then in AutoCare: Restore a backup → pick the file → **Add to what is here** | AutoCare shows the new reading (for this file it offers no other button) | |
+| S9 | Engine off, plug still in, Rafeeq open | Within about 10 s the status says "Turn the ignition on"; start the engine and it carries on by itself | |
+| S10 | While it says "Turn the ignition on", tap **Stop** | The Connect button comes back | |
 
 ## Part 2. Every drive, 7 days
 
@@ -51,10 +53,13 @@ Note any morning the car was slow to start: ______
 ## Part 3. Alert test (once, parked, a quiet empty spot)
 
 1. Parked: Settings → Speed alert above → **1** → Save.
-2. Roll forward a few metres.
-3. Expected: a beep, then the voice says "خفف السرعة", and the banner shows.
-   Result: ______
-4. Stop. Settings → Speed alert above → **120** → Save. Check it reads 120: ______
+2. Turn the ring/silent switch to **silent** (orange showing), volume up.
+3. Roll forward a few metres.
+4. Expected: a beep, then the recorded voice says "خفّف السرعة", and the banner shows.
+   Heard with the silent switch on? ______
+5. Only if not heard: switch silent off, close and reopen Rafeeq, Connect, roll again.
+   Heard now? ______
+6. Stop. Settings → Speed alert above → **120** → Save. Check it reads 120: ______
 
 ## Part 4. Known limits (no need to report these)
 
@@ -63,7 +68,9 @@ Note any morning the car was slow to start: ______
 - A 2013 Taurus probably does not report its odometer, so "Send km to AutoCare" will
   likely never appear. That is expected.
 - Rafeeq shows the services from the last AutoCare file you loaded; km left are as of
-  that file, days left count down by themselves.
+  that file, days left count down by themselves. Picking an older file changes nothing.
+- If the plug drops while driving, settings stay locked for 2 minutes in case the car is
+  still moving.
 
 ## Part 5. After the week
 

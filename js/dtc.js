@@ -17,6 +17,7 @@ export function decodeDtc(b1, b2) {
  */
 export function parseDtcBytes(bytes, isCan) {
   const mode = bytes[0];
+  if (mode !== 0x43 && mode !== 0x47) return [];
   const pairs = [];
   let i = 0;
   while (i < bytes.length && bytes[i] === mode) {

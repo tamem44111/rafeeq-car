@@ -57,3 +57,7 @@ test('every table entry is complete', () => {
     assert.ok(!/^[A-Za-z]/.test(e.ar.title) && !/^[A-Za-z]/.test(e.ar.advice), `${code}: Arabic text starts with a Latin letter`);
   }
 });
+
+test('parseDtcBytes ignores an answer that is not mode 03 or 07', () => {
+  assert.deepEqual(parseDtcBytes([0x41, 0x01, 0x81, 0x07, 0xE5, 0x00], true), []);
+});

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { summarize, odometerFile, daysUntil } from '../js/autocare.js';
+import { summarize, odometerFile, daysUntil, isOlder, rankUpcoming, validSummary } from '../js/autocare.js';
 
 const sample = () => JSON.parse(readFileSync(new URL('./fixtures/autocare-sample.json', import.meta.url), 'utf8'));
 
@@ -67,4 +67,38 @@ test('daysUntil: whole days between two dates, negative when past', () => {
   assert.equal(daysUntil('2026-12-21', '2026-12-21'), 0);
   assert.equal(daysUntil('2026-12-21', '2026-12-18'), -3);
   assert.equal(daysUntil('2026-12-21', null), null);
+});
+
+test('isOlder: an older AutoCare file does not replace a newer one', () => {
+  assert.equal(isOlder({ fileDate: '2026-11-01' }, { fileDate: '2026-12-20' }), true);
+  assert.equal(isOlder({ fileDate: '2026-12-21' }, { fileDate: '2026-12-20' }), false);
+  assert.equal(isOlder({ fileDate: '2026-11-01' }, null), false);
+  assert.equal(isOlder({ fileDate: null }, { fileDate: '2026-12-20' }), false);
+});
+
+test('summarize reads numbers and dates the way AutoCare means them', () => {
+  const b = sample();
+  b.exportedAt = '2026-12-19T22:30:00.000Z'; // 01:30 on the 20th in Riyadh
+  b.cars[0].mileage = '100000.5';
+  b.reminders = [{ carId: 'c1', type: 'Battery', dueDate: '2027-01-10', dueMileage: '0', completed: false, id: 'z' }];
+  const s = summarize(b, '2026-12-21');
+  assert.equal(s.fileDate, '2026-12-20');
+  assert.equal(s.mileage, 100001);
+  assert.deepEqual(s.upcoming[0], { type: 'Battery', dueMileage: null, dueDate: '2027-01-10', kmLeft: null, daysLeft: 20 });
+});
+
+test('rankUpcoming puts the soonest first as days pass', () => {
+  const items = [{ type: 'A', kmLeft: 3000, daysLeft: null }, { type: 'B', kmLeft: null, daysLeft: 30 }];
+  assert.deepEqual(rankUpcoming(items).map((u) => u.type), ['B', 'A']);
+});
+
+test('validSummary keeps a good summary and drops anything else', () => {
+  const good = summarize(sample(), '2026-12-21');
+  assert.deepEqual(validSummary(JSON.parse(JSON.stringify(good))), good);
+  assert.equal(validSummary(null), null);
+  assert.equal(validSummary('x'), null);
+  assert.equal(validSummary({ ...good, upcoming: 'x' }), null);
+  assert.equal(validSummary({ ...good, mileage: '1e9' }), null);
+  assert.equal(validSummary({ ...good, upcoming: [{ type: 5 }] }), null);
+  assert.equal(validSummary({ ...good, fileDate: '<img>' }), null);
 });

@@ -54,6 +54,7 @@ async function open(device) {
         else await writeCh.writeValue(part);
       }
     },
+    get connected() { return !!device.gatt.connected; },
     onData(cb) { dataListeners.push(cb); },
     onDisconnect(cb) { dropListeners.push(cb); },
     close() {

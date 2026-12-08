@@ -33,6 +33,6 @@ export function supportedFromBitmap(base, data) {
 
 /** "14.2V" → 14.2; null if there is no voltage in the answer. */
 export function atrvVolts(raw) {
-  const m = String(raw).match(/(\d{1,2}(?:\.\d+)?)\s*V/i);
+  const m = String(raw).match(/^\s*(\d{1,2}(?:\.\d+)?)\s*V\s*$/im);
   return m ? Number(m[1]) : null;
 }

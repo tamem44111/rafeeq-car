@@ -74,3 +74,59 @@ test('volts from ATRV', async () => {
   const elm = new Elm(new FakeLink({ ATRV: '14.2V\r\r>' }));
   assert.equal(await elm.volts(), 14.2);
 });
+
+const STATUS = '41 01 81 07 E5 00\r\r>'; // light on, codes present
+
+test('a failed code read is an error, not "no codes"', async () => {
+  const elm = new Elm(new FakeLink({ '0101': STATUS, '03': 'CAN ERROR\r\r>', '07': 'STOPPED\r\r>' }));
+  await assert.rejects(elm.dtcs());
+});
+
+test('NO DATA for codes means none', async () => {
+  const elm = new Elm(new FakeLink({ '0101': STATUS, '03': 'NO DATA\r\r>', '07': 'NO DATA\r\r>' }));
+  assert.deepEqual(await elm.dtcs(), { stored: [], pending: [], milOn: true });
+});
+
+test('no status answer, no code list', async () => {
+  const elm = new Elm(new FakeLink({ '0101': 'NO DATA\r\r>', '03': '43 00\r\r>', '07': '47 00\r\r>' }));
+  await assert.rejects(elm.dtcs());
+});
+
+test('a codes answer with the wrong mode byte is an error', async () => {
+  const elm = new Elm(new FakeLink({ '0101': STATUS, '03': '41 01 81 07 E5 00\r\r>', '07': '47 00\r\r>' }));
+  await assert.rejects(elm.dtcs());
+});
+
+/** A link whose answers come after a set delay, to make an answer arrive late. */
+class TimedLink {
+  constructor(script) { this.script = script; this.l = []; this.written = []; }
+  onData(cb) { this.l.push(cb); }
+  onDisconnect() {}
+  close() {}
+  async write(t) {
+    this.written.push(t);
+    const a = this.script[t];
+    if (!a) return;
+    setTimeout(() => this.l.forEach((cb) => cb(a[1])), a[0]);
+  }
+}
+
+test('a late answer after a timeout is not taken for the next command', async () => {
+  const link = new TimedLink({ '0146': [55, '41 46 40\r\r>'], '0101': [20, STATUS], '03': [20, '43 00\r\r>'], '07': [20, '47 00\r\r>'] });
+  const elm = new Elm(link, { timeoutMs: 50, settleMs: 100 });
+  const late = elm.pid(0x46).catch((e) => e.message);
+  const codes = await elm.dtcs();
+  assert.equal(await late, 'TIMEOUT');
+  assert.deepEqual(codes, { stored: [], pending: [], milOn: true });
+});
+
+test('text with no command waiting is dropped', () => {
+  const elm = new Elm(new FakeLink());
+  elm.onData('41 0D 3C\r\r>');
+  assert.equal(elm.buffer, '');
+});
+
+test('a plug that says nothing at all is told apart from a car that is off', async () => {
+  const elm = new Elm(new FakeLink({}), { timeoutMs: 20, settleMs: 1 });
+  await assert.rejects(elm.init(), /PLUG_SILENT/);
+});

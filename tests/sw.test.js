@@ -27,3 +27,7 @@ test('manifest.json is valid and landscape', () => {
   assert.equal(m.orientation, 'landscape');
   assert.equal(m.start_url, './');
 });
+
+test('the offline copy is fetched past any web cache', () => {
+  assert.match(readSw().text, /'\?v=' \+ CACHE/);
+});

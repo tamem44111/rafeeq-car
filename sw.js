@@ -1,9 +1,23 @@
 // Offline copy of the app, so it opens with no signal. Cache first; the cache name is a
 // hash of the files (tools/sw-version.mjs), so a new version replaces the old one whole.
 // The keep-awake video is left to the network: Safari plays video only with range requests.
-const CACHE = 'rafeeq-40855af3c7';
+const CACHE = 'rafeeq-8119178bdd';
 const FILES = [
   './',
+  'audio/ar/BATTERY_WEAK.mp3',
+  'audio/ar/CHARGING.mp3',
+  'audio/ar/COOLANT_HIGH.mp3',
+  'audio/ar/FUEL_LOW.mp3',
+  'audio/ar/MIL_ON.mp3',
+  'audio/ar/NEW_DTC.mp3',
+  'audio/ar/SPEEDING.mp3',
+  'audio/en/BATTERY_WEAK.mp3',
+  'audio/en/CHARGING.mp3',
+  'audio/en/COOLANT_HIGH.mp3',
+  'audio/en/FUEL_LOW.mp3',
+  'audio/en/MIL_ON.mp3',
+  'audio/en/NEW_DTC.mp3',
+  'audio/en/SPEEDING.mp3',
   'index.html',
   'manifest.json',
   'css/app.css',
@@ -29,7 +43,14 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  // '?v=' + CACHE gets past any web cache in between; each answer is kept under its plain path.
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => Promise.all(FILES.map((f) => fetch(new Request(f + '?v=' + CACHE, { cache: 'reload' }))
+      .then((res) => {
+        if (!res.ok) throw new Error(f + ' ' + res.status);
+        return c.put(f, res);
+      }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

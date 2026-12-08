@@ -51,3 +51,23 @@ test('one failed reading does not stop the others', async () => {
   assert.equal(readings.rpm, 1500);
   assert.deepEqual(errors, ['TIMEOUT']);
 });
+
+test('a car that stops answering is reported once, and polling stops', async () => {
+  let silent = 0;
+  const elm = { async pid() { return null; }, async volts() { return null; }, async dtcs() { throw new Error('NO_DATA'); } };
+  const poller = new Poller(elm, { fast: [0x0D, 0x0C], slow: [], useAtrv: false }, { onSilent: () => silent++, fastMs: 2 });
+  poller.start();
+  await new Promise((r) => setTimeout(r, 60));
+  assert.equal(silent, 1);
+  assert.equal(poller.running, false);
+});
+
+test('while speed and rpm are silent, the slower reads wait', async () => {
+  const asked = [];
+  const elm = { async pid(p) { asked.push(p); return null; }, async volts() { asked.push('ATRV'); return null; }, async dtcs() { asked.push('03'); return null; } };
+  const poller = new Poller(elm, { fast: [0x0D, 0x0C], slow: [0x05], useAtrv: true }, { fastMs: 2 });
+  poller.start();
+  await new Promise((r) => setTimeout(r, 60));
+  poller.stop();
+  assert.deepEqual([...new Set(asked)], [0x0D, 0x0C]);
+});

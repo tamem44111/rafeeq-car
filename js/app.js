@@ -4,7 +4,7 @@
 import { connect, reconnect } from './ble.js';
 import { Elm } from './elm.js';
 import { planPolling, Poller } from './poller.js';
-import { evaluate, isMoving, DEFAULT_SETTINGS } from './alerts.js';
+import { evaluate, isMoving, isStopped, isStale, DEFAULT_SETTINGS } from './alerts.js';
 import { explain } from './dtc.js';
 import * as sound from './sound.js';
 import { keepAwake } from './wake.js';
@@ -15,7 +15,7 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 const DEMO = new URLSearchParams(location.search).has('demo');
 const BACKOFF = [1000, 2000, 5000, 10000]; // then every 10 s
-const STALE_MS = 5000;
+const RECONNECT_WAIT_MS = 20000; // a reconnect that hangs longer is tried again
 const LEVEL = { COOLANT_HIGH: 3, CHARGING: 2, BATTERY_WEAK: 2, FUEL_LOW: 1, SPEEDING: 2, MIL_ON: 2 };
 const SLOW_KEYS = { 0x05: 'coolant', 0x42: 'volts', 0x2F: 'fuel', 0x5C: 'oil', 0x46: 'ambient' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -28,6 +28,7 @@ export const app = {
   status: 'idle',
   hint: '',
   device: null,
+  link: null,
   elm: null,
   poller: null,
   plan: null,
@@ -39,6 +40,7 @@ export const app = {
 
 export const tr = (key, vars) => t(key, app.lang, vars);
 export const moving = () => isMoving(app.readings, Date.now(), app.status === 'connected');
+const stopped = () => isStopped(app.readings, Date.now());
 
 // ---------- connection ----------
 
@@ -71,9 +73,15 @@ function errorText(e) {
 async function startSession(link) {
   const id = ++app.session;
   stopPolling();
+  app.link = link;
   link.onDisconnect(() => { if (id === app.session) onDrop(); });
-  const elm = new Elm(link);
-  setStatus('connecting', '');
+  await waitForCar(new Elm(link), link, id, 'connecting');
+}
+
+/** Sets the plug up, trying again until the car answers (ignition off: no answer), then polls. */
+async function waitForCar(elm, link, id, status) {
+  app.elm = null;
+  setStatus(status, '');
   for (let attempt = 0; ; attempt++) {
     try {
       const info = await elm.init();
@@ -82,33 +90,65 @@ async function startSession(link) {
       app.plan = planPolling(info.supported);
       app.supported = info.supported;
       break;
-    } catch {
+    } catch (e) {
       if (id !== app.session) return;
-      setStatus('waitingCar', '');                 // plug answers but the car doesn't: ignition off
+      if (link.connected === false) { onDrop(); return; } // the plug went without saying so
+      setStatus('waitingCar', tr(e && e.message === 'PLUG_SILENT' ? 'plugSilent' : 'waitingHint'));
       await sleep(BACKOFF[Math.min(attempt, BACKOFF.length - 1)]);
       if (id !== app.session) return;
     }
   }
-  app.poller = new Poller(elm, app.plan, { onReading, onDtcs });
+  app.poller = new Poller(elm, app.plan, {
+    onReading,
+    onDtcs,
+    // speed and rpm stopped answering: engine off, or the plug lost the car
+    onSilent: () => { if (id === app.session) waitForCar(elm, link, id, 'waitingCar'); },
+  });
   app.poller.start();
   setStatus(link.demo ? 'demo' : 'connected', '');
 }
 
 function onDrop() {
   const id = ++app.session;
-  stopPolling();
-  setStatus('reconnecting', '');
+  closeLink();
+  setStatus('reconnecting', tr('reconnectHint'));
   const attempt = async (n) => {
     if (id !== app.session) return;
     try {
-      const link = await reconnect(app.device);
+      const link = await withTimeout(reconnect(app.device), RECONNECT_WAIT_MS);
       if (id !== app.session) { link.close(); return; }
       await startSession(link);
     } catch {
+      if (id !== app.session) return;
       setTimeout(() => attempt(n + 1), BACKOFF[Math.min(n + 1, BACKOFF.length - 1)]);
     }
   };
   setTimeout(() => attempt(0), BACKOFF[0]);
+}
+
+/** The Stop button: gives up on this plug, so Connect can pick it (or another) again. */
+function stopSession() {
+  ++app.session;
+  closeLink();
+  setStatus('idle', '');
+}
+
+function closeLink() {
+  const old = app.link;
+  app.link = null;
+  stopPolling();
+  try { if (old) old.close(); } catch { /* already gone */ }
+}
+
+/** A link that opens late (after the wait) is closed, not left half open. */
+function withTimeout(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error('TIMEOUT'));
+      promise.then((link) => { try { link.close(); } catch { /* ignore */ } }, () => {});
+    }, ms);
+    promise.then((v) => { clearTimeout(timer); resolve(v); }, (e) => { clearTimeout(timer); reject(e); });
+  });
 }
 
 function stopPolling() {
@@ -156,7 +196,7 @@ function announce(alert) {
   }
   showBanner(text, code, level);
   sound.beep(level);
-  setTimeout(() => sound.say(text, app.lang), 700);
+  setTimeout(() => sound.play(alert.id, app.lang, text), 700);
 }
 
 let bannerTimer = null, bannerLevel = 0;
@@ -206,8 +246,11 @@ export function render() {
   const live = app.status === 'connected' || app.status === 'demo';
   $('.status').className = `status ${app.status}`;
   $('#statusText').textContent = tr(app.status);
-  $('#connectBox').hidden = live || app.status === 'reconnecting' || app.status === 'waitingCar';
+  const busy = app.status === 'reconnecting' || app.status === 'waitingCar' || (app.status === 'connecting' && !!app.link);
+  $('#connectBox').hidden = live;
+  $('#connectBtn').hidden = busy;
   $('#connectBtn').disabled = app.status === 'connecting';
+  $('#stopBtn').hidden = !busy;
   $('#connectHint').textContent = app.hint;
 
   const shown = new Set(['speed', 'rpm', 'volts']);
@@ -217,11 +260,13 @@ export function render() {
     const r = app.readings[key];
     el.hidden = !!app.plan && !shown.has(key);
     el.querySelector('.num').textContent = r ? FORMAT[key](r.value) : '—';
-    el.classList.toggle('stale', !r || now - r.atMs > STALE_MS);
+    el.classList.toggle('stale', !r || isStale(key, r.atMs, now));
   });
 
   renderCodesLine();
-  app.hooks.forEach((fn) => fn(now));
+  for (const fn of app.hooks) {
+    try { fn(now); } catch (e) { console.error(e); } // one broken part never stops the screen
+  }
   if ($('#settingsDlg').open) lockSettings();
   if ($('#codesDlg').open) renderClearButton();
 }
@@ -269,14 +314,14 @@ function openCodes() {
 }
 
 function renderClearButton() {
-  const stopped = !moving() && !!app.elm;
-  $('#clearBtn').hidden = !stopped;
-  if (!stopped) { $('#clearConfirm').hidden = true; $('#clearNote').textContent = tr('stopToClear'); }
+  const can = stopped() && !!app.elm;
+  $('#clearBtn').hidden = !can;
+  if (!can) { $('#clearConfirm').hidden = true; $('#clearNote').textContent = tr('stopToClear'); }
 }
 
 async function clearCodes() {
   $('#clearConfirm').hidden = true;
-  if (moving() || !app.elm) return;
+  if (!stopped() || !app.elm) return;
   let ok = false;
   try { ok = await app.elm.clearDtcs(); } catch { ok = false; }
   $('#clearNote').textContent = ok ? tr('cleared') : tr('clearFailed');
@@ -344,7 +389,8 @@ function start() {
   $('#connectBtn').addEventListener('click', onConnectTap);
   $('#codesBtn').addEventListener('click', openCodes);
   $('#settingsBtn').addEventListener('click', openSettings);
-  $('#clearBtn').addEventListener('click', () => { if (!moving()) $('#clearConfirm').hidden = false; });
+  $('#clearBtn').addEventListener('click', () => { if (stopped()) $('#clearConfirm').hidden = false; });
+  $('#stopBtn').addEventListener('click', stopSession);
   $('#clearYes').addEventListener('click', clearCodes);
   $('#clearNo').addEventListener('click', () => { $('#clearConfirm').hidden = true; });
   $('#saveSettings').addEventListener('click', saveSettings);

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluate, isMoving, DEFAULT_SETTINGS } from '../js/alerts.js';
+import { evaluate, isMoving, isStopped, isStale, DEFAULT_SETTINGS } from '../js/alerts.js';
 
 /** Runs a list of [ms, readings] steps and returns the alert ids fired at each step. */
 function run(steps) {
@@ -21,9 +21,11 @@ test('coolantHysteresis', () => {
 });
 
 test('chargingNeeds30s', () => {
-  const r = run([[0, { rpm: 800, volts: 12.8 }], [29000, { rpm: 800, volts: 12.8 }], [30000, { rpm: 800, volts: 12.8 }],
-    [31000, { rpm: 800, volts: 13.5 }], [32000, { rpm: 800, volts: 12.8 }], [62000, { rpm: 800, volts: 12.8 }]]);
-  assert.deepEqual(r, [[], [], ['CHARGING'], [], [], ['CHARGING']]);
+  // volts is read every 10 s
+  const low = { rpm: 800, volts: 12.8 };
+  const r = run([[0, low], [10000, low], [20000, low], [29000, low], [30000, low],
+    [31000, { rpm: 800, volts: 13.5 }], [32000, low], [42000, low], [52000, low], [62000, low]]);
+  assert.deepEqual(r, [[], [], [], [], ['CHARGING'], [], [], [], [], ['CHARGING']]);
 });
 
 test('batteryWeakEngineOff', () => {
@@ -53,8 +55,14 @@ test('milOn fires once when the light comes on', () => {
 });
 
 test('staleReadingsNeverAlert', () => {
-  const r = evaluate(null, { coolant: { value: 120, atMs: 0 } }, DEFAULT_SETTINGS, 11000);
+  // speed is read every second, coolant every 10 s: each has its own limit
+  const r = evaluate(null, { coolant: { value: 120, atMs: 0 }, speed: { value: 200, atMs: 10000 } }, DEFAULT_SETTINGS, 21000);
   assert.deepEqual(r.fired, []);
+});
+
+test('a slow reading between two polls still counts', () => {
+  const r = evaluate(null, { coolant: { value: 120, atMs: 0 } }, DEFAULT_SETTINGS, 12000);
+  assert.deepEqual(r.fired.map((a) => a.id), ['COOLANT_HIGH']);
 });
 
 test('isMoving', () => {
@@ -63,4 +71,31 @@ test('isMoving', () => {
   assert.equal(isMoving({ speed: { value: 0, atMs: 1000 } }, 7000), true);
   assert.equal(isMoving({}, 7000, true), true, 'connected but no speed yet: assume moving');
   assert.equal(isMoving({}, 7000, false), false, 'not connected: settings stay open');
+});
+
+test('isStale: each reading has its own limit', () => {
+  assert.equal(isStale('speed', 0, 4000), false);
+  assert.equal(isStale('speed', 0, 6000), true);
+  assert.equal(isStale('coolant', 0, 6000), false, 'read every 10 s, so 6 s old is normal');
+  assert.equal(isStale('volts', 0, 12000), false);
+  assert.equal(isStale('coolant', 0, 16000), true);
+});
+
+test('isMoving: the plug drops while driving', () => {
+  assert.equal(isMoving({ speed: { value: 100, atMs: 0 } }, 6000, false), true, 'last known speed was 100');
+  assert.equal(isMoving({ speed: { value: 100, atMs: 0 } }, 130000, false), false, 'two minutes with no news');
+  assert.equal(isMoving({ speed: { value: 0, atMs: 0 } }, 6000, false), false, 'parked, then the plug went');
+});
+
+test('isStopped: clearing codes needs a fresh speed of exactly 0', () => {
+  assert.equal(isStopped({ speed: { value: 0, atMs: 1000 } }, 2000), true);
+  assert.equal(isStopped({ speed: { value: 3, atMs: 1000 } }, 2000), false);
+  assert.equal(isStopped({ speed: { value: 0, atMs: 0 } }, 6000), false);
+  assert.equal(isStopped({}, 1000), false);
+});
+
+test('charging timer starts again after a gap in readings', () => {
+  const low = { rpm: 800, volts: 12.5 };
+  const fired = run([[0, low], [46000, low], [56000, low], [66000, low], [76000, low]]);
+  assert.deepEqual(fired, [[], [], [], [], ['CHARGING']]);
 });

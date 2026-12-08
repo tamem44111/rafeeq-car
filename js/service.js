@@ -3,7 +3,7 @@
 // Only the short summary is kept on this phone, never the backup itself.
 
 import { app, tr, moving, render } from './app.js';
-import { summarize, odometerFile, daysUntil } from './autocare.js';
+import { summarize, odometerFile, daysUntil, isOlder, rankUpcoming, validSummary } from './autocare.js';
 import { riyadhDate } from './prayer.js';
 import * as store from './store.js';
 
@@ -11,7 +11,7 @@ const ODOMETER_PID = 0xA6;
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 
-let summary = store.get('autocare', null);
+let summary = validSummary(store.get('autocare', null)); // storage is never trusted as is
 
 const nf = () => new Intl.NumberFormat('en-US');
 const svcName = (type) => {
@@ -20,9 +20,14 @@ const svcName = (type) => {
   return s === key ? type : s;
 };
 
-/** Days left are worked out again each day; km left stay as of the AutoCare file. */
-function live(u, today) {
-  return { ...u, daysLeft: daysUntil(today, u.dueDate) };
+/** Days left are worked out again each day (km left stay as of the AutoCare file), then re-ranked. */
+function liveList(today) {
+  return summary ? rankUpcoming(summary.upcoming.map((u) => ({ ...u, daysLeft: daysUntil(today, u.dueDate) }))) : [];
+}
+
+function dateText(iso) {
+  return new Intl.DateTimeFormat(app.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB',
+    { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
 }
 
 function soonText(u) {
@@ -48,7 +53,7 @@ const over = (u) => (u.kmLeft !== null && u.kmLeft < 0) || (u.daysLeft !== null 
 
 function renderLine(now) {
   const btn = $('#serviceBtn');
-  const first = summary && summary.upcoming[0] ? live(summary.upcoming[0], riyadhDate(now)) : null;
+  const first = liveList(riyadhDate(now))[0] || null;
   btn.hidden = !first;
   if (!first) return;
   btn.textContent = tr('serviceNext', { name: svcName(first.type), when: mostUrgent(first) });
@@ -68,8 +73,7 @@ function openSheet() {
 function renderSheet() {
   const list = $('#serviceList');
   list.replaceChildren();
-  const today = riyadhDate(Date.now());
-  const items = summary ? summary.upcoming.map((u) => live(u, today)) : [];
+  const items = liveList(riyadhDate(Date.now()));
   if (!items.length) {
     const p = document.createElement('p');
     p.textContent = tr('serviceNone');
@@ -91,10 +95,7 @@ function renderSheet() {
   from.replaceChildren();
   if (summary) {
     const d = document.createElement('span');
-    d.textContent = summary.fileDate
-      ? new Intl.DateTimeFormat(app.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB',
-        { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(summary.fileDate + 'T00:00:00Z'))
-      : '—';
+    d.textContent = summary.fileDate ? dateText(summary.fileDate) : '—';
     const km = document.createElement('bdi');
     km.dir = 'ltr';
     km.textContent = nf().format(summary.mileage);
@@ -125,9 +126,13 @@ async function onFile(e) {
   try {
     const data = JSON.parse(await file.text());
     const next = summarize(data, riyadhDate(Date.now()));
-    summary = next;
-    store.set('autocare', next);
-    note(tr('autocareLoaded'));
+    if (isOlder(next, summary)) {
+      note(tr('autocareOlder', { date: dateText(summary.fileDate) }));
+    } else {
+      summary = next;
+      store.set('autocare', next);
+      note(tr('autocareLoaded'));
+    }
   } catch {
     note(tr('autocareBad'));
   }

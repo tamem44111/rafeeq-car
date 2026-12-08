@@ -6,11 +6,23 @@ export const DEFAULT_SETTINGS = {
   batteryMin: 12.2, fuelMin: 15, fuelRearm: 20, speedLimit: 120,
 };
 
-const MAX_AGE_MS = 10000;   // rules ignore older readings
-const MOVING_AGE_MS = 5000; // the screen treats older speed as unknown
+// Speed and rpm are read every second, the rest every 10 s, so each has its own age limit.
+const FAST_KEYS = ['speed', 'rpm'];
+const SHOW_AGE_MS = { fast: 5000, slow: 15000 };  // the screen greys out older numbers
+const RULE_AGE_MS = { fast: 10000, slow: 20000 }; // rules ignore older readings
+const DTC_AGE_MS = 10000;
+const MOVING_AGE_MS = 5000;     // the screen treats older speed as unknown
+const DROP_MOVING_MS = 120000;  // after the plug drops at speed, assume still moving this long
+const CHARGE_GAP_MS = 15000;    // a longer gap in readings starts the charging timer again
+const speedOf = (key) => (FAST_KEYS.includes(key) ? 'fast' : 'slow');
+
+/** True when a reading is too old to show as current. */
+export function isStale(key, atMs, nowMs) {
+  return nowMs - atMs > SHOW_AGE_MS[speedOf(key)];
+}
 
 const FRESH_STATE = {
-  coolantArmed: true, chargeArmed: true, chargeLowSince: null, batteryArmed: true,
+  coolantArmed: true, chargeArmed: true, chargeLowSince: null, chargeAtMs: null, batteryArmed: true,
   fuelArmed: true, speedArmed: true, seenCodes: [], milOn: false,
 };
 
@@ -21,7 +33,7 @@ export function evaluate(state, readings, settings, nowMs) {
   const fired = [];
   const val = (key) => {
     const r = readings[key];
-    return r && typeof r.value === 'number' && nowMs - r.atMs <= MAX_AGE_MS ? r.value : null;
+    return r && typeof r.value === 'number' && nowMs - r.atMs <= RULE_AGE_MS[speedOf(key)] ? r.value : null;
   };
 
   const coolant = val('coolant');
@@ -32,6 +44,9 @@ export function evaluate(state, readings, settings, nowMs) {
 
   const rpm = val('rpm'), volts = val('volts');
   if (rpm !== null && volts !== null) {
+    const at = readings.volts.atMs;
+    if (s.chargeAtMs !== null && at - s.chargeAtMs > CHARGE_GAP_MS) s.chargeLowSince = null;
+    s.chargeAtMs = at;
     if (rpm > 400 && volts < cfg.chargeMin) {
       if (s.chargeLowSince === null) s.chargeLowSince = nowMs;
       if (s.chargeArmed && nowMs - s.chargeLowSince >= cfg.chargeSeconds * 1000) {
@@ -59,7 +74,7 @@ export function evaluate(state, readings, settings, nowMs) {
   }
 
   const dtc = readings.dtc;
-  if (dtc && nowMs - dtc.atMs <= MAX_AGE_MS) {
+  if (dtc && nowMs - dtc.atMs <= DTC_AGE_MS) {
     for (const code of [...(dtc.stored || []), ...(dtc.pending || [])]) {
       if (!s.seenCodes.includes(code)) { s.seenCodes.push(code); fired.push({ id: 'NEW_DTC', code }); }
     }
@@ -69,9 +84,19 @@ export function evaluate(state, readings, settings, nowMs) {
   return { state: s, fired };
 }
 
-/** True when the car is (or may be) moving: settings and editing lock then. */
+/**
+ * True when the car is (or may be) moving: settings and editing lock then.
+ * If the plug drops while moving, the car is taken as still moving for 2 minutes.
+ */
 export function isMoving(readings, nowMs, connected = true) {
   const r = readings.speed;
   if (r && nowMs - r.atMs <= MOVING_AGE_MS) return r.value > 5;
+  if (r && r.value > 5 && nowMs - r.atMs <= DROP_MOVING_MS) return true;
   return connected;
+}
+
+/** True only when the car reported speed 0 just now: clearing codes needs this. */
+export function isStopped(readings, nowMs) {
+  const r = readings.speed;
+  return !!r && r.value === 0 && nowMs - r.atMs <= MOVING_AGE_MS;
 }

@@ -1,0 +1,23 @@
+{
+  "voices": { "ar": "ar-SA-HamedNeural", "en": "en-US-AndrewNeural" },
+  "lines": {
+    "ar": {
+      "COOLANT_HIGH": "انتبه، حرارة المكينة ارتفعت. وقّف بمكان آمن.",
+      "CHARGING": "البطارية ما تشحن. افحص الدينمو.",
+      "BATTERY_WEAK": "البطارية ضعيفة. افحصها قريب.",
+      "FUEL_LOW": "البنزين قرّب يخلص.",
+      "SPEEDING": "خفّف السرعة.",
+      "NEW_DTC": "فيه عطل جديد. شوف الأكواد إذا وقفت.",
+      "MIL_ON": "لمبة المكينة ولّعت. شوف الأكواد إذا وقفت."
+    },
+    "en": {
+      "COOLANT_HIGH": "Careful, the engine is running hot. Pull over when it's safe.",
+      "CHARGING": "The battery isn't charging. Have the alternator checked.",
+      "BATTERY_WEAK": "The battery is weak. Get it checked soon.",
+      "FUEL_LOW": "Fuel is running low.",
+      "SPEEDING": "Slow down.",
+      "NEW_DTC": "There's a new fault code. Check the codes when you stop.",
+      "MIL_ON": "The check-engine light just came on. Check the codes when you stop."
+    }
+  }
+}

@@ -33,3 +33,10 @@ test('atrvVolts', () => {
   assert.equal(atrvVolts('12.6 V\r\r>'), 12.6);
   assert.equal(atrvVolts('?\r>'), null);
 });
+
+test('atrvVolts reads only a voltage line', () => {
+  assert.equal(atrvVolts('12.4V\r\r>'), 12.4);
+  assert.equal(atrvVolts('14.2V'), 14.2);
+  assert.equal(atrvVolts('ELM327 v1.5\r\r>'), null);
+  assert.equal(atrvVolts('41 0D 3C\r\r>'), null);
+});
