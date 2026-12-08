@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rafeeq — plug check</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px 16px 48px; background: #0b0f0d; color: #e8e2d4;
+         font: 18px/1.4 -apple-system, system-ui, sans-serif; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 22px 0 8px; color: #d9b36c; }
+  p.hint { margin: 0 0 8px; color: #a9a294; font-size: 16px; }
+  button, a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 64px;
+         min-width: 64px; padding: 0 18px; margin: 4px 6px 4px 0; border: 1px solid #3c463f;
+         border-radius: 14px; background: #18201b; color: #e8e2d4; font: inherit; text-decoration: none; }
+  button.main { background: #d9b36c; color: #111; border-color: #d9b36c; font-weight: 600; }
+  .check { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0; }
+  .check > span:first-child { flex: 1 1 100%; }
+  .state { min-width: 48px; font-weight: 700; }
+  #log { margin-top: 20px; padding: 10px; background: #050706; border-radius: 10px; font: 13px/1.35 ui-monospace, Menlo, monospace;
+         white-space: pre-wrap; word-break: break-all; max-height: 50vh; overflow: auto; }
+  textarea { width: 100%; height: 200px; margin-top: 10px; background: #050706; color: #e8e2d4; font: 12px ui-monospace, Menlo, monospace; }
+  video { width: 1px; height: 1px; opacity: 0.01; position: fixed; bottom: 0; right: 0; }
+</style>
+</head>
+<body>
+<h1>Plug check</h1>
+<p class="hint">Parked car, engine running, plug in the OBD port. Do the steps in order. Tap "Copy report" at the end and send it to me.</p>
+
+<h2>1. Connect</h2>
+<button class="main" id="connect">Connect to the plug</button>
+
+<h2>2. Car readings</h2>
+<button class="main" id="elm">Ask the car (about 1 minute)</button>
+
+<h2>3. Screen stays on</h2>
+<button id="wake">Keep screen on</button>
+<button id="video">Try the video method</button>
+<p class="hint">Set iPhone Auto-Lock to 30 seconds, tap one button above, leave the phone 10 minutes.</p>
+<div class="check" data-check="screenOn10min"><span>Screen stayed on for 10 minutes</span><button data-yes>Yes</button><button data-no>No</button><span class="state">—</span></div>
+
+<h2>4. Sound</h2>
+<button id="beep">Beep</button>
+<button id="speak">Speak Arabic</button>
+<div class="check" data-check="beepHeard"><span>Heard the beep</span><button data-yes>Yes</button><button data-no>No</button><span class="state">—</span></div>
+<div class="check" data-check="speechHeard"><span>Heard the Arabic sentence</span><button data-yes>Yes</button><button data-no>No</button><span class="state">—</span></div>
+
+<h2>5. Open a file</h2>
+<input id="filein" type="file" accept=".json,application/json">
+
+<h2>6. Save a file</h2>
+<button id="share">Share a file</button>
+<button id="download">Download a file</button>
+<div class="check" data-check="shareWorks"><span>"Share" showed Save to Files</span><button data-yes>Yes</button><button data-no>No</button><span class="state">—</span></div>
+<div class="check" data-check="downloadWorks"><span>"Download" saved the file</span><button data-yes>Yes</button><button data-no>No</button><span class="state">—</span></div>
+
+<h2>7. Maps</h2>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=26.2172,50.1971">Google Maps</a>
+<a class="btn" target="_blank" rel="noopener" href="https://waze.com/ul?ll=26.2172,50.1971&amp;navigate=yes">Waze</a>
+<div class="check" data-check="mapsOpenApp"><span>The maps app opened</span><button data-yes>Yes</button><button data-no>No</button><span class="state">—</span></div>
+<p class="hint">Come back to Bluefy: the log says whether the plug is still connected.</p>
+
+<h2>8. Lock the phone</h2>
+<p class="hint">Lock the phone for 30 seconds, then unlock. The log says whether the plug still answers.</p>
+
+<h2>9. Report</h2>
+<button class="main" id="copy">Copy report</button>
+<textarea id="out" readonly hidden></textarea>
+
+<div id="log"></div>
+<video id="awake" src="media/keep-awake.mp4" muted loop playsinline></video>
+<script type="module" src="js/spike.js"></script>
+</body>
+</html>
