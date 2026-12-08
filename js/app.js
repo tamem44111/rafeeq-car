@@ -352,6 +352,10 @@ function start() {
   $$('dialog .close').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
   if (!navigator.bluetooth && !DEMO) app.hint = tr('noBluetooth');
   loadTable();
+  // Offline copy (sw.js). Not on this Mac's test server, so edits show up at once there.
+  if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
   render();
   setInterval(render, 1000); // greys out old readings, moves the countdowns
 }

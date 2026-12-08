@@ -1,0 +1,13 @@
+{
+  "name": "Rafeeq",
+  "short_name": "Rafeeq",
+  "description": "Car screen: live readings, alerts and fault codes from a BLE OBD plug.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b0f0d",
+  "theme_color": "#0b0f0d",
+  "lang": "ar",
+  "dir": "rtl"
+}

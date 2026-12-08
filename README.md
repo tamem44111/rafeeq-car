@@ -11,5 +11,10 @@ prayer, saved destinations, and the next service from AutoCare.
 - **Your data stays on your phone** (in Bluefy's storage). This page has no account, no
   analytics, and sends nothing anywhere.
 - `spike.html` is a one-off check page for the first test with a new plug.
+- `index.html?demo` runs with a pretend car, to try the screens without a plug.
+- **No signal:** where the browser supports it (Safari does; Bluefy may not), the app keeps
+  an offline copy and opens with no internet. The car readings never need internet.
 
-Tests: `node --test tests/` (Node 24, no dependencies).
+Tests: `node --test` (Node 24, no dependencies).
+After changing any app file, run `node tools/sw-version.mjs` so phones get the new copy
+(a test fails until you do).
