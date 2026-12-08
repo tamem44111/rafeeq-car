@@ -1,0 +1,1949 @@
+{
+ "P0010": {
+  "en": {
+   "title": "Intake camshaft timing actuator circuit, bank 1",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة منظم توقيت عمود الكامات (السحب)، الجهة 1",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0011": {
+  "en": {
+   "title": "Intake camshaft timing too far advanced, bank 1",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "توقيت عمود الكامات (السحب) متقدم أكثر من اللازم، الجهة 1",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0012": {
+  "en": {
+   "title": "Intake camshaft timing too far retarded, bank 1",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "توقيت عمود الكامات (السحب) متأخر أكثر من اللازم، الجهة 1",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0013": {
+  "en": {
+   "title": "Exhaust camshaft timing actuator circuit, bank 1",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة منظم توقيت عمود الكامات (العادم)، الجهة 1",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0014": {
+  "en": {
+   "title": "Exhaust camshaft timing too far advanced, bank 1",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "توقيت عمود الكامات (العادم) متقدم أكثر من اللازم، الجهة 1",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0015": {
+  "en": {
+   "title": "Exhaust camshaft timing too far retarded, bank 1",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "توقيت عمود الكامات (العادم) متأخر أكثر من اللازم، الجهة 1",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0016": {
+  "en": {
+   "title": "Crankshaft and intake camshaft positions don't match, bank 1",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "عدم تطابق عمود الكرنك مع عمود الكامات (السحب)، الجهة 1",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0017": {
+  "en": {
+   "title": "Crankshaft and exhaust camshaft positions don't match, bank 1",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "عدم تطابق عمود الكرنك مع عمود الكامات (العادم)، الجهة 1",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0018": {
+  "en": {
+   "title": "Crankshaft and intake camshaft positions don't match, bank 2",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "عدم تطابق عمود الكرنك مع عمود الكامات (السحب)، الجهة 2",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0019": {
+  "en": {
+   "title": "Crankshaft and exhaust camshaft positions don't match, bank 2",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "عدم تطابق عمود الكرنك مع عمود الكامات (العادم)، الجهة 2",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0020": {
+  "en": {
+   "title": "Intake camshaft timing actuator circuit, bank 2",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة منظم توقيت عمود الكامات (السحب)، الجهة 2",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0021": {
+  "en": {
+   "title": "Intake camshaft timing too far advanced, bank 2",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "توقيت عمود الكامات (السحب) متقدم أكثر من اللازم، الجهة 2",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0022": {
+  "en": {
+   "title": "Intake camshaft timing too far retarded, bank 2",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "توقيت عمود الكامات (السحب) متأخر أكثر من اللازم، الجهة 2",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0023": {
+  "en": {
+   "title": "Exhaust camshaft timing actuator circuit, bank 2",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة منظم توقيت عمود الكامات (العادم)، الجهة 2",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0024": {
+  "en": {
+   "title": "Exhaust camshaft timing too far advanced, bank 2",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "توقيت عمود الكامات (العادم) متقدم أكثر من اللازم، الجهة 2",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0025": {
+  "en": {
+   "title": "Exhaust camshaft timing too far retarded, bank 2",
+   "advice": "Often low or old oil: check the oil level first. Have it checked this week."
+  },
+  "ar": {
+   "title": "توقيت عمود الكامات (العادم) متأخر أكثر من اللازم، الجهة 2",
+   "advice": "السبب غالبًا زيت ناقص أو قديم، فافحص مستوى الزيت أولًا. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0100": {
+  "en": {
+   "title": "Mass air flow sensor: circuit problem",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس كمية الهواء: عطل في الدائرة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0101": {
+  "en": {
+   "title": "Mass air flow sensor: reading out of range",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس كمية الهواء: قراءة خارج المدى الطبيعي",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0102": {
+  "en": {
+   "title": "Mass air flow sensor: signal too low",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس كمية الهواء: إشارة منخفضة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0103": {
+  "en": {
+   "title": "Mass air flow sensor: signal too high",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس كمية الهواء: إشارة مرتفعة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0106": {
+  "en": {
+   "title": "Intake manifold pressure sensor: reading out of range",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس ضغط مجمع السحب: قراءة خارج المدى الطبيعي",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0107": {
+  "en": {
+   "title": "Intake manifold pressure sensor: signal too low",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس ضغط مجمع السحب: إشارة منخفضة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0108": {
+  "en": {
+   "title": "Intake manifold pressure sensor: signal too high",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس ضغط مجمع السحب: إشارة مرتفعة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0110": {
+  "en": {
+   "title": "Intake air temperature sensor: circuit problem",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس حرارة الهواء الداخل: عطل في الدائرة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0111": {
+  "en": {
+   "title": "Intake air temperature sensor: reading out of range",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس حرارة الهواء الداخل: قراءة خارج المدى الطبيعي",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0112": {
+  "en": {
+   "title": "Intake air temperature sensor: signal too low",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس حرارة الهواء الداخل: إشارة منخفضة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0113": {
+  "en": {
+   "title": "Intake air temperature sensor: signal too high",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس حرارة الهواء الداخل: إشارة مرتفعة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0115": {
+  "en": {
+   "title": "Engine coolant temperature sensor: circuit problem",
+   "advice": "Until it is fixed, the engine temperature reading may be wrong. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس حرارة سائل التبريد: عطل في الدائرة",
+   "advice": "حتى يُصلح، قد تكون قراءة حرارة المحرك غير صحيحة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0116": {
+  "en": {
+   "title": "Engine coolant temperature sensor: reading out of range",
+   "advice": "Until it is fixed, the engine temperature reading may be wrong. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس حرارة سائل التبريد: قراءة خارج المدى الطبيعي",
+   "advice": "حتى يُصلح، قد تكون قراءة حرارة المحرك غير صحيحة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0117": {
+  "en": {
+   "title": "Engine coolant temperature sensor: signal too low",
+   "advice": "Until it is fixed, the engine temperature reading may be wrong. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس حرارة سائل التبريد: إشارة منخفضة",
+   "advice": "حتى يُصلح، قد تكون قراءة حرارة المحرك غير صحيحة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0118": {
+  "en": {
+   "title": "Engine coolant temperature sensor: signal too high",
+   "advice": "Until it is fixed, the engine temperature reading may be wrong. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس حرارة سائل التبريد: إشارة مرتفعة",
+   "advice": "حتى يُصلح، قد تكون قراءة حرارة المحرك غير صحيحة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0120": {
+  "en": {
+   "title": "Throttle position sensor: circuit problem",
+   "advice": "The car may run in a low-power safe mode. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس وضع الخانق (الثروتل): عطل في الدائرة",
+   "advice": "قد تعمل السيارة بقوة ضعيفة في وضع الطوارئ. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0121": {
+  "en": {
+   "title": "Throttle position sensor: reading out of range",
+   "advice": "The car may run in a low-power safe mode. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس وضع الخانق (الثروتل): قراءة خارج المدى الطبيعي",
+   "advice": "قد تعمل السيارة بقوة ضعيفة في وضع الطوارئ. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0122": {
+  "en": {
+   "title": "Throttle position sensor: signal too low",
+   "advice": "The car may run in a low-power safe mode. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس وضع الخانق (الثروتل): إشارة منخفضة",
+   "advice": "قد تعمل السيارة بقوة ضعيفة في وضع الطوارئ. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0123": {
+  "en": {
+   "title": "Throttle position sensor: signal too high",
+   "advice": "The car may run in a low-power safe mode. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس وضع الخانق (الثروتل): إشارة مرتفعة",
+   "advice": "قد تعمل السيارة بقوة ضعيفة في وضع الطوارئ. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0125": {
+  "en": {
+   "title": "Engine takes too long to warm up for fuel control",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "المحرك يتأخر في الوصول إلى الحرارة اللازمة لضبط الوقود",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0128": {
+  "en": {
+   "title": "Coolant stays below the thermostat temperature (thermostat often stuck open)",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حرارة سائل التبريد أقل من حرارة الثرموستات (غالبًا الثرموستات عالق مفتوحًا)",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0130": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, before the catalytic converter): circuit problem",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، قبل الدبة): عطل في الدائرة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0131": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, before the catalytic converter): voltage too low",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، قبل الدبة): جهد منخفض",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0132": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, before the catalytic converter): voltage too high",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، قبل الدبة): جهد مرتفع",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0133": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, before the catalytic converter): slow response",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، قبل الدبة): استجابة بطيئة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0134": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, before the catalytic converter): no activity",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، قبل الدبة): لا توجد إشارة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0135": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, before the catalytic converter): heater circuit problem",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، قبل الدبة): عطل في دائرة السخان",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0136": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, after the catalytic converter): circuit problem",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، بعد الدبة): عطل في الدائرة",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0137": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, after the catalytic converter): voltage too low",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، بعد الدبة): جهد منخفض",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0138": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, after the catalytic converter): voltage too high",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، بعد الدبة): جهد مرتفع",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0139": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, after the catalytic converter): slow response",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، بعد الدبة): استجابة بطيئة",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P013A": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, after the catalytic converter): no activity",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، بعد الدبة): لا توجد إشارة",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P013B": {
+  "en": {
+   "title": "Oxygen sensor (bank 1, after the catalytic converter): heater circuit problem",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 1، بعد الدبة): عطل في دائرة السخان",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0150": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, before the catalytic converter): circuit problem",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، قبل الدبة): عطل في الدائرة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0151": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, before the catalytic converter): voltage too low",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، قبل الدبة): جهد منخفض",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0152": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, before the catalytic converter): voltage too high",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، قبل الدبة): جهد مرتفع",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0153": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, before the catalytic converter): slow response",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، قبل الدبة): استجابة بطيئة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0154": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, before the catalytic converter): no activity",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، قبل الدبة): لا توجد إشارة",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0155": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, before the catalytic converter): heater circuit problem",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، قبل الدبة): عطل في دائرة السخان",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0156": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, after the catalytic converter): circuit problem",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، بعد الدبة): عطل في الدائرة",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0157": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, after the catalytic converter): voltage too low",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، بعد الدبة): جهد منخفض",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0158": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, after the catalytic converter): voltage too high",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، بعد الدبة): جهد مرتفع",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0159": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, after the catalytic converter): slow response",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، بعد الدبة): استجابة بطيئة",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P015A": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, after the catalytic converter): no activity",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، بعد الدبة): لا توجد إشارة",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P015B": {
+  "en": {
+   "title": "Oxygen sensor (bank 2, after the catalytic converter): heater circuit problem",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين (الجهة 2، بعد الدبة): عطل في دائرة السخان",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0171": {
+  "en": {
+   "title": "System too lean (too much air), bank 1",
+   "advice": "Common causes: a vacuum leak, a dirty air-flow sensor or a weak fuel pump. Have it checked this week."
+  },
+  "ar": {
+   "title": "الخليط فقير (هواء زائد)، الجهة 1",
+   "advice": "أسباب شائعة: تسريب هواء، أو حساس هواء متسخ، أو ضعف طرمبة البنزين. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0172": {
+  "en": {
+   "title": "System too rich (too much fuel), bank 1",
+   "advice": "Common causes: a leaking injector or a dirty air-flow sensor. Have it checked this week."
+  },
+  "ar": {
+   "title": "الخليط غني (بنزين زائد)، الجهة 1",
+   "advice": "أسباب شائعة: بخاخ يسرّب أو حساس هواء متسخ. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0174": {
+  "en": {
+   "title": "System too lean (too much air), bank 2",
+   "advice": "Common causes: a vacuum leak, a dirty air-flow sensor or a weak fuel pump. Have it checked this week."
+  },
+  "ar": {
+   "title": "الخليط فقير (هواء زائد)، الجهة 2",
+   "advice": "أسباب شائعة: تسريب هواء، أو حساس هواء متسخ، أو ضعف طرمبة البنزين. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0175": {
+  "en": {
+   "title": "System too rich (too much fuel), bank 2",
+   "advice": "Common causes: a leaking injector or a dirty air-flow sensor. Have it checked this week."
+  },
+  "ar": {
+   "title": "الخليط غني (بنزين زائد)، الجهة 2",
+   "advice": "أسباب شائعة: بخاخ يسرّب أو حساس هواء متسخ. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0201": {
+  "en": {
+   "title": "Fuel injector circuit, cylinder 1",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة البخاخ، الأسطوانة 1",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0202": {
+  "en": {
+   "title": "Fuel injector circuit, cylinder 2",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة البخاخ، الأسطوانة 2",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0203": {
+  "en": {
+   "title": "Fuel injector circuit, cylinder 3",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة البخاخ، الأسطوانة 3",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0204": {
+  "en": {
+   "title": "Fuel injector circuit, cylinder 4",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة البخاخ، الأسطوانة 4",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0205": {
+  "en": {
+   "title": "Fuel injector circuit, cylinder 5",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة البخاخ، الأسطوانة 5",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0206": {
+  "en": {
+   "title": "Fuel injector circuit, cylinder 6",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة البخاخ، الأسطوانة 6",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0217": {
+  "en": {
+   "title": "Engine overheating",
+   "advice": "Watch the engine temperature; if it climbs, stop and turn the engine off. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "ارتفاع حرارة المحرك",
+   "advice": "راقب حرارة المحرك، وإذا ارتفعت أوقف السيارة وأطفئ المحرك. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0230": {
+  "en": {
+   "title": "Fuel pump circuit",
+   "advice": "The engine can cut out while driving. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة طرمبة البنزين",
+   "advice": "قد ينطفئ المحرك أثناء القيادة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0300": {
+  "en": {
+   "title": "Random misfire (several cylinders)",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "تقطيع في أكثر من أسطوانة",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0301": {
+  "en": {
+   "title": "Misfire, cylinder 1",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "تقطيع في الأسطوانة 1",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0302": {
+  "en": {
+   "title": "Misfire, cylinder 2",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "تقطيع في الأسطوانة 2",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0303": {
+  "en": {
+   "title": "Misfire, cylinder 3",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "تقطيع في الأسطوانة 3",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0304": {
+  "en": {
+   "title": "Misfire, cylinder 4",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "تقطيع في الأسطوانة 4",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0305": {
+  "en": {
+   "title": "Misfire, cylinder 5",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "تقطيع في الأسطوانة 5",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0306": {
+  "en": {
+   "title": "Misfire, cylinder 6",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "تقطيع في الأسطوانة 6",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0325": {
+  "en": {
+   "title": "Knock sensor 1 circuit (bank 1)",
+   "advice": "Avoid hard acceleration until it is checked. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة حساس الطرق 1 (الجهة 1)",
+   "advice": "تجنب التسارع القوي حتى يُفحص. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0326": {
+  "en": {
+   "title": "Knock sensor 1: reading out of range",
+   "advice": "Avoid hard acceleration until it is checked. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الطرق 1: قراءة خارج المدى الطبيعي",
+   "advice": "تجنب التسارع القوي حتى يُفحص. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0327": {
+  "en": {
+   "title": "Knock sensor 1: signal too low",
+   "advice": "Avoid hard acceleration until it is checked. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الطرق 1: إشارة منخفضة",
+   "advice": "تجنب التسارع القوي حتى يُفحص. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0328": {
+  "en": {
+   "title": "Knock sensor 1: signal too high",
+   "advice": "Avoid hard acceleration until it is checked. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الطرق 1: إشارة مرتفعة",
+   "advice": "تجنب التسارع القوي حتى يُفحص. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0330": {
+  "en": {
+   "title": "Knock sensor 2 circuit (bank 2)",
+   "advice": "Avoid hard acceleration until it is checked. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة حساس الطرق 2 (الجهة 2)",
+   "advice": "تجنب التسارع القوي حتى يُفحص. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0332": {
+  "en": {
+   "title": "Knock sensor 2: signal too low",
+   "advice": "Avoid hard acceleration until it is checked. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الطرق 2: إشارة منخفضة",
+   "advice": "تجنب التسارع القوي حتى يُفحص. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0335": {
+  "en": {
+   "title": "Crankshaft position sensor circuit",
+   "advice": "The engine can cut out while driving. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة حساس عمود الكرنك",
+   "advice": "قد ينطفئ المحرك أثناء القيادة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0336": {
+  "en": {
+   "title": "Crankshaft position sensor: reading out of range",
+   "advice": "The engine can cut out while driving. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "حساس عمود الكرنك: قراءة خارج المدى الطبيعي",
+   "advice": "قد ينطفئ المحرك أثناء القيادة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0340": {
+  "en": {
+   "title": "Camshaft position sensor circuit, bank 1",
+   "advice": "The engine may be hard to start. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة حساس عمود الكامات، الجهة 1",
+   "advice": "قد يصعب تشغيل المحرك. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0345": {
+  "en": {
+   "title": "Camshaft position sensor circuit, bank 2",
+   "advice": "The engine may be hard to start. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة حساس عمود الكامات، الجهة 2",
+   "advice": "قد يصعب تشغيل المحرك. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0351": {
+  "en": {
+   "title": "Ignition coil 1 circuit",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة ملف الإشعال (الكويل) رقم 1",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0352": {
+  "en": {
+   "title": "Ignition coil 2 circuit",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة ملف الإشعال (الكويل) رقم 2",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0353": {
+  "en": {
+   "title": "Ignition coil 3 circuit",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة ملف الإشعال (الكويل) رقم 3",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0354": {
+  "en": {
+   "title": "Ignition coil 4 circuit",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة ملف الإشعال (الكويل) رقم 4",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0355": {
+  "en": {
+   "title": "Ignition coil 5 circuit",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة ملف الإشعال (الكويل) رقم 5",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0356": {
+  "en": {
+   "title": "Ignition coil 6 circuit",
+   "advice": "If the check-engine light flashes, slow down: unburnt fuel damages the catalytic converter. Common causes: a spark plug or an ignition coil. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة ملف الإشعال (الكويل) رقم 6",
+   "advice": "إذا كانت لمبة المحرك تومض فخفف السرعة، لأن البنزين غير المحترق يتلف الدبة. أسباب شائعة: بوجي أو كويل. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0400": {
+  "en": {
+   "title": "Exhaust gas recirculation flow problem",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "خلل في تدفق إعادة تدوير العادم",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0401": {
+  "en": {
+   "title": "Exhaust gas recirculation flow too low",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "تدفق إعادة تدوير العادم أقل من اللازم",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0402": {
+  "en": {
+   "title": "Exhaust gas recirculation flow too high",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "تدفق إعادة تدوير العادم أكثر من اللازم",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0403": {
+  "en": {
+   "title": "Exhaust gas recirculation control circuit",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة التحكم بإعادة تدوير العادم",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0411": {
+  "en": {
+   "title": "Secondary air injection: wrong flow",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "نظام الهواء الإضافي للعادم: تدفق غير صحيح",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0420": {
+  "en": {
+   "title": "Catalyst (catalytic converter) efficiency below threshold, bank 1",
+   "advice": "Not dangerous to drive, but it can fail the periodic inspection. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "كفاءة المحول الحفاز (الدبة) أقل من المطلوب، الجهة 1",
+   "advice": "لا خطر في القيادة، لكنها قد تسبب رسوبًا في الفحص الدوري. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0430": {
+  "en": {
+   "title": "Catalyst (catalytic converter) efficiency below threshold, bank 2",
+   "advice": "Not dangerous to drive, but it can fail the periodic inspection. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "كفاءة المحول الحفاز (الدبة) أقل من المطلوب، الجهة 2",
+   "advice": "لا خطر في القيادة، لكنها قد تسبب رسوبًا في الفحص الدوري. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0440": {
+  "en": {
+   "title": "Fuel vapour (EVAP) system problem",
+   "advice": "Check the fuel cap first: tighten it until it clicks. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "خلل في نظام أبخرة البنزين",
+   "advice": "افحص غطاء البنزين أولًا واقفله حتى تسمع طقة. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0441": {
+  "en": {
+   "title": "Fuel vapour system: incorrect purge flow",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "نظام أبخرة البنزين: تدفق تنفيس غير صحيح",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0442": {
+  "en": {
+   "title": "Fuel vapour system: small leak",
+   "advice": "Check the fuel cap first: tighten it until it clicks. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "تسريب صغير في نظام أبخرة البنزين",
+   "advice": "افحص غطاء البنزين أولًا واقفله حتى تسمع طقة. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0443": {
+  "en": {
+   "title": "Fuel vapour purge valve circuit",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "دائرة صمام تنفيس أبخرة البنزين",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0446": {
+  "en": {
+   "title": "Fuel vapour vent valve circuit",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "دائرة صمام تهوية أبخرة البنزين",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0451": {
+  "en": {
+   "title": "Fuel tank pressure sensor: reading out of range",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس ضغط خزان البنزين: قراءة خارج المدى الطبيعي",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0452": {
+  "en": {
+   "title": "Fuel tank pressure sensor: signal too low",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس ضغط خزان البنزين: إشارة منخفضة",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0453": {
+  "en": {
+   "title": "Fuel tank pressure sensor: signal too high",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس ضغط خزان البنزين: إشارة مرتفعة",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0455": {
+  "en": {
+   "title": "Fuel vapour system: large leak",
+   "advice": "Check the fuel cap first: tighten it until it clicks. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "تسريب كبير في نظام أبخرة البنزين",
+   "advice": "افحص غطاء البنزين أولًا واقفله حتى تسمع طقة. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0456": {
+  "en": {
+   "title": "Fuel vapour system: very small leak",
+   "advice": "Check the fuel cap first: tighten it until it clicks. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "تسريب صغير جدًا في نظام أبخرة البنزين",
+   "advice": "افحص غطاء البنزين أولًا واقفله حتى تسمع طقة. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0457": {
+  "en": {
+   "title": "Fuel vapour leak: fuel cap loose or missing",
+   "advice": "Check the fuel cap first: tighten it until it clicks. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "تسريب أبخرة: غطاء البنزين غير مقفل أو مفقود",
+   "advice": "افحص غطاء البنزين أولًا واقفله حتى تسمع طقة. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0460": {
+  "en": {
+   "title": "Fuel level sensor: circuit problem",
+   "advice": "The fuel gauge may be wrong: refuel by distance, not by the gauge. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس مستوى البنزين (العوامة): عطل في الدائرة",
+   "advice": "قد يكون مؤشر البنزين غير صحيح، فعبّئ حسب المسافة لا حسب المؤشر. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0461": {
+  "en": {
+   "title": "Fuel level sensor: reading out of range",
+   "advice": "The fuel gauge may be wrong: refuel by distance, not by the gauge. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس مستوى البنزين (العوامة): قراءة خارج المدى الطبيعي",
+   "advice": "قد يكون مؤشر البنزين غير صحيح، فعبّئ حسب المسافة لا حسب المؤشر. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0462": {
+  "en": {
+   "title": "Fuel level sensor: signal too low",
+   "advice": "The fuel gauge may be wrong: refuel by distance, not by the gauge. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس مستوى البنزين (العوامة): إشارة منخفضة",
+   "advice": "قد يكون مؤشر البنزين غير صحيح، فعبّئ حسب المسافة لا حسب المؤشر. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0463": {
+  "en": {
+   "title": "Fuel level sensor: signal too high",
+   "advice": "The fuel gauge may be wrong: refuel by distance, not by the gauge. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس مستوى البنزين (العوامة): إشارة مرتفعة",
+   "advice": "قد يكون مؤشر البنزين غير صحيح، فعبّئ حسب المسافة لا حسب المؤشر. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0480": {
+  "en": {
+   "title": "Cooling fan 1 control circuit",
+   "advice": "Watch the engine temperature, especially in traffic and with the A/C on. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة التحكم بمروحة الرديتر 1",
+   "advice": "راقب حرارة المحرك، خاصة في الزحمة ومع تشغيل المكيف. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0500": {
+  "en": {
+   "title": "Vehicle speed sensor problem (speedometer and gear changes may act up)",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "خلل في حساس السرعة (قد يتأثر عداد السرعة وتبديل القير)",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0505": {
+  "en": {
+   "title": "Idle speed control system",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "نظام التحكم بدوران المحرك وهو واقف",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0506": {
+  "en": {
+   "title": "Idle speed lower than expected (often a dirty throttle body)",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "دوران المحرك وهو واقف أقل من المتوقع (غالبًا اتساخ الثروتل)",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0507": {
+  "en": {
+   "title": "Idle speed higher than expected (often a vacuum leak or dirty throttle body)",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "دوران المحرك وهو واقف أعلى من المتوقع (غالبًا تسريب هواء أو اتساخ الثروتل)",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0520": {
+  "en": {
+   "title": "Oil pressure sensor or switch circuit",
+   "advice": "Check the oil level now. If the oil light comes on, turn the engine off. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة حساس ضغط الزيت",
+   "advice": "افحص مستوى الزيت الآن، وإذا اشتعلت لمبة الزيت فأطفئ المحرك. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0524": {
+  "en": {
+   "title": "Engine oil pressure too low",
+   "advice": "Check the oil level now. If the oil light comes on, turn the engine off. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "ضغط زيت المحرك منخفض جدًا",
+   "advice": "افحص مستوى الزيت الآن، وإذا اشتعلت لمبة الزيت فأطفئ المحرك. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0530": {
+  "en": {
+   "title": "A/C refrigerant pressure sensor circuit (the A/C may stop cooling)",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "دائرة حساس ضغط غاز المكيف (قد يتوقف المكيف عن التبريد)",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0560": {
+  "en": {
+   "title": "System voltage problem",
+   "advice": "Have the battery and the alternator tested. Have it checked this week."
+  },
+  "ar": {
+   "title": "خلل في جهد كهرباء السيارة",
+   "advice": "افحص البطارية والدينمو. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0561": {
+  "en": {
+   "title": "System voltage unstable",
+   "advice": "Have the battery and the alternator tested. Have it checked this week."
+  },
+  "ar": {
+   "title": "جهد كهرباء السيارة غير مستقر",
+   "advice": "افحص البطارية والدينمو. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0562": {
+  "en": {
+   "title": "System voltage low",
+   "advice": "Have the battery and the alternator tested. Have it checked this week."
+  },
+  "ar": {
+   "title": "جهد كهرباء السيارة منخفض",
+   "advice": "افحص البطارية والدينمو. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0563": {
+  "en": {
+   "title": "System voltage high",
+   "advice": "Have the battery and the alternator tested. Have it checked this week."
+  },
+  "ar": {
+   "title": "جهد كهرباء السيارة مرتفع",
+   "advice": "افحص البطارية والدينمو. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0600": {
+  "en": {
+   "title": "Engine computer communication link",
+   "advice": "This needs the dealer or a good diagnostic shop. Have it checked this week."
+  },
+  "ar": {
+   "title": "خلل في اتصال كمبيوتر المحرك",
+   "advice": "تحتاج وكالة أو ورشة فحص كمبيوتر جيدة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0601": {
+  "en": {
+   "title": "Engine computer memory error",
+   "advice": "This needs the dealer or a good diagnostic shop. Have it checked this week."
+  },
+  "ar": {
+   "title": "خطأ في ذاكرة كمبيوتر المحرك",
+   "advice": "تحتاج وكالة أو ورشة فحص كمبيوتر جيدة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0602": {
+  "en": {
+   "title": "Engine computer programming error",
+   "advice": "This needs the dealer or a good diagnostic shop. Have it checked this week."
+  },
+  "ar": {
+   "title": "خطأ في برمجة كمبيوتر المحرك",
+   "advice": "تحتاج وكالة أو ورشة فحص كمبيوتر جيدة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0603": {
+  "en": {
+   "title": "Engine computer keep-alive memory error (often after the battery was disconnected)",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "خطأ في الذاكرة الدائمة لكمبيوتر المحرك (يظهر غالبًا بعد فصل البطارية)",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P0604": {
+  "en": {
+   "title": "Engine computer working-memory error",
+   "advice": "This needs the dealer or a good diagnostic shop. Have it checked this week."
+  },
+  "ar": {
+   "title": "خطأ في ذاكرة التشغيل لكمبيوتر المحرك",
+   "advice": "تحتاج وكالة أو ورشة فحص كمبيوتر جيدة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0605": {
+  "en": {
+   "title": "Engine computer read-only memory error",
+   "advice": "This needs the dealer or a good diagnostic shop. Have it checked this week."
+  },
+  "ar": {
+   "title": "خطأ في الذاكرة الثابتة لكمبيوتر المحرك",
+   "advice": "تحتاج وكالة أو ورشة فحص كمبيوتر جيدة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0606": {
+  "en": {
+   "title": "Engine computer processor fault",
+   "advice": "This needs the dealer or a good diagnostic shop. Have it checked this week."
+  },
+  "ar": {
+   "title": "عطل في معالج كمبيوتر المحرك",
+   "advice": "تحتاج وكالة أو ورشة فحص كمبيوتر جيدة. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0620": {
+  "en": {
+   "title": "Alternator control circuit",
+   "advice": "Have the battery and the alternator tested. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة التحكم بالدينمو",
+   "advice": "افحص البطارية والدينمو. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0625": {
+  "en": {
+   "title": "Alternator field circuit low",
+   "advice": "Have the battery and the alternator tested. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة الدينمو: إشارة منخفضة",
+   "advice": "افحص البطارية والدينمو. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0626": {
+  "en": {
+   "title": "Alternator field circuit high",
+   "advice": "Have the battery and the alternator tested. Have it checked this week."
+  },
+  "ar": {
+   "title": "دائرة الدينمو: إشارة مرتفعة",
+   "advice": "افحص البطارية والدينمو. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P0700": {
+  "en": {
+   "title": "Transmission control system fault (look for transmission codes too)",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "عطل في نظام التحكم بالقير (ابحث عن أكواد القير الأخرى)",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0705": {
+  "en": {
+   "title": "Transmission range sensor (gear selector): circuit problem",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "حساس وضع عصا القير: عطل في الدائرة",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0706": {
+  "en": {
+   "title": "Transmission range sensor (gear selector): reading out of range",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "حساس وضع عصا القير: قراءة خارج المدى الطبيعي",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0710": {
+  "en": {
+   "title": "Transmission fluid temperature sensor: circuit problem",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "حساس حرارة زيت القير: عطل في الدائرة",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0711": {
+  "en": {
+   "title": "Transmission fluid temperature sensor: reading out of range",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "حساس حرارة زيت القير: قراءة خارج المدى الطبيعي",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0712": {
+  "en": {
+   "title": "Transmission fluid temperature sensor: signal too low",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "حساس حرارة زيت القير: إشارة منخفضة",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0713": {
+  "en": {
+   "title": "Transmission fluid temperature sensor: signal too high",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "حساس حرارة زيت القير: إشارة مرتفعة",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0715": {
+  "en": {
+   "title": "Transmission input speed sensor circuit",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة حساس سرعة دخول القير",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0717": {
+  "en": {
+   "title": "Transmission input speed sensor: no signal",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "حساس سرعة دخول القير: لا توجد إشارة",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0720": {
+  "en": {
+   "title": "Transmission output speed sensor: circuit problem",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "حساس سرعة خروج القير: عطل في الدائرة",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0721": {
+  "en": {
+   "title": "Transmission output speed sensor: reading out of range",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "حساس سرعة خروج القير: قراءة خارج المدى الطبيعي",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0729": {
+  "en": {
+   "title": "Gear 6: incorrect ratio (slipping)",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "نسبة غير صحيحة في النقلة 6 (تزحيط)",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0730": {
+  "en": {
+   "title": "Incorrect gear ratio (slipping)",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "نسبة نقلة غير صحيحة (تزحيط)",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0731": {
+  "en": {
+   "title": "Gear 1: incorrect ratio (slipping)",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "نسبة غير صحيحة في النقلة 1 (تزحيط)",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0732": {
+  "en": {
+   "title": "Gear 2: incorrect ratio (slipping)",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "نسبة غير صحيحة في النقلة 2 (تزحيط)",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0733": {
+  "en": {
+   "title": "Gear 3: incorrect ratio (slipping)",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "نسبة غير صحيحة في النقلة 3 (تزحيط)",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0734": {
+  "en": {
+   "title": "Gear 4: incorrect ratio (slipping)",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "نسبة غير صحيحة في النقلة 4 (تزحيط)",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0735": {
+  "en": {
+   "title": "Gear 5: incorrect ratio (slipping)",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "نسبة غير صحيحة في النقلة 5 (تزحيط)",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0736": {
+  "en": {
+   "title": "Reverse: incorrect ratio (slipping)",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "نسبة غير صحيحة في الرجوع (الريوس)",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0740": {
+  "en": {
+   "title": "Torque converter clutch circuit",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "دائرة قابض محول العزم",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0741": {
+  "en": {
+   "title": "Torque converter clutch stuck off",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "قابض محول العزم لا يعشّق",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0743": {
+  "en": {
+   "title": "Torque converter clutch electrical fault",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "عطل كهربائي في قابض محول العزم",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P0750": {
+  "en": {
+   "title": "Shift solenoid A",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "صمام تبديل القير الأول",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P1000": {
+  "en": {
+   "title": "Ford: self-tests not finished yet (not a fault; normal after a battery change)",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "فورد: الفحوصات الذاتية لم تكتمل بعد (ليس عطلًا، وطبيعي بعد تغيير البطارية)",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P1299": {
+  "en": {
+   "title": "Ford: cylinder head overheat protection active",
+   "advice": "Watch the engine temperature; if it climbs, stop and turn the engine off. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "فورد: حماية رأس المحرك من الحرارة تعمل",
+   "advice": "راقب حرارة المحرك، وإذا ارتفعت أوقف السيارة وأطفئ المحرك. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "P1450": {
+  "en": {
+   "title": "Ford: fuel tank vacuum can't be released",
+   "advice": "Check the fuel cap first: tighten it until it clicks. Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "فورد: تعذر تنفيس ضغط خزان البنزين",
+   "advice": "افحص غطاء البنزين أولًا واقفله حتى تسمع طقة. ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P2096": {
+  "en": {
+   "title": "Fuel trim after the catalytic converter too lean, bank 1",
+   "advice": "Common causes: a vacuum leak, a dirty air-flow sensor or a weak fuel pump. Have it checked this week."
+  },
+  "ar": {
+   "title": "الخليط بعد الدبة فقير، الجهة 1",
+   "advice": "أسباب شائعة: تسريب هواء، أو حساس هواء متسخ، أو ضعف طرمبة البنزين. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P2097": {
+  "en": {
+   "title": "Fuel trim after the catalytic converter too rich, bank 1",
+   "advice": "Common causes: a leaking injector or a dirty air-flow sensor. Have it checked this week."
+  },
+  "ar": {
+   "title": "الخليط بعد الدبة غني، الجهة 1",
+   "advice": "أسباب شائعة: بخاخ يسرّب أو حساس هواء متسخ. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P2195": {
+  "en": {
+   "title": "Oxygen sensor stuck lean (bank 1, before the catalytic converter)",
+   "advice": "Common causes: a vacuum leak, a dirty air-flow sensor or a weak fuel pump. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين يقرأ فقيرًا باستمرار (الجهة 1، قبل الدبة)",
+   "advice": "أسباب شائعة: تسريب هواء، أو حساس هواء متسخ، أو ضعف طرمبة البنزين. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P2196": {
+  "en": {
+   "title": "Oxygen sensor stuck rich (bank 1, before the catalytic converter)",
+   "advice": "Common causes: a leaking injector or a dirty air-flow sensor. Have it checked this week."
+  },
+  "ar": {
+   "title": "حساس الأكسجين يقرأ غنيًا باستمرار (الجهة 1، قبل الدبة)",
+   "advice": "أسباب شائعة: بخاخ يسرّب أو حساس هواء متسخ. افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "P2270": {
+  "en": {
+   "title": "Oxygen sensor stuck lean (bank 1, after the catalytic converter)",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين يقرأ فقيرًا باستمرار (الجهة 1، بعد الدبة)",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "P2271": {
+  "en": {
+   "title": "Oxygen sensor stuck rich (bank 1, after the catalytic converter)",
+   "advice": "Not urgent: have it checked at the next service."
+  },
+  "ar": {
+   "title": "حساس الأكسجين يقرأ غنيًا باستمرار (الجهة 1، بعد الدبة)",
+   "advice": "ليست عاجلة: افحصها في الصيانة القادمة."
+  },
+  "sev": 1
+ },
+ "U0100": {
+  "en": {
+   "title": "Lost communication with the engine computer (check the battery terminals first)",
+   "advice": "The engine can cut out while driving. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "انقطاع الاتصال مع كمبيوتر المحرك (افحص أقطاب البطارية أولًا)",
+   "advice": "قد ينطفئ المحرك أثناء القيادة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "U0101": {
+  "en": {
+   "title": "Lost communication with the transmission computer",
+   "advice": "Drive gently; avoid hard acceleration and long trips. Stop somewhere safe soon and have it checked before driving far."
+  },
+  "ar": {
+   "title": "انقطاع الاتصال مع كمبيوتر القير",
+   "advice": "قُد بهدوء، وتجنب التسارع القوي والمشاوير الطويلة. قف في مكان آمن قريبًا، ولا تقطع مسافة طويلة قبل فحصها."
+  },
+  "sev": 3
+ },
+ "U0121": {
+  "en": {
+   "title": "Lost communication with the ABS brake module (brakes work, anti-lock may be off)",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "انقطاع الاتصال مع وحدة الفرامل المانعة للانغلاق (الفرامل تعمل، وقد يتوقف منع الانغلاق)",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "U0140": {
+  "en": {
+   "title": "Lost communication with the body control module (doors, lights)",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "انقطاع الاتصال مع وحدة التحكم بالهيكل (الأبواب والإضاءة)",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ },
+ "U0155": {
+  "en": {
+   "title": "Lost communication with the instrument cluster",
+   "advice": "Have it checked this week."
+  },
+  "ar": {
+   "title": "انقطاع الاتصال مع لوحة العدادات (الطبلون)",
+   "advice": "افحصها عند فني خلال هذا الأسبوع."
+  },
+  "sev": 2
+ }
+}
