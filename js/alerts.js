@@ -1,0 +1,77 @@
+// Alert rules. Pure: evaluate() gets the last state and the latest readings and returns the
+// new state plus the alerts to sound now. Each alert fires once, then waits to re-arm.
+
+export const DEFAULT_SETTINGS = {
+  coolantMax: 110, coolantRearm: 105, chargeMin: 13.0, chargeSeconds: 30,
+  batteryMin: 12.2, fuelMin: 15, fuelRearm: 20, speedLimit: 120,
+};
+
+const MAX_AGE_MS = 10000;   // rules ignore older readings
+const MOVING_AGE_MS = 5000; // the screen treats older speed as unknown
+
+const FRESH_STATE = {
+  coolantArmed: true, chargeArmed: true, chargeLowSince: null, batteryArmed: true,
+  fuelArmed: true, speedArmed: true, seenCodes: [], milOn: false,
+};
+
+export function evaluate(state, readings, settings, nowMs) {
+  const s = { ...FRESH_STATE, ...(state || {}) };
+  s.seenCodes = [...s.seenCodes];
+  const cfg = { ...DEFAULT_SETTINGS, ...(settings || {}) };
+  const fired = [];
+  const val = (key) => {
+    const r = readings[key];
+    return r && typeof r.value === 'number' && nowMs - r.atMs <= MAX_AGE_MS ? r.value : null;
+  };
+
+  const coolant = val('coolant');
+  if (coolant !== null) {
+    if (s.coolantArmed && coolant >= cfg.coolantMax) { fired.push({ id: 'COOLANT_HIGH' }); s.coolantArmed = false; }
+    else if (!s.coolantArmed && coolant < cfg.coolantRearm) s.coolantArmed = true;
+  }
+
+  const rpm = val('rpm'), volts = val('volts');
+  if (rpm !== null && volts !== null) {
+    if (rpm > 400 && volts < cfg.chargeMin) {
+      if (s.chargeLowSince === null) s.chargeLowSince = nowMs;
+      if (s.chargeArmed && nowMs - s.chargeLowSince >= cfg.chargeSeconds * 1000) {
+        fired.push({ id: 'CHARGING' });
+        s.chargeArmed = false;
+      }
+    } else s.chargeLowSince = null;
+    if (rpm === 0 && volts < cfg.batteryMin && s.batteryArmed) { fired.push({ id: 'BATTERY_WEAK' }); s.batteryArmed = false; }
+  }
+  if (volts !== null) {
+    if (volts >= cfg.chargeMin) s.chargeArmed = true;
+    if (volts > cfg.batteryMin) s.batteryArmed = true;
+  }
+
+  const fuel = val('fuel');
+  if (fuel !== null) {
+    if (s.fuelArmed && fuel < cfg.fuelMin) { fired.push({ id: 'FUEL_LOW' }); s.fuelArmed = false; }
+    else if (!s.fuelArmed && fuel > cfg.fuelRearm) s.fuelArmed = true;
+  }
+
+  const speed = val('speed');
+  if (speed !== null) {
+    if (s.speedArmed && speed > cfg.speedLimit) { fired.push({ id: 'SPEEDING' }); s.speedArmed = false; }
+    else if (!s.speedArmed && speed <= cfg.speedLimit - 5) s.speedArmed = true;
+  }
+
+  const dtc = readings.dtc;
+  if (dtc && nowMs - dtc.atMs <= MAX_AGE_MS) {
+    for (const code of [...(dtc.stored || []), ...(dtc.pending || [])]) {
+      if (!s.seenCodes.includes(code)) { s.seenCodes.push(code); fired.push({ id: 'NEW_DTC', code }); }
+    }
+    if (dtc.milOn && !s.milOn) fired.push({ id: 'MIL_ON' });
+    s.milOn = !!dtc.milOn;
+  }
+  return { state: s, fired };
+}
+
+/** True when the car is (or may be) moving: settings and editing lock then. */
+export function isMoving(readings, nowMs, connected = true) {
+  const r = readings.speed;
+  if (r && nowMs - r.atMs <= MOVING_AGE_MS) return r.value > 5;
+  return connected;
+}
