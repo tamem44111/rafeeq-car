@@ -117,3 +117,12 @@ fieldset:disabled { opacity: 0.45; }
   .gauge[data-key="rpm"] .big { font-size: 14vw; }
   .foot { flex-direction: column; }
 }
+
+/* destinations in settings */
+.place-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+.place-row span { flex: 1; font-size: 19px; }
+.place-add { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.place-add input { flex: 1 1 10em; min-height: 56px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; }
+.adj.on { border-color: var(--accent); color: var(--accent); }
+.places button { -webkit-touch-callout: none; }
+.maps-pick { flex: 1; font-size: 20px; }

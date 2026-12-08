@@ -1,0 +1,9 @@
+{
+  "city": { "name": "Dammam", "lat": 26.4207, "lon": 50.0888 },
+  "source": "Umm al-Qura times for Dammam, the same table as the TV app's PrayerTimesTest (±1 min)",
+  "days": {
+    "2026-12-21": { "fajr": "04:58", "sunrise": "06:23", "dhuhr": "11:38", "asr": "14:33", "maghrib": "16:52", "isha": "18:22" },
+    "2027-02-20": { "fajr": "04:52", "sunrise": "06:12", "dhuhr": "11:53", "asr": "15:08", "maghrib": "17:35", "isha": "19:35" },
+    "2027-06-21": { "fajr": "03:13", "sunrise": "04:47", "dhuhr": "11:41", "asr": "15:07", "maghrib": "18:35", "isha": "20:05" }
+  }
+}

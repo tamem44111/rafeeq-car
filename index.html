@@ -79,7 +79,14 @@
   </fieldset>
 </dialog>
 
+<dialog id="mapsDlg" class="sheet">
+  <div class="sheet-head"><h2 data-t="openWith"></h2><button type="button" class="close" data-t="close"></button></div>
+  <div class="row"><button type="button" class="maps-pick" data-app="google">Google Maps</button><button type="button" class="maps-pick" data-app="waze">Waze</button></div>
+  <p class="hint" data-t="mapsPaused"></p>
+</dialog>
+
 <video id="awake" src="media/keep-awake.mp4" muted loop playsinline></video>
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/trip.js"></script>
 </body>
 </html>
