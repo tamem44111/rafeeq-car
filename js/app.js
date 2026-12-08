@@ -31,6 +31,7 @@ export const app = {
   elm: null,
   poller: null,
   plan: null,
+  supported: [], // PIDs the car answers (mode 01)
   session: 0,
   dtcTable: {},
   hooks: [], // later features add their own render functions here
@@ -79,6 +80,7 @@ async function startSession(link) {
       if (id !== app.session) return;
       app.elm = elm;
       app.plan = planPolling(info.supported);
+      app.supported = info.supported;
       break;
     } catch {
       if (id !== app.session) return;

@@ -126,3 +126,11 @@ fieldset:disabled { opacity: 0.45; }
 .adj.on { border-color: var(--accent); color: var(--accent); }
 .places button { -webkit-touch-callout: none; }
 .maps-pick { flex: 1; font-size: 20px; }
+
+/* AutoCare service */
+.file-btn { display: inline-flex; align-items: center; min-height: 64px; padding: 0 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--text); }
+fieldset:disabled .file-btn { pointer-events: none; }
+.svc { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--panel); margin-bottom: 8px; border-inline-start: 5px solid #5d86a8; }
+.svc.over { border-inline-start-color: var(--bad); }
+.svc-name { font-size: 19px; }
+.svc-when { color: #c9c2b2; font-size: 16px; text-align: end; }

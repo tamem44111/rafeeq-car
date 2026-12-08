@@ -75,6 +75,11 @@
     <label class="field"><span data-t="chargeMin"></span><input name="chargeMin" type="number" inputmode="decimal" min="12" max="14" step="0.1"></label>
     <label class="field"><span data-t="batteryMin"></span><input name="batteryMin" type="number" inputmode="decimal" min="11" max="12.8" step="0.1"></label>
     <div id="settingsExtra"></div>
+    <h3 data-t="service"></h3>
+    <div class="row">
+      <label class="file-btn"><span data-t="autocareUpdate"></span><input class="autocare-file" type="file" accept=".json,application/json" hidden></label>
+      <span class="hint autocare-note"></span>
+    </div>
     <div class="row"><button id="saveSettings" type="button" class="primary small" data-t="save"></button><span id="savedNote" class="hint"></span></div>
   </fieldset>
 </dialog>
@@ -85,8 +90,21 @@
   <p class="hint" data-t="mapsPaused"></p>
 </dialog>
 
+<dialog id="serviceDlg" class="sheet">
+  <div class="sheet-head"><h2 data-t="serviceTitle"></h2><button type="button" class="close" data-t="close"></button></div>
+  <div id="serviceList"></div>
+  <p id="serviceFrom" class="hint"></p>
+  <div class="row">
+    <label id="serviceFileBtn" class="file-btn"><span data-t="autocareUpdate"></span><input class="autocare-file" type="file" accept=".json,application/json" hidden></label>
+    <button id="sendKmBtn" type="button" data-t="sendKm" hidden></button>
+    <span class="hint autocare-note"></span>
+  </div>
+  <p id="sendKmHint" class="hint" data-t="sendKmHint" hidden></p>
+</dialog>
+
 <video id="awake" src="media/keep-awake.mp4" muted loop playsinline></video>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/trip.js"></script>
+<script type="module" src="js/service.js"></script>
 </body>
 </html>

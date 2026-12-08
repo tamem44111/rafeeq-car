@@ -1,0 +1,19 @@
+{
+  "formatVersion": 2,
+  "exportedAt": "2026-12-20T09:00:00.000Z",
+  "cars": [
+    { "make": "Ford", "model": "Taurus", "year": "2013", "mileage": "100000", "plate": "TEST 0000", "id": "c1", "mileageDate": "2026-12-01" }
+  ],
+  "services": [],
+  "reminders": [
+    { "carId": "c1", "type": "Oil Change", "dueDate": "2027-01-10", "dueMileage": "101000", "notes": "", "completed": false, "autoCreated": true, "id": "r1" },
+    { "carId": "c1", "type": "Battery", "dueDate": "2027-01-01", "dueMileage": "", "notes": "", "completed": "True", "autoCreated": true, "id": "r2" },
+    { "carId": "c1", "type": "Air Filter", "dueDate": "", "dueMileage": "100500", "notes": "", "completed": false, "autoCreated": true, "id": "r3" },
+    { "carId": "c1", "type": "Registration Renewal", "dueDate": "2027-06-01", "dueMileage": "", "notes": "", "completed": false, "autoCreated": false, "id": "r4" },
+    { "carId": "c2", "type": "Spark Plugs", "dueDate": "2026-12-22", "dueMileage": "", "notes": "", "completed": false, "autoCreated": true, "id": "r5" },
+    { "carId": "c1", "type": "Inspection", "dueDate": "", "dueMileage": "", "notes": "", "completed": false, "autoCreated": false, "id": "r6" }
+  ],
+  "odometerLogs": [
+    { "id": "1781000000000abc1", "carId": "c1", "km": 99500, "date": "2026-11-20" }
+  ]
+}
