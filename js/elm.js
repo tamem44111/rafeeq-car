@@ -1,0 +1,105 @@
+// Talks to the ELM327 chip in the plug over a Link (js/ble.js, or a fake in the tests):
+// one command at a time, each answer read up to the '>' prompt.
+
+import { cleanResponse } from './elm-parse.js';
+import { decodePid, supportedFromBitmap, atrvVolts } from './pids.js';
+import { parseDtcBytes } from './dtc.js';
+
+const hex2 = (n) => n.toString(16).toUpperCase().padStart(2, '0');
+
+export class Elm {
+  constructor(link, { timeoutMs = 2000 } = {}) {
+    this.link = link;
+    this.timeoutMs = timeoutMs;
+    this.buffer = '';
+    this.pending = null;
+    this.queue = Promise.resolve();
+    this.isCan = true; // set by init(); every car sold since 2008 uses CAN
+    this.protocol = null;
+    this.supported = [];
+    link.onData((chunk) => this.onData(chunk));
+  }
+
+  onData(chunk) {
+    this.buffer += chunk;
+    const end = this.buffer.indexOf('>');
+    if (end < 0 || !this.pending) return;
+    const raw = this.buffer.slice(0, end + 1);
+    this.buffer = this.buffer.slice(end + 1);
+    const done = this.pending;
+    this.pending = null;
+    done(raw);
+  }
+
+  /** Sends one command after the ones before it finish. Resolves with the raw answer up to '>'. */
+  send(cmd, timeoutMs = this.timeoutMs) {
+    const run = () => new Promise((resolve, reject) => {
+      this.buffer = '';
+      const timer = setTimeout(() => { this.pending = null; reject(new Error('TIMEOUT')); }, timeoutMs);
+      this.pending = (raw) => { clearTimeout(timer); resolve(raw); };
+      this.link.write(cmd).catch((e) => { clearTimeout(timer); this.pending = null; reject(e); });
+    });
+    const result = this.queue.then(run, run);
+    this.queue = result.catch(() => {});
+    return result;
+  }
+
+  async init() {
+    for (const [cmd, ms] of [['ATZ', 5000], ['ATE0'], ['ATL0'], ['ATS0'], ['ATH0'], ['ATAT1'], ['ATSP0']]) {
+      await this.send(cmd, ms);
+    }
+    const first = cleanResponse(await this.send('0100', 10000));
+    if (!first.ok) throw new Error(first.error);
+    const supported = new Set(bitmaps(first.bytes, 0x00));
+    this.protocol = (await this.send('ATDPN')).replace(/[\s>]/g, '');
+    this.isCan = /^A?[6-9]$/i.test(this.protocol);
+    for (let base = 0x20; base <= 0xA0 && supported.has(base); base += 0x20) {
+      const r = cleanResponse(await this.send('01' + hex2(base)));
+      if (!r.ok) break;
+      bitmaps(r.bytes, base).forEach((p) => supported.add(p));
+    }
+    this.supported = [...supported].sort((a, b) => a - b);
+    return { protocol: this.protocol, isCan: this.isCan, supported: this.supported };
+  }
+
+  /** One mode 01 reading, or null if the car has no answer for it. */
+  async pid(pid) {
+    const r = cleanResponse(await this.send('01' + hex2(pid)));
+    if (!r.ok || r.bytes[0] !== 0x41 || r.bytes[1] !== pid) return null;
+    return decodePid(pid, r.bytes.slice(2));
+  }
+
+  /** Battery voltage measured by the plug itself (for cars without PID 0x42). */
+  async volts() {
+    return atrvVolts(await this.send('ATRV'));
+  }
+
+  async dtcs() {
+    const status = await this.pid(0x01);
+    const codes = async (cmd) => {
+      const r = cleanResponse(await this.send(cmd, 5000));
+      return r.ok ? parseDtcBytes(r.bytes, this.isCan) : [];
+    };
+    const stored = await codes('03');
+    const pending = await codes('07');
+    return { stored, pending, milOn: status ? status.milOn : false };
+  }
+
+  /** Mode 04. The screen only offers it while stopped, after a confirm. */
+  async clearDtcs() {
+    const r = cleanResponse(await this.send('04', 5000));
+    return r.ok && r.bytes[0] === 0x44;
+  }
+}
+
+/** The supported PIDs in a bitmap answer, from every computer that answered. */
+function bitmaps(bytes, base) {
+  const out = [];
+  for (let i = 0; i + 5 < bytes.length; ) {
+    if (bytes[i] === 0x41 && bytes[i + 1] === base) {
+      out.push(...supportedFromBitmap(base, bytes.slice(i + 2, i + 6)));
+      i += 6;
+    } else i++;
+  }
+  return [...new Set(out)];
+}
