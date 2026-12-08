@@ -90,9 +90,10 @@ dialog h2 { margin: 0; font-size: 24px; }
 dialog h3 { margin: 14px 0 6px; font-size: 16px; color: var(--muted); font-weight: 500; }
 .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
 .row.end { justify-content: flex-end; }
-.code { padding: 12px 14px; border-radius: 14px; background: var(--panel); margin-bottom: 8px; border-inline-start: 5px solid var(--wait); }
-.code.sev3 { border-inline-start-color: var(--bad); }
-.code.sev1 { border-inline-start-color: #5d86a8; }
+.code { --sev: var(--wait); padding: 12px 14px; border-radius: 14px; margin-bottom: 8px; border: 1px solid var(--sev); background: color-mix(in srgb, var(--sev) 10%, var(--panel)); }
+.code.sev3 { --sev: var(--bad); }
+.code.sev1 { --sev: #5d86a8; }
+.code .sev { color: var(--sev); }
 .code-head { display: flex; justify-content: space-between; gap: 10px; }
 .code-id { font-weight: 700; font-variant-numeric: tabular-nums; }
 .sev { font-size: 15px; color: var(--muted); }
@@ -130,7 +131,7 @@ fieldset:disabled { opacity: 0.45; }
 /* AutoCare service */
 .file-btn { display: inline-flex; align-items: center; min-height: 64px; padding: 0 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--text); }
 fieldset:disabled .file-btn { pointer-events: none; }
-.svc { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--panel); margin-bottom: 8px; border-inline-start: 5px solid #5d86a8; }
-.svc.over { border-inline-start-color: var(--bad); }
+.svc { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--panel); margin-bottom: 8px; border: 1px solid var(--line); }
+.svc.over { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--panel)); }
 .svc-name { font-size: 19px; }
 .svc-when { color: #c9c2b2; font-size: 16px; text-align: end; }
