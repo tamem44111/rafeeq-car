@@ -1,8 +1,10 @@
 // AutoCare link: the next services on the main screen (from an AutoCare backup the owner
 // picks), and, if the car reports its odometer, a file that adds the km to AutoCare.
-// Only the short summary is kept on this phone, never the backup itself.
+// Only the short summary is kept on this phone, never the backup itself. The km left are
+// lowered by the distance driven since the file (from speed), shown as an estimate.
 
-import { app, tr, moving, render } from './app.js';
+import { app, tr, moving, render, readingHooks } from './app.js';
+import { addDistance, sinceFile } from './odo.js';
 import { summarize, odometerFile, daysUntil, isOlder, rankUpcoming, validSummary } from './autocare.js';
 import { riyadhDate } from './prayer.js';
 import * as store from './store.js';
@@ -12,6 +14,23 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 
 let summary = validSummary(store.get('autocare', null)); // storage is never trusted as is
+let driven = sinceFile(store.get('kmSince', null), summary); // {key, km} since this file, or null
+let odo = null; // the speed adder, this page only
+let savedTenth = driven ? Math.floor(driven.km * 10) : 0;
+
+function onSpeed(key, value, atMs) {
+  if (key !== 'speed' || !driven) return;
+  const before = odo ? odo.km : 0;
+  odo = addDistance(odo, value, atMs);
+  driven.km += odo.km - before;
+  if (Math.floor(driven.km * 10) !== savedTenth) { // saved every 100 m, not every second
+    savedTenth = Math.floor(driven.km * 10);
+    store.set('kmSince', driven);
+  }
+}
+
+/** Whole km driven since the file, once there is at least 1. */
+const drivenKm = () => (driven && driven.km >= 1 ? Math.round(driven.km) : 0);
 
 const nf = () => new Intl.NumberFormat('en-US');
 const svcName = (type) => {
@@ -22,7 +41,14 @@ const svcName = (type) => {
 
 /** Days left are worked out again each day (km left stay as of the AutoCare file), then re-ranked. */
 function liveList(today) {
-  return summary ? rankUpcoming(summary.upcoming.map((u) => ({ ...u, daysLeft: daysUntil(today, u.dueDate) }))) : [];
+  if (!summary) return [];
+  const km = drivenKm();
+  return rankUpcoming(summary.upcoming.map((u) => ({
+    ...u,
+    daysLeft: daysUntil(today, u.dueDate),
+    kmLeft: u.kmLeft === null ? null : u.kmLeft - km,
+    estimated: km > 0 && u.kmLeft !== null,
+  })));
 }
 
 function dateText(iso) {
@@ -32,7 +58,10 @@ function dateText(iso) {
 
 function soonText(u) {
   const parts = [];
-  if (u.kmLeft !== null) parts.push(u.kmLeft < 0 ? tr('kmOver', { n: nf().format(-u.kmLeft) }) : tr('kmIn', { n: nf().format(u.kmLeft) }));
+  if (u.kmLeft !== null) {
+    const n = (u.estimated ? '≈' : '') + nf().format(Math.abs(u.kmLeft));
+    parts.push(u.kmLeft < 0 ? tr('kmOver', { n }) : tr('kmIn', { n }));
+  }
   if (u.daysLeft !== null) {
     parts.push(u.daysLeft < 0 ? tr('daysOver', { n: -u.daysLeft }) : u.daysLeft === 0 ? tr('dueToday') : tr('daysIn', { n: u.daysLeft }));
   }
@@ -100,6 +129,7 @@ function renderSheet() {
     km.dir = 'ltr';
     km.textContent = nf().format(summary.mileage);
     from.append(`${tr('fromFile')} `, d, `. ${tr('carKm')}: `, km, ` ${tr('km')}.`);
+    if (drivenKm()) from.append(` ${tr('kmDriven', { n: nf().format(drivenKm()) })}`);
   }
   renderSheetButtons();
 }
@@ -131,6 +161,9 @@ async function onFile(e) {
     } else {
       summary = next;
       store.set('autocare', next);
+      driven = sinceFile(store.get('kmSince', null), next); // the same file again keeps its km
+      savedTenth = Math.floor(driven.km * 10);
+      store.set('kmSince', driven);
       note(tr('autocareLoaded'));
     }
   } catch {
@@ -173,4 +206,5 @@ $('#sendKmBtn').addEventListener('click', sendKm);
 $$('.autocare-file').forEach((el) => el.addEventListener('change', onFile));
 $('#settingsBtn').addEventListener('click', () => note(''));
 app.hooks.push(renderLine);
+readingHooks.push(onSpeed);
 render();

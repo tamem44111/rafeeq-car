@@ -1,7 +1,7 @@
 // Offline copy of the app, so it opens with no signal. Cache first; the cache name is a
 // hash of the files (tools/sw-version.mjs), so a new version replaces the old one whole.
 // The keep-awake video is left to the network: Safari plays video only with range requests.
-const CACHE = 'rafeeq-b1cecee9ad';
+const CACHE = 'rafeeq-20cb1b9a53';
 const FILES = [
   './',
   'audio/ar/BATTERY_WEAK.mp3',
@@ -37,6 +37,7 @@ const FILES = [
   'js/history.js',
   'js/i18n.js',
   'js/pids.js',
+  'js/odo.js',
   'js/places.js',
   'js/poller.js',
   'js/prayer.js',

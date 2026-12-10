@@ -46,6 +46,8 @@ export const app = {
 export const tr = (key, vars) => t(key, app.lang, vars);
 /** Other features may reword an alert before it is shown and spoken: (alert, nowMs) => alert. */
 export const variants = [];
+/** Other features that need every reading: (key, value, atMs) => void. */
+export const readingHooks = [];
 export const moving = () => isMoving(app.readings, Date.now(), app.status === 'connected');
 const stopped = () => isStopped(app.readings, Date.now());
 
@@ -204,6 +206,9 @@ function setStatus(status, hint) {
 function onReading(key, value, atMs) {
   app.readings[key] = { value, atMs };
   if (key === 'rpm') onCheck(crank.rpm(atMs, value));
+  for (const fn of readingHooks) {
+    try { fn(key, value, atMs); } catch (e) { console.error(e); }
+  }
   runRules();
   scheduleRender();
 }
