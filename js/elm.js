@@ -58,10 +58,15 @@ export class Elm {
     });
   }
 
-  async init() {
+  /**
+   * Resets the plug and asks the car what it supports. `protocol` (a digit from an earlier
+   * connect) skips the automatic search, so a car that is off says so in a second, not ten.
+   */
+  async init({ protocol = null } = {}) {
+    const sp = typeof protocol === 'string' && /^[1-9A-C]$/i.test(protocol) ? `ATSP${protocol.toUpperCase()}` : 'ATSP0';
     // The plug itself answers these, car or no car: no answer means the plug is stuck.
     try {
-      for (const [cmd, ms] of [['ATZ', this.timeoutMs * 2.5], ['ATE0'], ['ATL0'], ['ATS0'], ['ATH0'], ['ATAT1'], ['ATSP0']]) {
+      for (const [cmd, ms] of [['ATZ', this.timeoutMs * 2.5], ['ATE0'], ['ATL0'], ['ATS0'], ['ATH0'], ['ATAT1'], [sp]]) {
         await this.send(cmd, ms);
       }
     } catch (e) {
@@ -72,13 +77,15 @@ export class Elm {
     const supported = new Set(bitmaps(first.bytes, 0x00));
     this.protocol = (await this.send('ATDPN')).replace(/[\s>]/g, '');
     this.isCan = /^A?[6-9]$/i.test(this.protocol);
+    const digit = this.protocol.replace(/^A/i, '');
+    this.protocolDigit = /^[1-9A-C]$/i.test(digit) ? digit.toUpperCase() : null;
     for (let base = 0x20; base <= 0xA0 && supported.has(base); base += 0x20) {
       const r = cleanResponse(await this.send('01' + hex2(base)));
       if (!r.ok) break;
       bitmaps(r.bytes, base).forEach((p) => supported.add(p));
     }
     this.supported = [...supported].sort((a, b) => a - b);
-    return { protocol: this.protocol, isCan: this.isCan, supported: this.supported };
+    return { protocol: this.protocol, protocolDigit: this.protocolDigit, isCan: this.isCan, supported: this.supported };
   }
 
   /** One mode 01 reading, or null if the car has no answer for it. */

@@ -71,3 +71,41 @@ test('while speed and rpm are silent, the slower reads wait', async () => {
   poller.stop();
   assert.deepEqual([...new Set(asked)], [0x0D, 0x0C]);
 });
+
+test('engine off (rpm under 400): the plug voltage is read every tick for the battery check', async () => {
+  const asked = [];
+  let rpm = 0;
+  const elm = {
+    async pid(p) { asked.push(p); return { 0x0D: 0, 0x0C: rpm }[p] ?? null; },
+    async volts() { asked.push('ATRV'); return 12.5; },
+    async dtcs() { return { stored: [], pending: [], milOn: false }; },
+  };
+  const got = [];
+  const poller = new Poller(elm, { fast: [0x0D, 0x0C], slow: [], useAtrv: false }, {
+    onEngineOffVolts: (v, at) => got.push([v, typeof at]),
+    fastMs: 1000, crankMs: 5, slowMs: 100000, dtcMs: 100000,
+  });
+  poller.start();
+  await new Promise((r) => setTimeout(r, 40));
+  const whileOff = got.length;
+  rpm = 800;
+  await new Promise((r) => setTimeout(r, 30));
+  poller.stop();
+  assert.ok(whileOff >= 3, `ticks fast while the engine is off (${whileOff})`);
+  assert.deepEqual(got[0], [12.5, 'number']);
+  assert.ok(got.length <= whileOff + 1, 'stops once the engine runs');
+});
+
+test('no battery-check callback: no extra voltage reads', async () => {
+  const asked = [];
+  const elm = {
+    async pid(p) { asked.push(p); return { 0x0D: 0, 0x0C: 0 }[p] ?? null; },
+    async volts() { asked.push('ATRV'); return 12.5; },
+    async dtcs() { return { stored: [], pending: [], milOn: false }; },
+  };
+  const poller = new Poller(elm, { fast: [0x0D, 0x0C], slow: [], useAtrv: false }, { fastMs: 5, slowMs: 100000, dtcMs: 100000 });
+  poller.start();
+  await new Promise((r) => setTimeout(r, 25));
+  poller.stop();
+  assert.ok(!asked.includes('ATRV'));
+});

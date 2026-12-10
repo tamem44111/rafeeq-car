@@ -134,3 +134,24 @@ test('a plug that says nothing at all is told apart from a car that is off', asy
   const elm = new Elm(new FakeLink({}), { timeoutMs: 20, settleMs: 1 });
   await assert.rejects(elm.init(), /PLUG_SILENT/);
 });
+
+test('init uses a known protocol directly (a car that is off answers fast), and reports the digit', async () => {
+  const link = new FakeLink({
+    ATZ: '\r\rELM327 v1.5\r\r>', ATE0: OK, ATL0: OK, ATS0: OK, ATH0: OK, ATAT1: OK, ATSP6: OK,
+    '0100': '41 00 BE 3F A8 13\r\r>', '0120': '41 20 00 00 00 00\r\r>', ATDPN: '6\r\r>',
+  });
+  const r = await new Elm(link).init({ protocol: '6' });
+  assert.ok(link.written.includes('ATSP6\r') && !link.written.includes('ATSP0\r'));
+  assert.equal(r.protocolDigit, '6');
+  assert.equal(r.isCan, true);
+});
+
+test('init ignores a stored protocol that is not a protocol digit', async () => {
+  const link = new FakeLink({
+    ATZ: '\r\rELM327 v1.5\r\r>', ATE0: OK, ATL0: OK, ATS0: OK, ATH0: OK, ATAT1: OK, ATSP0: OK,
+    '0100': '41 00 BE 3F A8 13\r\r>', '0120': '41 20 00 00 00 00\r\r>', ATDPN: 'A6\r\r>',
+  });
+  const r = await new Elm(link).init({ protocol: '6; ATMA' });
+  assert.ok(link.written.includes('ATSP0\r'));
+  assert.equal(r.protocolDigit, '6');
+});

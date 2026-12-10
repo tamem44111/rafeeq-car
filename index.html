@@ -40,6 +40,7 @@
 <footer class="foot">
   <button id="codesBtn" class="line" type="button"></button>
   <button id="serviceBtn" class="line" type="button" hidden></button>
+  <button id="batteryBtn" class="line" type="button" hidden></button>
 </footer>
 <nav id="places" class="places" hidden></nav>
 
@@ -60,6 +61,12 @@
       <button id="clearNo" type="button" data-t="cancel"></button>
     </div>
   </div>
+</dialog>
+
+<dialog id="batteryDlg" class="sheet">
+  <div class="sheet-head"><h2 data-t="batteryTitle"></h2><button type="button" class="close" data-t="close"></button></div>
+  <div id="batteryList"></div>
+  <p class="hint" data-t="batteryHow"></p>
 </dialog>
 
 <dialog id="settingsDlg" class="sheet">

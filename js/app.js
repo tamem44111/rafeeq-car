@@ -8,6 +8,7 @@ import { evaluate, isMoving, isStopped, isStale, DEFAULT_SETTINGS } from './aler
 import { explain } from './dtc.js';
 import { mergeHistory, validHistory, readinessText, shareText, dayText } from './history.js';
 import { riyadhDate } from './prayer.js';
+import { CrankWatch, verdict, addCheck, validChecks } from './battery.js';
 import * as sound from './sound.js';
 import { keepAwake } from './wake.js';
 import * as store from './store.js';
@@ -38,6 +39,7 @@ export const app = {
   session: 0,
   dtcTable: {},
   dtcHistory: validHistory(store.get('dtcHistory', null)), // every code seen, with dates
+  batteryChecks: validChecks(store.get('batteryChecks', null)), // voltage at each engine start
   hooks: [], // later features add their own render functions here
 };
 
@@ -89,8 +91,10 @@ async function waitForCar(elm, link, id, status) {
   setStatus(status, '');
   for (let attempt = 0; ; attempt++) {
     try {
-      const info = await elm.init();
+      // the protocol found last time answers fast; every 4th try searches, in case the car changed
+      const info = await elm.init({ protocol: attempt % 4 === 3 ? null : store.get('protocol', null) });
       if (id !== app.session) return;
+      if (info.protocolDigit) store.set('protocol', info.protocolDigit);
       app.elm = elm;
       app.plan = planPolling(info.supported);
       app.supported = info.supported;
@@ -98,19 +102,46 @@ async function waitForCar(elm, link, id, status) {
     } catch (e) {
       if (id !== app.session) return;
       if (link.connected === false) { onDrop(); return; } // the plug went without saying so
-      setStatus('waitingCar', tr(e && e.message === 'PLUG_SILENT' ? 'plugSilent' : 'waitingHint'));
-      await sleep(BACKOFF[Math.min(attempt, BACKOFF.length - 1)]);
+      const silent = e && e.message === 'PLUG_SILENT';
+      setStatus('waitingCar', tr(silent ? 'plugSilent' : 'waitingHint'));
+      const wait = BACKOFF[Math.min(attempt, BACKOFF.length - 1)];
+      if (silent) await sleep(wait); else await sampleVolts(elm, wait, id);
       if (id !== app.session) return;
     }
   }
   app.poller = new Poller(elm, app.plan, {
     onReading,
     onDtcs,
+    onEngineOffVolts: (v, atMs) => { if (id === app.session) onCheck(crank.feed(atMs, v)); },
     // speed and rpm stopped answering: engine off, or the plug lost the car
     onSilent: () => { if (id === app.session) waitForCar(elm, link, id, 'waitingCar'); },
   });
   app.poller.start();
   setStatus(link.demo ? 'demo' : 'connected', '');
+}
+
+// ---------- battery check at start ----------
+
+const crank = new CrankWatch();
+
+/** While the car doesn't answer (ignition off) the plug still measures the battery. */
+async function sampleVolts(elm, ms, id) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    const v = await elm.volts().catch(() => null);
+    if (id !== app.session) return;
+    onCheck(crank.feed(Date.now(), v));
+    await sleep(300);
+    if (id !== app.session) return;
+  }
+}
+
+function onCheck(check) {
+  if (!check) return;
+  app.batteryChecks = addCheck(app.batteryChecks, check);
+  store.set('batteryChecks', app.batteryChecks);
+  if (verdict(check.crankMin) === 'weak') showBanner(tr('crankWeak', { v: check.crankMin.toFixed(1) }), '', 2);
+  render();
 }
 
 function onDrop() {
@@ -172,6 +203,7 @@ function setStatus(status, hint) {
 
 function onReading(key, value, atMs) {
   app.readings[key] = { value, atMs };
+  if (key === 'rpm') onCheck(crank.rpm(atMs, value));
   runRules();
   scheduleRender();
 }
@@ -223,8 +255,8 @@ export function showBanner(text, code, level) {
   b.textContent = text;
   if (code) {
     const c = document.createElement('bdi');
-    c.textContent = ` ${code}`;
-    b.append(c);
+    c.textContent = code;
+    b.append(' ', c); // the space outside the isolate, or it lands on the wrong side in Arabic
   }
   b.hidden = false;
   clearTimeout(bannerTimer);
@@ -278,6 +310,7 @@ export function render() {
   });
 
   renderCodesLine();
+  renderBatteryLine();
   for (const fn of app.hooks) {
     try { fn(now); } catch (e) { console.error(e); } // one broken part never stops the screen
   }
@@ -295,6 +328,45 @@ function renderCodesLine() {
   else btn.textContent = codes.length === 1 ? tr('codeOne') : tr('codesCount', { n: codes.length });
   // also opens with no codes: the self-tests and the history are in the sheet
   btn.disabled = !d && !app.dtcHistory.length;
+}
+
+// ---------- battery checks ----------
+
+const voltsText = (v) => v.toFixed(1);
+
+function renderBatteryLine() {
+  const btn = $('#batteryBtn');
+  const last = app.batteryChecks[0];
+  btn.hidden = !last;
+  if (!last) return;
+  btn.textContent = last.started
+    ? tr('batteryLine', { v: voltsText(last.crankMin), verdict: tr('bat_' + verdict(last.crankMin)) })
+    : tr('batteryNoStart', { v: voltsText(last.crankMin) });
+  btn.classList.toggle('warn', !last.started || verdict(last.crankMin) !== 'good');
+}
+
+function openBattery() {
+  const list = $('#batteryList');
+  list.replaceChildren();
+  const when = new Intl.DateTimeFormat(app.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB',
+    { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Riyadh' });
+  for (const c of app.batteryChecks) {
+    const row = document.createElement('div');
+    row.className = `svc bat-${c.started ? verdict(c.crankMin) : 'weak'}`;
+    const day = document.createElement('span');
+    day.className = 'svc-name';
+    day.textContent = when.format(new Date(c.atMs));
+    const what = document.createElement('span');
+    what.className = 'svc-when';
+    const parts = [tr('batteryLow', { v: voltsText(c.crankMin) })];
+    if (c.rest !== null) parts.push(tr('batteryRest', { v: voltsText(c.rest) }));
+    parts.push(c.started ? tr('bat_' + verdict(c.crankMin)) : tr('noStart'));
+    what.textContent = parts.join(' · ');
+    row.append(day, what);
+    list.append(row);
+  }
+  $('#batteryDlg').showModal();
+  $('#batteryDlg').scrollTop = 0;
 }
 
 // ---------- fault codes sheet ----------
@@ -442,6 +514,7 @@ function start() {
   $('#clearYes').addEventListener('click', clearCodes);
   $('#clearNo').addEventListener('click', () => { $('#clearConfirm').hidden = true; });
   $('#shareCodes').addEventListener('click', shareCodes);
+  $('#batteryBtn').addEventListener('click', openBattery);
   $('#saveSettings').addEventListener('click', saveSettings);
   $$('.lang').forEach((b) => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
   $$('dialog .close').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));

@@ -140,3 +140,5 @@ fieldset:disabled .file-btn { pointer-events: none; }
 .svc-when { color: #c9c2b2; font-size: 16px; text-align: end; }
 .code.gone { opacity: 0.8; border-style: dashed; }
 .readiness { margin: 12px 0 4px; font-size: 18px; }
+.svc.bat-fair .svc-when { color: #ffd79a; }
+.svc.bat-weak .svc-when { color: #ff9a90; }

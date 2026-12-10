@@ -1,8 +1,10 @@
 // What to ask the car and how often: speed and rpm every second, the rest every 10 s,
-// fault codes every 30 s. Only readings the car said it supports are asked.
+// fault codes every 30 s. Only readings the car said it supports are asked. While the engine
+// is off (rpm under 400) the plug's own voltage is read every tick, faster, for the battery check.
 
 const FAST = [0x0D, 0x0C];
 const SILENT_TICKS = 5;
+const RUNNING_RPM = 400;
 const SLOW = [0x05, 0x42, 0x2F, 0x5C, 0x46];
 export const KEYS = { 0x0D: 'speed', 0x0C: 'rpm', 0x05: 'coolant', 0x42: 'volts', 0x2F: 'fuel', 0x5C: 'oil', 0x46: 'ambient' };
 
@@ -16,8 +18,9 @@ export function planPolling(supported) {
 
 export class Poller {
   constructor(elm, plan, { onReading = () => {}, onDtcs = () => {}, onError = () => {}, onSilent = () => {},
-    now = Date.now, fastMs = 1000, slowMs = 10000, dtcMs = 30000 } = {}) {
-    Object.assign(this, { elm, plan, onReading, onDtcs, onError, onSilent, now, fastMs, slowMs, dtcMs });
+    onEngineOffVolts = null, now = Date.now, fastMs = 1000, crankMs = 300, slowMs = 10000, dtcMs = 30000 } = {}) {
+    Object.assign(this, { elm, plan, onReading, onDtcs, onError, onSilent, onEngineOffVolts, now, fastMs, crankMs, slowMs, dtcMs });
+    this.lastRpm = null;
     this.running = false;
     this.misses = 0;
     this.timer = null;
@@ -51,6 +54,13 @@ export class Poller {
       return;
     }
     if (heard) this.misses = 0;
+    const engineOff = !!this.onEngineOffVolts && this.lastRpm !== null && this.lastRpm < RUNNING_RPM;
+    if (engineOff) {
+      await this.guard(async () => {
+        const v = await this.elm.volts();
+        if (v !== null && this.running) this.onEngineOffVolts(v, this.now());
+      });
+    }
     // While silent, the slower reads wait, so a dead plug is noticed in seconds, not a minute.
     if (!silent && started >= this.nextSlow) {
       this.nextSlow = started + this.slowMs;
@@ -70,12 +80,14 @@ export class Poller {
       });
     }
     if (!this.running) return;
-    this.timer = setTimeout(() => this.tick(), Math.max(0, this.fastMs - (this.now() - started)));
+    const every = engineOff ? this.crankMs : this.fastMs;
+    this.timer = setTimeout(() => this.tick(), Math.max(0, every - (this.now() - started)));
   }
 
   /** One reading; true if the car answered. */
   async read(pid) {
     const v = await this.elm.pid(pid);
+    if (pid === 0x0C && v !== null) this.lastRpm = v;
     if (v !== null && this.running) this.onReading(KEYS[pid], v, this.now());
     return v !== null;
   }
