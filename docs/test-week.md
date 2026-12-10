@@ -33,6 +33,25 @@ Open `https://tamem44111.github.io/rafeeq-car/` in Bluefy and bookmark it.
 | S9 | Engine off, plug still in, Rafeeq open | Within about 10 s the status says "Turn the ignition on"; start the engine and it carries on by itself | |
 | S10 | While it says "Turn the ignition on", tap **Stop** | The Connect button comes back | |
 
+## Part 1b. New features (once each)
+
+| # | Check | Expected | Result |
+|---|---|---|---|
+| N1 | Open Rafeeq and Connect **before** starting the engine (ignition off), then start the car | The bottom line says "Battery at start: … V · good / watch it / weak". Write the volts: | |
+| N2 | Do N1 on 3 different mornings; tap the battery line | The sheet lists each start with the lowest volts and the volts before the start | |
+| N3 | Connect with the car parked | The riding dua shows over the gauges; it goes when you drive off, or when tapped | |
+| N4 | Settings → turn **Remember where I park** on → Save | iPhone asks for location for Bluefy (allow it). If it says location is not allowed, note it: | |
+| N5 | After a drive with N4 on: stop the engine, walk away, open Rafeeq | A **Where I parked** button; it opens walking directions in Google Maps to the car | |
+| N6 | Turn **Remember where I park** off → Save | The Where I parked button goes (the place is deleted) | |
+| N7 | Let the fuel drop under the low-fuel setting (or set it to 60 % for the test, then back) | A **Nearest petrol** button; it opens a petrol search near you | |
+| N8 | 10 minutes before a prayer | A **Nearest mosque** button; it opens a mosque search; it goes 20 min after the prayer | |
+| N9 | Tap the fault-codes line with no codes | The sheet opens with "No fault codes" and "Self-tests: N of M done" | |
+| N10 | In the codes sheet, stopped: **Send to mechanic** | The iPhone share sheet (or WhatsApp) opens with the codes as text, no VIN or km | |
+| N11 | After clearing codes (only if you ever do): look at the self-tests line each day | The count goes up as the car re-checks itself; write how many days it took: | |
+| N12 | With an AutoCare file loaded, drive 20+ km, open the service sheet | It says about how many km you drove since the file, and the km left show "≈" | |
+| N13 | Ramadan (from 8 Feb 2027): the top bar | Maghrib shows as "الإفطار", Fajr as "نهاية السحور" | |
+| N14 | Ramadan, the last hour before Maghrib, speed alert test (Part 3 with limit 1) | The voice says "الفطور قريب، لا تستعجل. خفّف السرعة." | |
+
 ## Part 2. Every drive, 7 days
 
 Glance at these at a red light or after parking, never while moving.
@@ -71,6 +90,13 @@ Note any morning the car was slow to start: ______
   that file, days left count down by themselves. Picking an older file changes nothing.
 - If the plug drops while driving, settings stay locked for 2 minutes in case the car is
   still moving.
+- The battery check only works when Rafeeq is open and connected **before** the engine
+  starts. Opened after, there is nothing to measure.
+- The km driven since the AutoCare file are worked out from speed, so they are an
+  estimate (shown with "≈"). They are never sent to AutoCare.
+- "Where I parked" needs the iPhone's location and works only when it is turned on.
+- The Nearest buttons search around the phone; the first result is not always the closest
+  one in Waze.
 
 ## Part 5. After the week
 
