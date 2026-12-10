@@ -1,7 +1,8 @@
 // Next prayer in the top bar, and up to 4 destination buttons that open Google Maps or Waze.
 
-import { app, tr, moving, render } from './app.js';
-import { computeDay, nextPrayer, riyadhDate } from './prayer.js';
+import { app, tr, moving, render, variants } from './app.js';
+import { computeDay, nextPrayer, riyadhDate, ramadanAt, timeMs } from './prayer.js';
+import { rushVariant } from './alerts.js';
 import { parseLatLon, mapsLink } from './places.js';
 import * as store from './store.js';
 
@@ -30,6 +31,19 @@ const twelveHour = (hhmm) => {
   return `${h % 12 || 12}:${String(m).padStart(2, '0')}`;
 };
 
+/** In Ramadan Maghrib is shown as Iftar and Fajr as the end of Suhoor. */
+function prayerLabel(next) {
+  const ramadan = ramadanAt(riyadhDate(next.atMs), app.settings.hijriAdjust || 0);
+  if (ramadan && next.name === 'maghrib') return 'prayer_iftar';
+  if (ramadan && next.name === 'fajr') return 'prayer_suhoor';
+  return 'prayer_' + next.name;
+}
+
+function iftarRush(alert, now) {
+  const day = riyadhDate(now);
+  return rushVariant(alert, now, timeMs(day, times(now).today.maghrib), ramadanAt(day, app.settings.hijriAdjust || 0));
+}
+
 function renderPrayer(now) {
   const { today, tomorrow } = times(now);
   const next = nextPrayer(now, today, tomorrow);
@@ -40,7 +54,7 @@ function renderPrayer(now) {
   el.hidden = false;
   el.replaceChildren();
   const what = document.createElement('span');
-  what.textContent = `${tr('prayer_' + next.name)} `;
+  what.textContent = `${tr(prayerLabel(next))} `;
   const at = document.createElement('bdi');
   at.className = 'num';
   at.textContent = twelveHour(hhmm);
@@ -166,5 +180,6 @@ document.querySelectorAll('.maps-pick').forEach((b) => b.addEventListener('click
   if (pickFor) open(mapsLink(pickFor, mapsApp));
 }));
 app.hooks.push(renderPrayer);
+variants.push(iftarRush);
 renderPlaces();
 render();

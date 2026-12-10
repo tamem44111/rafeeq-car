@@ -90,16 +90,40 @@ export function riyadhDate(nowMs, plusDays = 0) {
   return new Date(nowMs + ZONE * 3600000 + plusDays * DAY_MS).toISOString().slice(0, 10);
 }
 
+/** A Riyadh day "YYYY-MM-DD" and "HH:MM" as epoch ms. */
+export function timeMs(dateIso, hhmm) {
+  const [h, m] = hhmm.split(':').map(Number);
+  return Date.parse(`${dateIso}T00:00:00+03:00`) + (h * 60 + m) * 60000;
+}
+
 /** The next of the five prayers after nowMs (never sunrise). */
 export function nextPrayer(nowMs, todayTimes, tomorrowTimes) {
-  const dayStart = Date.parse(`${riyadhDate(nowMs)}T00:00:00+03:00`);
-  const at = (times, name, plus) => {
-    const [h, m] = times[name].split(':').map(Number);
-    return dayStart + plus * DAY_MS + (h * 60 + m) * 60000;
-  };
+  const today = riyadhDate(nowMs);
   for (const name of PRAYERS) {
-    const atMs = at(todayTimes, name, 0);
+    const atMs = timeMs(today, todayTimes[name]);
     if (atMs > nowMs) return { name, atMs };
   }
-  return { name: 'fajr', atMs: at(tomorrowTimes, 'fajr', 1) };
+  return { name: 'fajr', atMs: timeMs(riyadhDate(nowMs, 1), tomorrowTimes.fajr) };
+}
+
+/** The last of today's five prayers already called (never sunrise), or null before Fajr. */
+export function prevPrayer(nowMs, todayTimes) {
+  const today = riyadhDate(nowMs);
+  let prev = null;
+  for (const name of PRAYERS) {
+    const atMs = timeMs(today, todayTimes[name]);
+    if (atMs <= nowMs) prev = { name, atMs };
+  }
+  return prev;
+}
+
+/** True on a day of Ramadan (Umm al-Qura, with the owner's Hijri adjustment). */
+export function ramadanAt(dateIso, adjust = 0) {
+  return hijri(dateIso, adjust).month === 9;
+}
+
+/** The last hour before Maghrib: people rush home for Iftar. */
+export function iftarHour(nowMs, maghribMs) {
+  const left = maghribMs - nowMs;
+  return left >= 0 && left <= 3600000;
 }

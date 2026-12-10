@@ -2,7 +2,7 @@
 // tools/make-voice.py); the phone's own voice reads the banner only if a clip is missing.
 // iOS only allows sound after a tap, so unlock() runs on the Connect tap.
 
-export const CLIP_IDS = ['COOLANT_HIGH', 'CHARGING', 'BATTERY_WEAK', 'FUEL_LOW', 'SPEEDING', 'NEW_DTC', 'MIL_ON'];
+export const CLIP_IDS = ['COOLANT_HIGH', 'HEAT_RISING', 'CHARGING', 'BATTERY_WEAK', 'FUEL_LOW', 'SPEEDING', 'SPEEDING_IFTAR', 'NEW_DTC', 'MIL_ON'];
 export const clipPath = (id, lang) => `audio/${lang}/${id}.mp3`;
 
 let ctx = null;

@@ -1,5 +1,8 @@
 {
-  "voices": { "ar": "ar-SA-HamedNeural", "en": "en-US-AndrewNeural" },
+  "voices": {
+    "ar": "ar-SA-HamedNeural",
+    "en": "en-US-AndrewNeural"
+  },
   "lines": {
     "ar": {
       "COOLANT_HIGH": "انتبه، حرارة المكينة ارتفعت. وقّف بمكان آمن.",
@@ -8,7 +11,9 @@
       "FUEL_LOW": "البنزين قرّب يخلص.",
       "SPEEDING": "خفّف السرعة.",
       "NEW_DTC": "فيه عطل جديد. شوف الأكواد إذا وقفت.",
-      "MIL_ON": "لمبة المكينة ولّعت. شوف الأكواد إذا وقفت."
+      "MIL_ON": "لمبة المكينة ولّعت. شوف الأكواد إذا وقفت.",
+      "SPEEDING_IFTAR": "الفطور قريب، لا تستعجل. خفّف السرعة.",
+      "HEAT_RISING": "حرارة المكينة ترتفع بسرعة. انتبه لها."
     },
     "en": {
       "COOLANT_HIGH": "Careful, the engine is running hot. Pull over when it's safe.",
@@ -17,7 +22,9 @@
       "FUEL_LOW": "Fuel is running low.",
       "SPEEDING": "Slow down.",
       "NEW_DTC": "There's a new fault code. Check the codes when you stop.",
-      "MIL_ON": "The check-engine light just came on. Check the codes when you stop."
+      "MIL_ON": "The check-engine light just came on. Check the codes when you stop.",
+      "SPEEDING_IFTAR": "Iftar is close, there's no need to rush. Slow down.",
+      "HEAT_RISING": "The engine temperature is climbing fast. Keep an eye on it."
     }
   }
 }

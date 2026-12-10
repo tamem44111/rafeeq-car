@@ -16,7 +16,7 @@ const $$ = (sel) => [...document.querySelectorAll(sel)];
 const DEMO = new URLSearchParams(location.search).has('demo');
 const BACKOFF = [1000, 2000, 5000, 10000]; // then every 10 s
 const RECONNECT_WAIT_MS = 20000; // a reconnect that hangs longer is tried again
-const LEVEL = { COOLANT_HIGH: 3, CHARGING: 2, BATTERY_WEAK: 2, FUEL_LOW: 1, SPEEDING: 2, MIL_ON: 2 };
+const LEVEL = { COOLANT_HIGH: 3, HEAT_RISING: 2, CHARGING: 2, BATTERY_WEAK: 2, FUEL_LOW: 1, SPEEDING: 2, SPEEDING_IFTAR: 2, MIL_ON: 2 };
 const SLOW_KEYS = { 0x05: 'coolant', 0x42: 'volts', 0x2F: 'fuel', 0x5C: 'oil', 0x46: 'ambient' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -39,6 +39,8 @@ export const app = {
 };
 
 export const tr = (key, vars) => t(key, app.lang, vars);
+/** Other features may reword an alert before it is shown and spoken: (alert, nowMs) => alert. */
+export const variants = [];
 export const moving = () => isMoving(app.readings, Date.now(), app.status === 'connected');
 const stopped = () => isStopped(app.readings, Date.now());
 
@@ -183,7 +185,11 @@ function runRules() {
   fired.forEach(announce);
 }
 
-function announce(alert) {
+function announce(fired) {
+  const now = Date.now();
+  const alert = variants.reduce((a, fn) => {
+    try { return fn(a, now) || a; } catch (e) { console.error(e); return a; }
+  }, fired);
   let text, level, code = '';
   if (alert.id === 'NEW_DTC') {
     const e = explain(alert.code, app.lang, app.dtcTable);

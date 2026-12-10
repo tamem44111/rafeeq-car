@@ -1,6 +1,8 @@
 // Alert rules. Pure: evaluate() gets the last state and the latest readings and returns the
 // new state plus the alerts to sound now. Each alert fires once, then waits to re-arm.
 
+import { iftarHour } from './prayer.js';
+
 export const DEFAULT_SETTINGS = {
   coolantMax: 110, coolantRearm: 105, chargeMin: 13.0, chargeSeconds: 30,
   batteryMin: 12.2, fuelMin: 15, fuelRearm: 20, speedLimit: 120,
@@ -14,6 +16,10 @@ const DTC_AGE_MS = 10000;
 const MOVING_AGE_MS = 5000;     // the screen treats older speed as unknown
 const DROP_MOVING_MS = 120000;  // after the plug drops at speed, assume still moving this long
 const CHARGE_GAP_MS = 15000;    // a longer gap in readings starts the charging timer again
+const HEAT_WINDOW_MS = 180000;  // early heat warning: a climb of HEAT_RISE °C within 3 minutes…
+const HEAT_RISE = 5;
+const HEAT_NEAR = 8;            // …within 8 °C of the "engine hot" limit
+const HEAT_REARM = 15;          // quiet until coolant is 15 °C under the limit again
 const speedOf = (key) => (FAST_KEYS.includes(key) ? 'fast' : 'slow');
 
 /** True when a reading is too old to show as current. */
@@ -22,13 +28,14 @@ export function isStale(key, atMs, nowMs) {
 }
 
 const FRESH_STATE = {
-  coolantArmed: true, chargeArmed: true, chargeLowSince: null, chargeAtMs: null, batteryArmed: true,
+  coolantArmed: true, heatArmed: true, coolantLog: [], chargeArmed: true, chargeLowSince: null, chargeAtMs: null, batteryArmed: true,
   fuelArmed: true, speedArmed: true, seenCodes: [], milOn: false,
 };
 
 export function evaluate(state, readings, settings, nowMs) {
   const s = { ...FRESH_STATE, ...(state || {}) };
   s.seenCodes = [...s.seenCodes];
+  s.coolantLog = Array.isArray(s.coolantLog) ? s.coolantLog.filter((e) => nowMs - e[0] <= HEAT_WINDOW_MS) : [];
   const cfg = { ...DEFAULT_SETTINGS, ...(settings || {}) };
   const fired = [];
   const val = (key) => {
@@ -40,6 +47,17 @@ export function evaluate(state, readings, settings, nowMs) {
   if (coolant !== null) {
     if (s.coolantArmed && coolant >= cfg.coolantMax) { fired.push({ id: 'COOLANT_HIGH' }); s.coolantArmed = false; }
     else if (!s.coolantArmed && coolant < cfg.coolantRearm) s.coolantArmed = true;
+
+    // Early warning: climbing fast while still under the limit (traffic, a failing fan).
+    const at = readings.coolant.atMs;
+    const last = s.coolantLog[s.coolantLog.length - 1];
+    if (!last || last[0] !== at) s.coolantLog = [...s.coolantLog, [at, coolant]].slice(-40);
+    const low = Math.min(...s.coolantLog.map((e) => e[1]));
+    if (coolant >= cfg.coolantMax) s.heatArmed = false; // the high alert has it from here
+    else if (s.heatArmed && coolant >= cfg.coolantMax - HEAT_NEAR && coolant - low >= HEAT_RISE) {
+      fired.push({ id: 'HEAT_RISING' });
+      s.heatArmed = false;
+    } else if (!s.heatArmed && coolant <= cfg.coolantMax - HEAT_REARM) s.heatArmed = true;
   }
 
   const rpm = val('rpm'), volts = val('volts');
@@ -99,4 +117,9 @@ export function isMoving(readings, nowMs, connected = true) {
 export function isStopped(readings, nowMs) {
   const r = readings.speed;
   return !!r && r.value === 0 && nowMs - r.atMs <= MOVING_AGE_MS;
+}
+
+/** In Ramadan's last hour before Maghrib the speed alert speaks of Iftar: people rush home. */
+export function rushVariant(alert, nowMs, maghribMs, ramadan) {
+  return alert.id === 'SPEEDING' && ramadan && iftarHour(nowMs, maghribMs) ? { ...alert, id: 'SPEEDING_IFTAR' } : alert;
 }

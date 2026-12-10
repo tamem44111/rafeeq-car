@@ -99,3 +99,53 @@ test('charging timer starts again after a gap in readings', () => {
   const fired = run([[0, low], [46000, low], [56000, low], [66000, low], [76000, low]]);
   assert.deepEqual(fired, [[], [], [], [], ['CHARGING']]);
 });
+
+import { rushVariant } from '../js/alerts.js';
+
+test('rushVariant turns SPEEDING into SPEEDING_IFTAR only in the Iftar hour of Ramadan', () => {
+  const maghrib = Date.parse('2027-02-10T17:40:00+03:00');
+  const at = (min) => maghrib - min * 60000;
+  assert.deepEqual(rushVariant({ id: 'SPEEDING' }, at(30), maghrib, true), { id: 'SPEEDING_IFTAR' });
+  assert.deepEqual(rushVariant({ id: 'SPEEDING' }, at(30), maghrib, false), { id: 'SPEEDING' });
+  assert.deepEqual(rushVariant({ id: 'SPEEDING' }, at(90), maghrib, true), { id: 'SPEEDING' });
+  assert.deepEqual(rushVariant({ id: 'FUEL_LOW' }, at(30), maghrib, true), { id: 'FUEL_LOW' });
+});
+
+/** Coolant read every 10 s, as the poller does. */
+const coolantSteps = (from, values) => values.map((v, i) => [from + i * 10000, { coolant: v }]);
+const ids = (r) => r.flat();
+
+test('HEAT_RISING: a fast climb near the limit warns once', () => {
+  // 98 → 104 in 2 minutes, limit 110
+  const r = run(coolantSteps(0, [98, 98, 99, 99, 100, 100, 101, 101, 102, 102, 103, 103, 104, 104]));
+  assert.deepEqual(ids(r), ['HEAT_RISING']);
+});
+
+test('HEAT_RISING: the same climb far from the limit is quiet', () => {
+  assert.deepEqual(ids(run(coolantSteps(0, [90, 91, 92, 93, 94, 95, 96, 96]))), []);
+});
+
+test('HEAT_RISING: a slow climb (1 °C a minute) is quiet', () => {
+  const slow = Array.from({ length: 37 }, (_, i) => 100 + Math.floor(i / 6)); // 100 → 106 over 6 min
+  assert.deepEqual(ids(run(coolantSteps(0, slow))), []);
+});
+
+test('HEAT_RISING: reaching the limit gives COOLANT_HIGH only, and no rising warning after it', () => {
+  const r = run(coolantSteps(0, [101, 111, 109, 104, 108, 109]));
+  assert.deepEqual(ids(r), ['COOLANT_HIGH']);
+});
+
+test('HEAT_RISING re-arms only after coolant falls 15 °C under the limit', () => {
+  const climb = [97, 99, 101, 103];
+  const r = run(coolantSteps(0, [...climb, 99, ...climb, 95, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, ...climb]));
+  assert.deepEqual(ids(r), ['HEAT_RISING', 'HEAT_RISING']);
+});
+
+test('HEAT_RISING ignores an old coolant reading', () => {
+  let state = null;
+  for (const [ms, v] of [[0, 97], [10000, 99], [20000, 101]]) {
+    state = evaluate(state, { coolant: { value: v, atMs: ms } }, DEFAULT_SETTINGS, ms).state;
+  }
+  const late = evaluate(state, { coolant: { value: 104, atMs: 30000 } }, DEFAULT_SETTINGS, 60000);
+  assert.deepEqual(late.fired, []);
+});

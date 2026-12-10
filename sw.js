@@ -1,27 +1,30 @@
 // Offline copy of the app, so it opens with no signal. Cache first; the cache name is a
 // hash of the files (tools/sw-version.mjs), so a new version replaces the old one whole.
 // The keep-awake video is left to the network: Safari plays video only with range requests.
-const CACHE = 'rafeeq-8119178bdd';
+const CACHE = 'rafeeq-fcdf36cc1a';
 const FILES = [
   './',
   'audio/ar/BATTERY_WEAK.mp3',
   'audio/ar/CHARGING.mp3',
   'audio/ar/COOLANT_HIGH.mp3',
   'audio/ar/FUEL_LOW.mp3',
+  'audio/ar/HEAT_RISING.mp3',
   'audio/ar/MIL_ON.mp3',
   'audio/ar/NEW_DTC.mp3',
   'audio/ar/SPEEDING.mp3',
+  'audio/ar/SPEEDING_IFTAR.mp3',
   'audio/en/BATTERY_WEAK.mp3',
   'audio/en/CHARGING.mp3',
   'audio/en/COOLANT_HIGH.mp3',
   'audio/en/FUEL_LOW.mp3',
+  'audio/en/HEAT_RISING.mp3',
   'audio/en/MIL_ON.mp3',
   'audio/en/NEW_DTC.mp3',
   'audio/en/SPEEDING.mp3',
-  'index.html',
-  'manifest.json',
+  'audio/en/SPEEDING_IFTAR.mp3',
   'css/app.css',
   'data/dtc.json',
+  'index.html',
   'js/alerts.js',
   'js/app.js',
   'js/autocare.js',
@@ -40,6 +43,7 @@ const FILES = [
   'js/store.js',
   'js/trip.js',
   'js/wake.js',
+  'manifest.json',
 ];
 
 self.addEventListener('install', (e) => {
