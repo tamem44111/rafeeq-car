@@ -29,3 +29,30 @@ export function mapsLink(p, app) {
     ? `https://waze.com/ul?ll=${p.lat},${p.lon}&navigate=yes`
     : `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
 }
+
+// ---------- nearest petrol / mosque ----------
+
+const SEARCH = {
+  petrol: { en: 'gas station', ar: 'محطة بنزين' },
+  mosque: { en: 'mosque', ar: 'مسجد' },
+};
+const MOSQUE_BEFORE_MIN = 15;
+const MOSQUE_AFTER_MIN = 20;
+
+/** Which "nearest" buttons to show: petrol while fuel is low, mosque around a prayer. */
+export function nearbyKinds({ fuel, fuelMin, minsToNext, minsSincePrev }) {
+  const out = [];
+  if (typeof fuel === 'number' && fuel < fuelMin) out.push('petrol');
+  const nearNext = typeof minsToNext === 'number' && minsToNext >= 0 && minsToNext <= MOSQUE_BEFORE_MIN;
+  const nearPrev = typeof minsSincePrev === 'number' && minsSincePrev >= 0 && minsSincePrev <= MOSQUE_AFTER_MIN;
+  if (nearNext || nearPrev) out.push('mosque');
+  return out;
+}
+
+/** A search around the phone's location, in the maps app the owner picked. */
+export function nearbyLink(kind, app, lang) {
+  const q = encodeURIComponent(SEARCH[kind][lang === 'ar' ? 'ar' : 'en']);
+  return app === 'waze'
+    ? `https://waze.com/ul?q=${q}&navigate=yes`
+    : `https://www.google.com/maps/search/?api=1&query=${q}`;
+}

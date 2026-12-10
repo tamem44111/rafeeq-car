@@ -1,9 +1,10 @@
-// Next prayer in the top bar, and up to 4 destination buttons that open Google Maps or Waze.
+// Next prayer in the top bar, "nearest petrol / mosque" when they matter, and up to 4
+// destination buttons that open Google Maps or Waze.
 
 import { app, tr, moving, render, variants } from './app.js';
-import { computeDay, nextPrayer, riyadhDate, ramadanAt, timeMs } from './prayer.js';
-import { rushVariant } from './alerts.js';
-import { parseLatLon, mapsLink } from './places.js';
+import { computeDay, nextPrayer, prevPrayer, riyadhDate, ramadanAt, timeMs } from './prayer.js';
+import { rushVariant, isStale } from './alerts.js';
+import { parseLatLon, mapsLink, nearbyKinds, nearbyLink } from './places.js';
 import * as store from './store.js';
 
 const DAMMAM = { lat: 26.4207, lon: 50.0888 };
@@ -75,11 +76,40 @@ function open(url) {
 }
 
 let pickFor = null;
+let nearby = [];
+let nearbyKey = '';
+
+/** Petrol while fuel is low (a fresh reading), mosque from 15 min before a prayer to 20 min after. */
+function renderNearby(now) {
+  const r = app.readings.fuel;
+  const fuel = r && !isStale('fuel', r.atMs, now) ? r.value : null;
+  const { today, tomorrow } = times(now);
+  const next = nextPrayer(now, today, tomorrow);
+  const prev = prevPrayer(now, today);
+  const kinds = nearbyKinds({
+    fuel, fuelMin: app.settings.fuelMin,
+    minsToNext: (next.atMs - now) / 60000, minsSincePrev: prev ? (now - prev.atMs) / 60000 : null,
+  });
+  const key = `${kinds.join(',')}|${app.lang}|${mapsApp}`;
+  if (key === nearbyKey) return;
+  nearbyKey = key;
+  nearby = kinds;
+  renderPlaces();
+}
+
+function nearbyButton(kind) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'nearby';
+  b.textContent = tr(kind === 'petrol' ? 'nearPetrol' : 'nearMosque');
+  b.addEventListener('click', () => open(nearbyLink(kind, mapsApp, app.lang)));
+  return b;
+}
 
 function renderPlaces() {
   const nav = $('#places');
-  nav.hidden = places.length === 0;
-  nav.replaceChildren(...places.map((p) => {
+  nav.hidden = places.length === 0 && nearby.length === 0;
+  nav.replaceChildren(...nearby.map(nearbyButton), ...places.map((p) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = p.name;
@@ -179,7 +209,7 @@ document.querySelectorAll('.maps-pick').forEach((b) => b.addEventListener('click
   $('#mapsDlg').close();
   if (pickFor) open(mapsLink(pickFor, mapsApp));
 }));
-app.hooks.push(renderPrayer);
+app.hooks.push(renderPrayer, renderNearby);
 variants.push(iftarRush);
 renderPlaces();
 render();

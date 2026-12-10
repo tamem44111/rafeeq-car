@@ -25,3 +25,27 @@ test('mapsLink', () => {
   assert.equal(mapsLink(p, 'google'), 'https://www.google.com/maps/dir/?api=1&destination=26.2172,50.1971');
   assert.equal(mapsLink(p, 'waze'), 'https://waze.com/ul?ll=26.2172,50.1971&navigate=yes');
 });
+
+import { nearbyLink, nearbyKinds } from '../js/places.js';
+
+test('nearbyKinds: petrol only while fuel is under the low-fuel setting', () => {
+  assert.deepEqual(nearbyKinds({ fuel: 14, fuelMin: 15, minsToNext: 120, minsSincePrev: 120 }), ['petrol']);
+  assert.deepEqual(nearbyKinds({ fuel: 15, fuelMin: 15, minsToNext: 120, minsSincePrev: 120 }), []);
+  assert.deepEqual(nearbyKinds({ fuel: null, fuelMin: 15, minsToNext: 120, minsSincePrev: 120 }), []);
+});
+
+test('nearbyKinds: mosque from 15 min before a prayer to 20 min after', () => {
+  const k = (minsToNext, minsSincePrev) => nearbyKinds({ fuel: null, fuelMin: 15, minsToNext, minsSincePrev });
+  assert.deepEqual(k(15, 200), ['mosque']);
+  assert.deepEqual(k(16, 200), []);
+  assert.deepEqual(k(200, 20), ['mosque']);
+  assert.deepEqual(k(200, 21), []);
+  assert.deepEqual(k(200, null), []); // before Fajr: nothing called yet today
+  assert.deepEqual(nearbyKinds({ fuel: 5, fuelMin: 15, minsToNext: 3, minsSincePrev: null }), ['petrol', 'mosque']);
+});
+
+test('nearbyLink searches near the phone in Google Maps or Waze', () => {
+  assert.equal(nearbyLink('petrol', 'google', 'en'), 'https://www.google.com/maps/search/?api=1&query=gas%20station');
+  assert.equal(nearbyLink('mosque', 'google', 'ar'), `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('مسجد')}`);
+  assert.equal(nearbyLink('petrol', 'waze', 'ar'), `https://waze.com/ul?q=${encodeURIComponent('محطة بنزين')}&navigate=yes`);
+});
