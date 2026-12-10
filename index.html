@@ -30,6 +30,11 @@
 <main class="gauges">
   <div class="gauge" data-key="speed"><bdi class="big num" dir="ltr">—</bdi><span class="unit" data-t="kmh"></span></div>
   <div class="gauge" data-key="rpm"><bdi class="big num" dir="ltr">—</bdi><span class="unit" data-t="rpm"></span></div>
+  <div id="duaCard" class="dua-card" role="note" hidden>
+    <p class="dua-title" data-t="duaTitle"></p>
+    <p class="dua-text" lang="ar" dir="rtl">بِسْمِ اللهِ، الْحَمْدُ لِلهِ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ</p>
+    <p class="dua-meaning" data-t="duaMeaning"></p>
+  </div>
   <div id="connectBox" class="connect-box">
     <button id="connectBtn" class="primary" type="button" data-t="connect"></button>
     <button id="stopBtn" type="button" data-t="stop" hidden></button>
@@ -85,6 +90,8 @@
     <label class="field"><span data-t="fuelMin"></span><input name="fuelMin" type="number" inputmode="numeric" min="5" max="40" step="1"></label>
     <label class="field"><span data-t="chargeMin"></span><input name="chargeMin" type="number" inputmode="decimal" min="12" max="14" step="0.1"></label>
     <label class="field"><span data-t="batteryMin"></span><input name="batteryMin" type="number" inputmode="decimal" min="11" max="12.8" step="0.1"></label>
+    <label class="field switch"><span data-t="ridingDuaSet"></span><input name="ridingDua" type="checkbox"></label>
+    <label class="field switch"><span data-t="parkSpotSet"></span><input name="parkSpot" type="checkbox"></label>
     <div id="settingsExtra"></div>
     <h3 data-t="service"></h3>
     <div class="row">

@@ -9,6 +9,7 @@ import { explain } from './dtc.js';
 import { mergeHistory, validHistory, readinessText, shareText, dayText } from './history.js';
 import { riyadhDate } from './prayer.js';
 import { CrankWatch, verdict, addCheck, validChecks } from './battery.js';
+import { showDua } from './dua.js';
 import * as sound from './sound.js';
 import { keepAwake } from './wake.js';
 import * as store from './store.js';
@@ -25,8 +26,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export const app = {
   lang: store.get('lang', 'ar'),
-  settings: { ...DEFAULT_SETTINGS, ...store.get('settings', {}) },
+  settings: { ...DEFAULT_SETTINGS, parkSpot: false, ridingDua: true, ...store.get('settings', {}) },
   readings: {},
+  tripMoved: false,    // moved since the engine started (the riding dua goes, a parking spot is saved at the stop)
+  wasMoving: false,
+  duaDismissed: false,
   alertState: null,
   status: 'idle',
   hint: '',
@@ -48,6 +52,25 @@ export const tr = (key, vars) => t(key, app.lang, vars);
 export const variants = [];
 /** Other features that need every reading: (key, value, atMs) => void. */
 export const readingHooks = [];
+/** 'moving' when the car starts moving, 'stopped' when the engine stops after a drive. */
+export const tripEvents = [];
+
+function tripEvent(e) {
+  for (const fn of tripEvents) {
+    try { fn(e); } catch (err) { console.error(err); }
+  }
+}
+
+/** The engine stopped (or the plug went / Stop was tapped while the car stood still). */
+function endTrip(dropped) {
+  const r = app.readings.speed;
+  const still = !dropped || (!!r && r.value <= 5 && Date.now() - r.atMs <= 10000);
+  if (!still) return; // the plug dropped at speed: the drive goes on
+  if (app.tripMoved) tripEvent('stopped');
+  app.tripMoved = false;
+  app.wasMoving = false;
+  app.duaDismissed = false;
+}
 export const moving = () => isMoving(app.readings, Date.now(), app.status === 'connected');
 const stopped = () => isStopped(app.readings, Date.now());
 
@@ -116,7 +139,11 @@ async function waitForCar(elm, link, id, status) {
     onDtcs,
     onEngineOffVolts: (v, atMs) => { if (id === app.session) onCheck(crank.feed(atMs, v)); },
     // speed and rpm stopped answering: engine off, or the plug lost the car
-    onSilent: () => { if (id === app.session) waitForCar(elm, link, id, 'waitingCar'); },
+    onSilent: () => {
+      if (id !== app.session) return;
+      endTrip(false);
+      waitForCar(elm, link, id, 'waitingCar');
+    },
   });
   app.poller.start();
   setStatus(link.demo ? 'demo' : 'connected', '');
@@ -147,6 +174,7 @@ function onCheck(check) {
 }
 
 function onDrop() {
+  endTrip(true);
   const id = ++app.session;
   closeLink();
   setStatus('reconnecting', tr('reconnectHint'));
@@ -166,6 +194,7 @@ function onDrop() {
 
 /** The Stop button: gives up on this plug, so Connect can pick it (or another) again. */
 function stopSession() {
+  endTrip(true);
   ++app.session;
   closeLink();
   setStatus('idle', '');
@@ -206,6 +235,12 @@ function setStatus(status, hint) {
 function onReading(key, value, atMs) {
   app.readings[key] = { value, atMs };
   if (key === 'rpm') onCheck(crank.rpm(atMs, value));
+  if (key === 'speed') {
+    const now = value > 5;
+    if (now) app.tripMoved = true;
+    if (now && !app.wasMoving) tripEvent('moving');
+    app.wasMoving = now;
+  }
   for (const fn of readingHooks) {
     try { fn(key, value, atMs); } catch (e) { console.error(e); }
   }
@@ -313,6 +348,8 @@ export function render() {
     el.querySelector('.num').textContent = r ? FORMAT[key](r.value) : '—';
     el.classList.toggle('stale', !r || isStale(key, r.atMs, now));
   });
+
+  $('#duaCard').hidden = !showDua({ live, tripMoved: app.tripMoved, dismissed: app.duaDismissed, enabled: app.settings.ridingDua });
 
   renderCodesLine();
   renderBatteryLine();
@@ -459,9 +496,11 @@ async function shareCodes() {
 // ---------- settings sheet ----------
 
 const NUMBER_FIELDS = ['speedLimit', 'coolantMax', 'fuelMin', 'chargeMin', 'batteryMin'];
+const SWITCHES = ['ridingDua', 'parkSpot'];
 
 function openSettings() {
   for (const name of NUMBER_FIELDS) $(`[name="${name}"]`).value = app.settings[name];
+  for (const name of SWITCHES) $(`[name="${name}"]`).checked = !!app.settings[name];
   markLanguage();
   $('#savedNote').textContent = '';
   lockSettings();
@@ -496,12 +535,23 @@ function saveSettings() {
     const v = Number(input.value);
     if (Number.isFinite(v) && input.value !== '') next[name] = Math.min(Number(input.max), Math.max(Number(input.min), v));
   }
+  for (const name of SWITCHES) next[name] = $(`[name="${name}"]`).checked;
   next.coolantRearm = next.coolantMax - 5;
   next.fuelRearm = next.fuelMin + 5;
+  const askLocation = next.parkSpot && !app.settings.parkSpot;
   app.settings = next;
   store.set('settings', next);
   openSettings();
   $('#savedNote').textContent = tr('saved');
+  render();
+  if (askLocation) askForLocation();
+}
+
+/** Turning "where I parked" on asks for location now, not later at the car park. */
+function askForLocation() {
+  if (!navigator.geolocation) { $('#savedNote').textContent = tr('parkNoGps'); return; }
+  navigator.geolocation.getCurrentPosition(() => {}, () => { $('#savedNote').textContent = tr('parkDenied'); },
+    { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
 }
 
 // ---------- start ----------
@@ -520,6 +570,7 @@ function start() {
   $('#clearNo').addEventListener('click', () => { $('#clearConfirm').hidden = true; });
   $('#shareCodes').addEventListener('click', shareCodes);
   $('#batteryBtn').addEventListener('click', openBattery);
+  $('#duaCard').addEventListener('click', () => { app.duaDismissed = true; render(); });
   $('#saveSettings').addEventListener('click', saveSettings);
   $$('.lang').forEach((b) => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
   $$('dialog .close').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));

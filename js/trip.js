@@ -1,7 +1,8 @@
 // Next prayer in the top bar, "nearest petrol / mosque" when they matter, and up to 4
 // destination buttons that open Google Maps or Waze.
 
-import { app, tr, moving, render, variants } from './app.js';
+import { app, tr, moving, render, variants, tripEvents } from './app.js';
+import { spotFresh, walkLink, validSpot } from './parking.js';
 import { computeDay, nextPrayer, prevPrayer, riyadhDate, ramadanAt, timeMs } from './prayer.js';
 import { rushVariant, isStale } from './alerts.js';
 import { parseLatLon, mapsLink, nearbyKinds, nearbyLink } from './places.js';
@@ -78,6 +79,27 @@ function open(url) {
 let pickFor = null;
 let nearby = [];
 let nearbyKey = '';
+let parked = validSpot(store.get('parkedAt', null));
+
+// ---------- where I parked (only when the owner turned it on; kept on this phone) ----------
+
+function forgetSpot() {
+  parked = null;
+  store.set('parkedAt', null);
+  nearbyKey = '';
+}
+
+function onTrip(e) {
+  if (e === 'moving' && parked) forgetSpot();
+  if (e !== 'stopped' || !app.settings.parkSpot || !navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition((pos) => {
+    const round = (v) => Math.round(v * 1e5) / 1e5; // about 1 m
+    parked = { lat: round(pos.coords.latitude), lon: round(pos.coords.longitude), atMs: Date.now() };
+    store.set('parkedAt', parked);
+    nearbyKey = '';
+    render();
+  }, () => {}, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
 
 /** Petrol while fuel is low (a fresh reading), mosque from 15 min before a prayer to 20 min after. */
 function renderNearby(now) {
@@ -90,6 +112,9 @@ function renderNearby(now) {
     fuel, fuelMin: app.settings.fuelMin,
     minsToNext: (next.atMs - now) / 60000, minsSincePrev: prev ? (now - prev.atMs) / 60000 : null,
   });
+  if (parked && !app.settings.parkSpot) forgetSpot(); // turned off: the place is deleted too
+  const live = app.status === 'connected' || app.status === 'demo';
+  if (!live && spotFresh(parked, now)) kinds.push('parked');
   const key = `${kinds.join(',')}|${app.lang}|${mapsApp}`;
   if (key === nearbyKey) return;
   nearbyKey = key;
@@ -101,8 +126,8 @@ function nearbyButton(kind) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'nearby';
-  b.textContent = tr(kind === 'petrol' ? 'nearPetrol' : 'nearMosque');
-  b.addEventListener('click', () => open(nearbyLink(kind, mapsApp, app.lang)));
+  b.textContent = tr({ petrol: 'nearPetrol', mosque: 'nearMosque', parked: 'whereParked' }[kind]);
+  b.addEventListener('click', () => open(kind === 'parked' ? walkLink(parked) : nearbyLink(kind, mapsApp, app.lang)));
   return b;
 }
 
@@ -211,5 +236,6 @@ document.querySelectorAll('.maps-pick').forEach((b) => b.addEventListener('click
 }));
 app.hooks.push(renderPrayer, renderNearby);
 variants.push(iftarRush);
+tripEvents.push(onTrip);
 renderPlaces();
 render();

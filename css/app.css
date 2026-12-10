@@ -142,3 +142,9 @@ fieldset:disabled .file-btn { pointer-events: none; }
 .readiness { margin: 12px 0 4px; font-size: 18px; }
 .svc.bat-fair .svc-when { color: #ffd79a; }
 .svc.bat-weak .svc-when { color: #ff9a90; }
+.field.switch input { width: 36px; min-height: 36px; height: 36px; accent-color: var(--accent); }
+.dua-card { position: absolute; inset: 6% 5%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px 28px; border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb, var(--panel) 95%, transparent); text-align: center; }
+.dua-card p { margin: 0; }
+.dua-title { color: var(--accent); font-size: 20px; }
+.dua-text { font-size: clamp(24px, 4.2vw, 40px); line-height: 1.8; }
+.dua-meaning { color: var(--muted); font-size: 18px; max-width: 46em; }
