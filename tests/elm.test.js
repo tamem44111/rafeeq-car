@@ -67,7 +67,9 @@ test('init explains a car that does not answer', async () => {
 
 test('dtcs reads stored, pending and the check-engine light', async () => {
   const elm = new Elm(new FakeLink({ '0101': '41 01 81 07 E5 00\r\r>', '03': '43 01 01 33\r\r>', '07': '47 00\r\r>' }));
-  assert.deepEqual(await elm.dtcs(), { stored: ['P0133'], pending: [], milOn: true });
+  const r = await elm.dtcs();
+  assert.deepEqual({ ...r, monitors: undefined }, { stored: ['P0133'], pending: [], milOn: true, monitors: undefined });
+  assert.ok(r.monitors.supported.includes('catalyst'));
 });
 
 test('volts from ATRV', async () => {
@@ -84,7 +86,9 @@ test('a failed code read is an error, not "no codes"', async () => {
 
 test('NO DATA for codes means none', async () => {
   const elm = new Elm(new FakeLink({ '0101': STATUS, '03': 'NO DATA\r\r>', '07': 'NO DATA\r\r>' }));
-  assert.deepEqual(await elm.dtcs(), { stored: [], pending: [], milOn: true });
+  const r = await elm.dtcs();
+  assert.deepEqual([r.stored, r.pending, r.milOn], [[], [], true]);
+  assert.deepEqual(r.monitors.incomplete, []);
 });
 
 test('no status answer, no code list', async () => {
@@ -117,7 +121,7 @@ test('a late answer after a timeout is not taken for the next command', async ()
   const late = elm.pid(0x46).catch((e) => e.message);
   const codes = await elm.dtcs();
   assert.equal(await late, 'TIMEOUT');
-  assert.deepEqual(codes, { stored: [], pending: [], milOn: true });
+  assert.deepEqual([codes.stored, codes.pending, codes.milOn], [[], [], true]);
 });
 
 test('text with no command waiting is dropped', () => {

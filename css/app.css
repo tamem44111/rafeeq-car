@@ -138,3 +138,5 @@ fieldset:disabled .file-btn { pointer-events: none; }
 .svc.over { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--panel)); }
 .svc-name { font-size: 19px; }
 .svc-when { color: #c9c2b2; font-size: 16px; text-align: end; }
+.code.gone { opacity: 0.8; border-style: dashed; }
+.readiness { margin: 12px 0 4px; font-size: 18px; }

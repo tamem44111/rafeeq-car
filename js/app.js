@@ -6,6 +6,8 @@ import { Elm } from './elm.js';
 import { planPolling, Poller } from './poller.js';
 import { evaluate, isMoving, isStopped, isStale, DEFAULT_SETTINGS } from './alerts.js';
 import { explain } from './dtc.js';
+import { mergeHistory, validHistory, readinessText, shareText, dayText } from './history.js';
+import { riyadhDate } from './prayer.js';
 import * as sound from './sound.js';
 import { keepAwake } from './wake.js';
 import * as store from './store.js';
@@ -35,6 +37,7 @@ export const app = {
   supported: [], // PIDs the car answers (mode 01)
   session: 0,
   dtcTable: {},
+  dtcHistory: validHistory(store.get('dtcHistory', null)), // every code seen, with dates
   hooks: [], // later features add their own render functions here
 };
 
@@ -175,6 +178,11 @@ function onReading(key, value, atMs) {
 
 function onDtcs(result) {
   app.readings.dtc = result;
+  const next = mergeHistory(app.dtcHistory, [...result.stored, ...result.pending], riyadhDate(result.atMs));
+  if (JSON.stringify(next) !== JSON.stringify(app.dtcHistory)) {
+    app.dtcHistory = next;
+    store.set('dtcHistory', next);
+  }
   runRules();
   scheduleRender();
 }
@@ -285,33 +293,51 @@ function renderCodesLine() {
   if (!d) btn.textContent = app.plan ? tr('codesChecking') : tr('codesTitle');
   else if (codes.length === 0) btn.textContent = d.milOn ? tr('milOn') : tr('noCodes');
   else btn.textContent = codes.length === 1 ? tr('codeOne') : tr('codesCount', { n: codes.length });
-  btn.disabled = !d || (codes.length === 0 && !d.milOn);
+  // also opens with no codes: the self-tests and the history are in the sheet
+  btn.disabled = !d && !app.dtcHistory.length;
 }
 
 // ---------- fault codes sheet ----------
 
+function codeItem(code, seen) {
+  const e = explain(code, app.lang, app.dtcTable);
+  const item = document.createElement('div');
+  item.className = `code sev${e.severity}${seen ? ' gone' : ''}`;
+  item.innerHTML = '<div class="code-head"><bdi class="code-id"></bdi><span class="sev"></span></div><p class="code-title"></p><p class="code-advice"></p>';
+  item.querySelector('.code-id').textContent = code;
+  item.querySelector('.sev').textContent = tr('sev' + e.severity);
+  item.querySelector('.code-title').textContent = e.title;
+  item.querySelector('.code-advice').textContent = seen
+    ? tr('seenDays', { n: seen.days, when: seen.first === seen.last ? dayText(seen.last, app.lang)
+      : `${dayText(seen.first, app.lang)} – ${dayText(seen.last, app.lang)}` })
+    : e.advice;
+  return item;
+}
+
 function openCodes() {
   const d = app.readings.dtc;
-  if (!d) return;
+  if (!d && !app.dtcHistory.length) return;
   const list = $('#codesList');
   list.replaceChildren();
-  for (const [title, codes] of [[tr('stored'), d.stored], [tr('pending'), d.pending]]) {
-    if (!codes.length) continue;
+  const heading = (text) => {
     const h = document.createElement('h3');
-    h.textContent = title;
+    h.textContent = text;
     list.append(h);
-    for (const code of codes) {
-      const e = explain(code, app.lang, app.dtcTable);
-      const item = document.createElement('div');
-      item.className = `code sev${e.severity}`;
-      item.innerHTML = '<div class="code-head"><bdi class="code-id"></bdi><span class="sev"></span></div><p class="code-title"></p><p class="code-advice"></p>';
-      item.querySelector('.code-id').textContent = code;
-      item.querySelector('.sev').textContent = tr('sev' + e.severity);
-      item.querySelector('.code-title').textContent = e.title;
-      item.querySelector('.code-advice').textContent = e.advice;
-      list.append(item);
-    }
+  };
+  const now = d ? [...d.stored, ...d.pending] : [];
+  if (d && !now.length) heading(d.milOn ? tr('milOn') : tr('noCodes'));
+  for (const [title, codes] of d ? [[tr('stored'), d.stored], [tr('pending'), d.pending]] : []) {
+    if (!codes.length) continue;
+    heading(title);
+    for (const code of codes) list.append(codeItem(code, null));
   }
+  const gone = app.dtcHistory.filter((e) => !now.includes(e.code));
+  if (gone.length) {
+    heading(d ? tr('seenGone') : tr('seenBefore'));
+    for (const e of gone) list.append(codeItem(e.code, e));
+  }
+  $('#readiness').textContent = (d && readinessText(d.monitors, app.lang)) || '';
+  $('#readiness').hidden = !$('#readiness').textContent;
   $('#clearConfirm').hidden = true;
   $('#clearNote').textContent = '';
   renderClearButton();
@@ -320,7 +346,8 @@ function openCodes() {
 }
 
 function renderClearButton() {
-  const can = stopped() && !!app.elm;
+  $('#shareCodes').hidden = moving();
+  const can = stopped() && !!app.elm && !!app.readings.dtc;
   $('#clearBtn').hidden = !can;
   if (!can) { $('#clearConfirm').hidden = true; $('#clearNote').textContent = tr('stopToClear'); }
 }
@@ -335,6 +362,21 @@ async function clearCodes() {
     try { onDtcs({ ...(await app.elm.dtcs()), atMs: Date.now() }); } catch { /* next poll updates it */ }
     $('#codesDlg').close();
   }
+}
+
+/** The codes, the ones that came and went, and the self-tests, as text for the mechanic. */
+async function shareCodes() {
+  const text = shareText(app.readings.dtc || null, app.dtcHistory, app.lang, app.dtcTable, riyadhDate(Date.now()));
+  try {
+    if (navigator.share) { await navigator.share({ text }); return; }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return; // closed the share sheet
+  }
+  const a = document.createElement('a'); // no share sheet: WhatsApp
+  a.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.click();
 }
 
 // ---------- settings sheet ----------
@@ -399,6 +441,7 @@ function start() {
   $('#stopBtn').addEventListener('click', stopSession);
   $('#clearYes').addEventListener('click', clearCodes);
   $('#clearNo').addEventListener('click', () => { $('#clearConfirm').hidden = true; });
+  $('#shareCodes').addEventListener('click', shareCodes);
   $('#saveSettings').addEventListener('click', saveSettings);
   $$('.lang').forEach((b) => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
   $$('dialog .close').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));

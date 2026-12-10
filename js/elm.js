@@ -94,7 +94,7 @@ export class Elm {
   }
 
   /**
-   * Stored and pending codes. Throws unless every answer is clean, so a failed read never
+   * Stored and pending codes, the check-engine light and the self-tests. Throws unless every answer is clean, so a failed read never
    * shows as "no fault codes" (the screen keeps the last good list instead).
    */
   async dtcs() {
@@ -111,7 +111,7 @@ export class Elm {
     };
     const stored = await codes('03', 0x43);
     const pending = await codes('07', 0x47);
-    return { stored, pending, milOn: status.milOn };
+    return { stored, pending, milOn: status.milOn, monitors: status.monitors };
   }
 
   /** Mode 04. The screen only offers it while stopped, after a confirm. */
