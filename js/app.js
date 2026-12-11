@@ -9,7 +9,7 @@ import { explain } from './dtc.js';
 import { mergeHistory, validHistory, readinessText, shareText, dayText } from './history.js';
 import { riyadhDate } from './prayer.js';
 import { CrankWatch, verdict, addCheck, validChecks } from './battery.js';
-import { showDua } from './dua.js';
+import { showDua, fitFont } from './dua.js';
 import * as sound from './sound.js';
 import { keepAwake } from './wake.js';
 import * as store from './store.js';
@@ -348,6 +348,7 @@ export function render() {
   });
 
   $('#duaCard').hidden = !showDua({ live, tripMoved: app.tripMoved, dismissed: app.duaDismissed, enabled: app.settings.ridingDua });
+  fitDua();
 
   renderCodesLine();
   renderBatteryLine();
@@ -373,6 +374,20 @@ function renderCodesLine() {
 // ---------- battery checks ----------
 
 const voltsText = (v) => v.toFixed(1);
+
+let duaFitFor = ''; // the screen size and language the dua text was last fitted to
+
+/** The whole dua on one screen: the largest text that fits the card without scrolling. */
+function fitDua() {
+  const card = $('#duaCard');
+  if (card.hidden) { duaFitFor = ''; return; }
+  const key = `${innerWidth}x${innerHeight}:${app.lang}`;
+  if (key === duaFitFor) return;
+  duaFitFor = key;
+  const text = card.querySelector('.dua-text');
+  const px = fitFont((n) => { text.style.fontSize = `${n}px`; return card.scrollHeight <= card.clientHeight; }, 40, 16);
+  text.style.fontSize = `${px}px`;
+}
 
 function renderBatteryLine() {
   const btn = $('#batteryBtn');
@@ -571,6 +586,7 @@ function start() {
   $('#shareCodes').addEventListener('click', shareCodes);
   $('#batteryBtn').addEventListener('click', openBattery);
   $('#duaCard').addEventListener('click', () => { app.duaDismissed = true; render(); });
+  addEventListener('resize', fitDua); // turning the phone gives the card a new size
   $('#saveSettings').addEventListener('click', saveSettings);
   $$('.lang').forEach((b) => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
   $$('dialog .close').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));

@@ -116,7 +116,7 @@ export const STRINGS = {
     nearMosque: 'Nearest mosque',
     whereParked: 'Where I parked',
     duaTitle: 'Riding dua',
-    duaMeaning: 'In the name of Allah, praise be to Allah. Glory to the One who made this serve us, which we could not have done ourselves; and to our Lord we will surely return. (Tap to hide)',
+    duaMeaning: 'In the name of Allah, and praise be to Allah. Glory to the One who made this serve us, which we could not have done ourselves; and to our Lord we will surely return. Praise be to Allah (three times). Allah is the Greatest (three times). Glory be to You, O Allah, I have wronged myself, so forgive me, for none forgives sins but You. (Tap to hide)',
     ridingDuaSet: 'Riding dua when the car starts',
     parkSpotSet: 'Remember where I park (location stays on this phone)',
     parkNoGps: 'This browser has no location',

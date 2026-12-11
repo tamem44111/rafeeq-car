@@ -143,8 +143,12 @@ fieldset:disabled .file-btn { pointer-events: none; }
 .svc.bat-fair .svc-when { color: #ffd79a; }
 .svc.bat-weak .svc-when { color: #ff9a90; }
 .field.switch input { width: 36px; min-height: 36px; height: 36px; accent-color: var(--accent); }
-.dua-card { position: absolute; inset: 6% 5%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px 28px; border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb, var(--panel) 95%, transparent); text-align: center; }
+/* the dua card covers the gauges, buttons and places (only while parked); the top bar stays */
+/* every part has a fixed cell, so the card can overlap them without the grid making a new column */
+.bar, .gauges, .foot, .places { grid-column: 1; }
+.bar { grid-row: 1; } .gauges { grid-row: 2; } .foot { grid-row: 3; } .places { grid-row: 4; }
+.dua-card { grid-row: 2 / -1; grid-column: 1; position: relative; z-index: 2; min-height: 0; overflow: auto; margin: 6px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px 28px; border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb, var(--panel) 95%, transparent); text-align: center; }
 .dua-card p { margin: 0; }
 .dua-title { color: var(--accent); font-size: 20px; }
-.dua-text { font-size: clamp(24px, 4.2vw, 40px); line-height: 1.8; }
+.dua-text { font-size: 32px; line-height: 1.8; } /* app.js fits it to the screen */
 .dua-meaning { color: var(--muted); font-size: 18px; max-width: 46em; }
