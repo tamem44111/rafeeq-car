@@ -4,6 +4,7 @@
 
 const FAST = [0x0D, 0x0C];
 const SILENT_TICKS = 5;
+const SILENT_MS = 5000; // engine-off ticks are 300 ms: count time too, or a 1.5 s hiccup restarts the plug
 const RUNNING_RPM = 400;
 const SLOW = [0x05, 0x42, 0x2F, 0x5C, 0x46];
 export const KEYS = { 0x0D: 'speed', 0x0C: 'rpm', 0x05: 'coolant', 0x42: 'volts', 0x2F: 'fuel', 0x5C: 'oil', 0x46: 'ambient' };
@@ -23,6 +24,7 @@ export class Poller {
     this.lastRpm = null;
     this.running = false;
     this.misses = 0;
+    this.silentSince = null;
     this.timer = null;
   }
 
@@ -30,6 +32,7 @@ export class Poller {
     if (this.running) return;
     this.running = true;
     this.misses = 0;
+    this.silentSince = null;
     this.nextSlow = 0;
     this.nextDtc = 0;
     this.tick();
@@ -46,14 +49,17 @@ export class Poller {
     let heard = false;
     for (const pid of this.plan.fast) await this.guard(async () => { if (await this.read(pid)) heard = true; });
     if (!this.running) return;
-    // Speed and rpm both silent 5 times in a row: the engine is off or the plug lost the car.
+    // Speed and rpm both silent 5 times in a row and for 5 s: the engine is off or the plug lost the car.
     const silent = this.plan.fast.length > 0 && !heard;
-    if (silent && ++this.misses >= SILENT_TICKS) {
-      this.stop();
-      this.onSilent();
-      return;
+    if (silent) {
+      if (this.silentSince === null) this.silentSince = started;
+      if (++this.misses >= SILENT_TICKS && this.now() - this.silentSince >= SILENT_MS) {
+        this.stop();
+        this.onSilent();
+        return;
+      }
     }
-    if (heard) this.misses = 0;
+    if (heard) { this.misses = 0; this.silentSince = null; }
     const engineOff = !!this.onEngineOffVolts && this.lastRpm !== null && this.lastRpm < RUNNING_RPM;
     if (engineOff) {
       await this.guard(async () => {

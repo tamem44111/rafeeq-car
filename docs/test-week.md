@@ -51,6 +51,10 @@ Open `https://tamem44111.github.io/rafeeq-car/` in Bluefy and bookmark it.
 | N12 | With an AutoCare file loaded, drive 20+ km, open the service sheet | It says about how many km you drove since the file, and the km left show "≈" | |
 | N13 | Ramadan (from 8 Feb 2027): the top bar | Maghrib shows as "الإفطار", Fajr as "نهاية السحور" | |
 | N14 | Ramadan, the last hour before Maghrib, speed alert test (Part 3 with limit 1) | The voice says "الفطور قريب، لا تستعجل. خفّف السرعة." | |
+| N15 | A hot day: watch the first 10 minutes after a cold start | No "engine heat rising" warning while it warms up. If it speaks, write the engine temperature shown: | |
+| N16 | Stop for petrol (engine off 1–2 min), then drive on | No heat warning at the restart | |
+| N17 | Engine running, parked: turn on the AC fan full and the headlights | No new "did not start" line under the battery | |
+| N18 | Ramadan, first night (7 Feb 2027) and Eid eve: compare Isha in Rafeeq with the mosque | Same time, or note the difference: | |
 
 ## Part 2. Every drive, 7 days
 
@@ -92,6 +96,9 @@ Note any morning the car was slow to start: ______
   still moving.
 - The battery check only works when Rafeeq is open and connected **before** the engine
   starts. Opened after, there is nothing to measure.
+  A start in the few seconds while the plug is still setting up can also be missed.
+- The Self-tests line reads the engine computer that answers first. That is right for the
+  Taurus; other cars with a separate gearbox computer may show a wrong count.
 - The km driven since the AutoCare file are worked out from speed, so they are an
   estimate (shown with "≈"). They are never sent to AutoCare.
 - "Where I parked" needs the iPhone's location and works only when it is turned on.

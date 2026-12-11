@@ -4,7 +4,7 @@
 import { connect, reconnect } from './ble.js';
 import { Elm } from './elm.js';
 import { planPolling, Poller } from './poller.js';
-import { evaluate, isMoving, isStopped, isStale, DEFAULT_SETTINGS } from './alerts.js';
+import { evaluate, isMoving, isStopped, isStale, stoppedAtEnd, DEFAULT_SETTINGS } from './alerts.js';
 import { explain } from './dtc.js';
 import { mergeHistory, validHistory, readinessText, shareText, dayText } from './history.js';
 import { riyadhDate } from './prayer.js';
@@ -62,10 +62,8 @@ function tripEvent(e) {
 }
 
 /** The engine stopped (or the plug went / Stop was tapped while the car stood still). */
-function endTrip(dropped) {
-  const r = app.readings.speed;
-  const still = !dropped || (!!r && r.value <= 5 && Date.now() - r.atMs <= 10000);
-  if (!still) return; // the plug dropped at speed: the drive goes on
+function endTrip(reason) {
+  if (!stoppedAtEnd(reason, app.readings.speed, Date.now())) return; // lost at speed: the drive goes on
   if (app.tripMoved) tripEvent('stopped');
   app.tripMoved = false;
   app.wasMoving = false;
@@ -141,7 +139,7 @@ async function waitForCar(elm, link, id, status) {
     // speed and rpm stopped answering: engine off, or the plug lost the car
     onSilent: () => {
       if (id !== app.session) return;
-      endTrip(false);
+      endTrip('silent');
       waitForCar(elm, link, id, 'waitingCar');
     },
   });
@@ -174,7 +172,7 @@ function onCheck(check) {
 }
 
 function onDrop() {
-  endTrip(true);
+  endTrip('drop');
   const id = ++app.session;
   closeLink();
   setStatus('reconnecting', tr('reconnectHint'));
@@ -194,7 +192,7 @@ function onDrop() {
 
 /** The Stop button: gives up on this plug, so Connect can pick it (or another) again. */
 function stopSession() {
-  endTrip(true);
+  endTrip('drop');
   ++app.session;
   closeLink();
   setStatus('idle', '');
@@ -381,6 +379,7 @@ function renderBatteryLine() {
   const last = app.batteryChecks[0];
   btn.hidden = !last;
   if (!last) return;
+  btn.disabled = moving(); // nothing new to read while driving
   btn.textContent = last.started
     ? tr('batteryLine', { v: voltsText(last.crankMin), verdict: tr('bat_' + verdict(last.crankMin)) })
     : tr('batteryNoStart', { v: voltsText(last.crankMin) });
@@ -388,6 +387,7 @@ function renderBatteryLine() {
 }
 
 function openBattery() {
+  if (moving()) return;
   const list = $('#batteryList');
   list.replaceChildren();
   const when = new Intl.DateTimeFormat(app.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB',

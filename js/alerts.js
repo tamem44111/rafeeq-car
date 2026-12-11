@@ -19,7 +19,8 @@ const CHARGE_GAP_MS = 15000;    // a longer gap in readings starts the charging 
 const HEAT_WINDOW_MS = 180000;  // early heat warning: a climb of HEAT_RISE °C within 3 minutes…
 const HEAT_RISE = 5;
 const HEAT_NEAR = 8;            // …within 8 °C of the "engine hot" limit
-const HEAT_REARM = 15;          // quiet until coolant is 15 °C under the limit again
+const HEAT_REARM = 15;
+const HEAT_GAP_MS = 30000;      // coolant comes every 10 s; a longer gap means the engine stopped, so the climb starts again          // quiet until coolant is 15 °C under the limit again
 const speedOf = (key) => (FAST_KEYS.includes(key) ? 'fast' : 'slow');
 
 /** True when a reading is too old to show as current. */
@@ -31,6 +32,16 @@ const FRESH_STATE = {
   coolantArmed: true, heatArmed: true, coolantLog: [], chargeArmed: true, chargeLowSince: null, chargeAtMs: null, batteryArmed: true,
   fuelArmed: true, speedArmed: true, seenCodes: [], milOn: false,
 };
+
+/**
+ * Has the car stopped, now that the session ended this way? 'silent': speed and rpm stopped
+ * answering (engine off — or the plug lost the car at speed); 'drop': the plug went or Stop was
+ * tapped. Silence can take 25 s to notice, so its last speed counts however old it is.
+ */
+export function stoppedAtEnd(reason, speed, nowMs) {
+  if (reason === 'silent') return !speed || speed.value <= 5;
+  return !!speed && speed.value <= 5 && nowMs - speed.atMs <= 10000;
+}
 
 export function evaluate(state, readings, settings, nowMs) {
   const s = { ...FRESH_STATE, ...(state || {}) };
@@ -51,6 +62,7 @@ export function evaluate(state, readings, settings, nowMs) {
     // Early warning: climbing fast while still under the limit (traffic, a failing fan).
     const at = readings.coolant.atMs;
     const last = s.coolantLog[s.coolantLog.length - 1];
+    if (last && at - last[0] > HEAT_GAP_MS) s.coolantLog = []; // a restart after a stop: heat soak is not a climb
     if (!last || last[0] !== at) s.coolantLog = [...s.coolantLog, [at, coolant]].slice(-40);
     const low = Math.min(...s.coolantLog.map((e) => e[1]));
     if (coolant >= cfg.coolantMax) s.heatArmed = false; // the high alert has it from here

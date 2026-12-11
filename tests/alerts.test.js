@@ -149,3 +149,22 @@ test('HEAT_RISING ignores an old coolant reading', () => {
   const late = evaluate(state, { coolant: { value: 104, atMs: 30000 } }, DEFAULT_SETTINGS, 60000);
   assert.deepEqual(late.fired, []);
 });
+
+test('HEAT_RISING: a restart after a short stop (heat soak) is quiet', () => {
+  // 96 °C, engine off for 90 s at a petrol station, restart reads 103 °C: normal, not a climb
+  const r = run([[0, { coolant: 95 }], [10000, { coolant: 96 }], [100000, { coolant: 103 }], [110000, { coolant: 103 }]]);
+  assert.deepEqual(ids(r), []);
+});
+
+import { stoppedAtEnd } from '../js/alerts.js';
+
+test('a car that goes silent at speed has not stopped; one silent while standing has', () => {
+  const now = 100000;
+  assert.equal(stoppedAtEnd('silent', { value: 100, atMs: now - 25000 }, now), false);
+  assert.equal(stoppedAtEnd('silent', { value: 0, atMs: now - 25000 }, now), true, 'silence can take 25 s to notice');
+  assert.equal(stoppedAtEnd('silent', undefined, now), true);
+  assert.equal(stoppedAtEnd('drop', { value: 0, atMs: now - 3000 }, now), true);
+  assert.equal(stoppedAtEnd('drop', { value: 0, atMs: now - 30000 }, now), false);
+  assert.equal(stoppedAtEnd('drop', { value: 60, atMs: now - 1000 }, now), false);
+  assert.equal(stoppedAtEnd('drop', undefined, now), false);
+});

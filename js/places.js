@@ -40,9 +40,10 @@ const MOSQUE_BEFORE_MIN = 15;
 const MOSQUE_AFTER_MIN = 20;
 
 /** Which "nearest" buttons to show: petrol while fuel is low, mosque around a prayer. */
-export function nearbyKinds({ fuel, fuelMin, minsToNext, minsSincePrev }) {
+export function nearbyKinds({ fuel, fuelMin, fuelRearm = fuelMin, petrolBefore = false, minsToNext, minsSincePrev }) {
   const out = [];
-  if (typeof fuel === 'number' && fuel < fuelMin) out.push('petrol');
+  // like the FUEL_LOW alert: on under the limit, off only above the re-arm level, so it doesn't flicker
+  if (typeof fuel === 'number' && (fuel < fuelMin || (petrolBefore && fuel <= fuelRearm))) out.push('petrol');
   const nearNext = typeof minsToNext === 'number' && minsToNext >= 0 && minsToNext <= MOSQUE_BEFORE_MIN;
   const nearPrev = typeof minsSincePrev === 'number' && minsSincePrev >= 0 && minsSincePrev <= MOSQUE_AFTER_MIN;
   if (nearNext || nearPrev) out.push('mosque');

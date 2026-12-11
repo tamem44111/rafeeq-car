@@ -22,3 +22,15 @@ test('validSpot drops bad stored data', () => {
 test('walkLink gives walking directions in Google Maps', () => {
   assert.equal(walkLink(spot), 'https://www.google.com/maps/dir/?api=1&destination=26.4207,50.0888&travelmode=walking');
 });
+
+import { showParked } from '../js/parking.js';
+
+test('"where I parked" shows only while not connected and not driving', () => {
+  const spot = { lat: 26.4, lon: 50.1, atMs: 0 };
+  const now = 3600000;
+  assert.equal(showParked({ live: false, spot, nowMs: now, lastSpeed: { value: 0, atMs: 0 } }), true);
+  assert.equal(showParked({ live: false, spot, nowMs: now, lastSpeed: undefined }), true);
+  assert.equal(showParked({ live: true, spot, nowMs: now, lastSpeed: undefined }), false);
+  assert.equal(showParked({ live: false, spot, nowMs: now, lastSpeed: { value: 80, atMs: now - 2000 } }), false, 'plug dropped while driving');
+  assert.equal(showParked({ live: false, spot: null, nowMs: now, lastSpeed: undefined }), false);
+});

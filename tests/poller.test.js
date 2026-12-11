@@ -53,9 +53,9 @@ test('one failed reading does not stop the others', async () => {
 });
 
 test('a car that stops answering is reported once, and polling stops', async () => {
-  let silent = 0;
-  const elm = { async pid() { return null; }, async volts() { return null; }, async dtcs() { throw new Error('NO_DATA'); } };
-  const poller = new Poller(elm, { fast: [0x0D, 0x0C], slow: [], useAtrv: false }, { onSilent: () => silent++, fastMs: 2 });
+  let silent = 0, t = 0;
+  const elm = { async pid() { t += 600; return null; }, async volts() { return null; }, async dtcs() { throw new Error('NO_DATA'); } };
+  const poller = new Poller(elm, { fast: [0x0D, 0x0C], slow: [], useAtrv: false }, { onSilent: () => silent++, now: () => t, fastMs: 2 });
   poller.start();
   await new Promise((r) => setTimeout(r, 60));
   assert.equal(silent, 1);
@@ -108,4 +108,21 @@ test('no battery-check callback: no extra voltage reads', async () => {
   await new Promise((r) => setTimeout(r, 25));
   poller.stop();
   assert.ok(!asked.includes('ATRV'));
+});
+
+test('silence means 5 s without an answer, not 5 quick engine-off ticks', async () => {
+  // with the engine off the ticks come every 300 ms; a 1.5 s hiccup at ignition-on is not "engine off"
+  let t = 0, silentAt = null;
+  const elm = {
+    async pid(p) { t += 150; return p === 0x0C && t < 200 ? 0 : null; }, // rpm 0 once, then nothing
+    async volts() { return 12.4; },
+    async dtcs() { return { stored: [], pending: [], milOn: false }; },
+  };
+  const poller = new Poller(elm, { fast: [0x0D, 0x0C], slow: [], useAtrv: false }, {
+    onSilent: () => { silentAt = t; }, onEngineOffVolts: () => {}, now: () => t, fastMs: 1, crankMs: 1,
+  });
+  poller.start();
+  await new Promise((r) => setTimeout(r, 300));
+  poller.stop();
+  assert.ok(silentAt !== null && silentAt >= 5000, `declared silent at ${silentAt} ms`);
 });

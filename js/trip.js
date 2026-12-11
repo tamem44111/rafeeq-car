@@ -2,9 +2,9 @@
 // destination buttons that open Google Maps or Waze.
 
 import { app, tr, moving, render, variants, tripEvents } from './app.js';
-import { spotFresh, walkLink, validSpot } from './parking.js';
+import { showParked, walkLink, validSpot } from './parking.js';
 import { computeDay, nextPrayer, prevPrayer, riyadhDate, ramadanAt, timeMs } from './prayer.js';
-import { rushVariant, isStale } from './alerts.js';
+import { rushVariant } from './alerts.js';
 import { parseLatLon, mapsLink, nearbyKinds, nearbyLink } from './places.js';
 import * as store from './store.js';
 
@@ -101,20 +101,20 @@ function onTrip(e) {
   }, () => {}, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
 }
 
-/** Petrol while fuel is low (a fresh reading), mosque from 15 min before a prayer to 20 min after. */
+/** Petrol while fuel is low (the last reading, so a reconnect doesn't hide it), mosque from 15 min before a prayer to 20 min after. */
 function renderNearby(now) {
   const r = app.readings.fuel;
-  const fuel = r && !isStale('fuel', r.atMs, now) ? r.value : null;
+  const fuel = r ? r.value : null;
   const { today, tomorrow } = times(now);
   const next = nextPrayer(now, today, tomorrow);
   const prev = prevPrayer(now, today);
   const kinds = nearbyKinds({
-    fuel, fuelMin: app.settings.fuelMin,
+    fuel, fuelMin: app.settings.fuelMin, fuelRearm: app.settings.fuelRearm, petrolBefore: nearby.includes('petrol'),
     minsToNext: (next.atMs - now) / 60000, minsSincePrev: prev ? (now - prev.atMs) / 60000 : null,
   });
   if (parked && !app.settings.parkSpot) forgetSpot(); // turned off: the place is deleted too
   const live = app.status === 'connected' || app.status === 'demo';
-  if (!live && spotFresh(parked, now)) kinds.push('parked');
+  if (showParked({ live, spot: parked, nowMs: now, lastSpeed: app.readings.speed })) kinds.push('parked');
   const key = `${kinds.join(',')}|${app.lang}|${mapsApp}`;
   if (key === nearbyKey) return;
   nearbyKey = key;
@@ -134,7 +134,8 @@ function nearbyButton(kind) {
 function renderPlaces() {
   const nav = $('#places');
   nav.hidden = places.length === 0 && nearby.length === 0;
-  nav.replaceChildren(...nearby.map(nearbyButton), ...places.map((p) => {
+  // saved places first and always in the same spot; the nearby buttons come and go after them
+  nav.replaceChildren(...places.map((p) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = p.name;
@@ -150,7 +151,7 @@ function renderPlaces() {
     b.addEventListener('contextmenu', (e) => e.preventDefault());
     b.addEventListener('click', () => { if (!long) open(mapsLink(p, mapsApp)); });
     return b;
-  }));
+  }), ...nearby.map(nearbyButton));
 }
 
 // ---------- settings section ----------

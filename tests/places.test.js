@@ -49,3 +49,12 @@ test('nearbyLink searches near the phone in Google Maps or Waze', () => {
   assert.equal(nearbyLink('mosque', 'google', 'ar'), `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('مسجد')}`);
   assert.equal(nearbyLink('petrol', 'waze', 'ar'), `https://waze.com/ul?q=${encodeURIComponent('محطة بنزين')}&navigate=yes`);
 });
+
+test('the petrol button does not flicker around the limit', () => {
+  const k = (fuel, petrolBefore) => nearbyKinds({ fuel, fuelMin: 15, fuelRearm: 20, petrolBefore, minsToNext: 120, minsSincePrev: 120 });
+  assert.deepEqual(k(14.9, false), ['petrol']);
+  assert.deepEqual(k(15.3, true), ['petrol'], 'stays until the tank is above the re-arm level');
+  assert.deepEqual(k(20, true), ['petrol']);
+  assert.deepEqual(k(20.4, true), []);
+  assert.deepEqual(k(15.3, false), []);
+});

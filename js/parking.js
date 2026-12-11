@@ -17,6 +17,12 @@ export function spotFresh(spot, nowMs) {
 }
 
 /** Walking directions back to the car (Waze has no walking, so always Google Maps). */
+/** The "where I parked" button: a fresh spot, the plug not connected, and not driving off. */
+export function showParked({ live, spot, nowMs, lastSpeed }) {
+  if (live || !spotFresh(spot, nowMs)) return false;
+  return !(lastSpeed && lastSpeed.value > 5); // the plug dropped while driving
+}
+
 export function walkLink(spot) {
   return `https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lon}&travelmode=walking`;
 }
