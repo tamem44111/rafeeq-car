@@ -7,6 +7,7 @@ import { computeDay, nextPrayer, prevPrayer, riyadhDate, ramadanAt, timeMs } fro
 import { rushVariant } from './alerts.js';
 import { parseLatLon, mapsLink, nearbyKinds, nearbyLink } from './places.js';
 import * as store from './store.js';
+import { setFix } from './where.js';
 
 const DAMMAM = { lat: 26.4207, lon: 50.0888 };
 const MAX_PLACES = 4;
@@ -95,6 +96,7 @@ function onTrip(e) {
   navigator.geolocation.getCurrentPosition((pos) => {
     const round = (v) => Math.round(v * 1e5) / 1e5; // about 1 m
     parked = { lat: round(pos.coords.latitude), lon: round(pos.coords.longitude), atMs: Date.now() };
+    setFix(parked.lat, parked.lon, parked.atMs);
     store.set('parkedAt', parked);
     nearbyKey = '';
     render();

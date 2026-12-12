@@ -42,10 +42,21 @@
   <p class="dua-text" lang="ar" dir="rtl">بِسْمِ اللهِ، وَالْحَمْدُ لِلهِ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، الْحَمْدُ لِلهِ، الْحَمْدُ لِلهِ، الْحَمْدُ لِلهِ، اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</p>
   <p class="dua-meaning" data-t="duaMeaning"></p>
 </div>
+<div id="coolantCard" class="check-card" hidden>
+  <p data-t="coolantAsk"></p>
+  <div class="row">
+    <button type="button" data-answer="ok" data-t="coolantOk"></button>
+    <button type="button" data-answer="low" data-t="coolantLow"></button>
+    <button type="button" data-answer="later" data-t="coolantLater"></button>
+  </div>
+</div>
 <footer class="foot">
   <button id="codesBtn" class="line" type="button"></button>
   <button id="serviceBtn" class="line" type="button" hidden></button>
   <button id="batteryBtn" class="line" type="button" hidden></button>
+  <button id="warnBtn" class="line warn" type="button" hidden></button>
+  <button id="coolantWarn" class="line warn" type="button" data-t="coolantWarn" hidden></button>
+  <button id="helpBtn" class="line help" type="button" data-t="help" hidden></button>
 </footer>
 <nav id="places" class="places" hidden></nav>
 
@@ -120,9 +131,28 @@
   <p id="sendKmHint" class="hint" data-t="sendKmHint" hidden></p>
 </dialog>
 
+<dialog id="warnDlg" class="sheet">
+  <div class="sheet-head"><h2 data-t="warnTitle"></h2><button type="button" class="close" data-t="close"></button></div>
+  <div id="warnList"></div>
+  <p id="warnSource" class="hint"></p>
+</dialog>
+
+<dialog id="helpDlg" class="sheet">
+  <div class="sheet-head"><h2 data-t="helpTitle"></h2><button type="button" class="close" data-t="close"></button></div>
+  <p class="hint" data-t="helpHint"></p>
+  <div class="calls">
+    <a class="call" href="tel:911"><bdi dir="ltr">911</bdi><span data-t="call911"></span></a>
+    <a class="call" href="tel:993"><bdi dir="ltr">993</bdi><span data-t="call993"></span></a>
+    <a class="call" href="tel:996"><bdi dir="ltr">996</bdi><span data-t="call996"></span></a>
+    <a class="call" href="tel:920000560"><bdi dir="ltr">920000560</bdi><span data-t="callNajm"></span></a>
+  </div>
+</dialog>
+
 <video id="awake" src="media/keep-awake.mp4" muted loop playsinline></video>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/trip.js"></script>
 <script type="module" src="js/service.js"></script>
+<script type="module" src="js/road.js"></script>
+<script type="module" src="js/health.js"></script>
 </body>
 </html>

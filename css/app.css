@@ -71,10 +71,16 @@ button.danger { border-color: var(--bad); color: #ffb4ab; }
 .hint { color: var(--muted); font-size: 16px; margin: 0; }
 
 /* bottom lines */
-.foot { display: flex; gap: 12px; }
+.foot { display: flex; flex-wrap: wrap; gap: 12px; }
 .line { flex: 1; text-align: start; font-size: 19px; }
 .line.warn { border-color: var(--wait); color: #ffd79a; }
 .line:disabled { opacity: 1; color: var(--muted); }
+.line.alarm { border-color: var(--bad); color: #ffb4ab; }
+.line.help { flex: 0 0 auto; padding: 0 22px; }
+.calls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.call { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--text); text-decoration: none; font-size: 18px; }
+.call bdi { font-size: 34px; font-weight: 700; color: var(--accent); }
+.warn-item { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 19px; }
 .places { display: flex; gap: 12px; margin-top: 10px; }
 .places button { flex: 1; font-size: 20px; }
 .places .nearby { border-color: var(--accent); color: var(--accent); }
@@ -152,3 +158,7 @@ fieldset:disabled .file-btn { pointer-events: none; }
 .dua-title { color: var(--accent); font-size: 20px; }
 .dua-text { font-size: 32px; line-height: 1.8; } /* app.js fits it to the screen */
 .dua-meaning { color: var(--muted); font-size: 18px; max-width: 46em; }
+.check-card { grid-row: 2 / -1; grid-column: 1; position: relative; z-index: 2; min-height: 0; overflow: auto; margin: 6px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px 28px; border: 1px solid var(--accent); border-radius: 22px; background: color-mix(in srgb, var(--panel) 95%, transparent); text-align: center; }
+.check-card p { margin: 0; font-size: 24px; line-height: 1.5; max-width: 32em; }
+.check-card .row { justify-content: center; }
+.check-card button { min-width: 8em; font-size: 22px; }
