@@ -18,7 +18,11 @@ export function createDemoLink() {
     switch (cmd) {
       case 'ATDPN': return 'A6\r\r>';
       case 'ATRV': return `${phase === 'off' ? '12.5' : phase === 'crank' ? '10.4' : '14.3'}V\r\r>`;
-      case '0100': return '41 00 98 3B 80 11\r\r>';           // 01 04 05 0B 0C 0D 0F 10 11 1C 20
+      case '0100': return '41 00 9F BB 80 11\r\r>';           // 01 04 05 06 07 08 09 0B 0C 0D 0F 10 11 1C 20
+      case '0106': return '41 06 82\r\r>';                   // fuel trims: a healthy engine, about +2 %
+      case '0107': return '41 07 84\r\r>';
+      case '0108': return '41 08 81\r\r>';
+      case '0109': return '41 09 83\r\r>';
       case '0120': return '41 20 80 03 00 01\r\r>';           // 21 2F 30 40
       case '0140': return '41 40 44 00 00 10\r\r>';           // 42 46 5C
       case '010D': return `41 0D ${hex(speed)}\r\r>`;

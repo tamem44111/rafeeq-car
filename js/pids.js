@@ -29,6 +29,10 @@ const DECODERS = {
     milOn: (a & 0x80) !== 0, dtcCount: a & 0x7f, monitors: d === undefined ? null : monitors(b, c, d),
   })],
   0x05: [1, ([a]) => a - 40],                       // coolant °C
+  0x06: [1, ([a]) => round1(((a - 128) * 100) / 128)], // fuel trim %, bank 1 short
+  0x07: [1, ([a]) => round1(((a - 128) * 100) / 128)], // bank 1 long
+  0x08: [1, ([a]) => round1(((a - 128) * 100) / 128)], // bank 2 short
+  0x09: [1, ([a]) => round1(((a - 128) * 100) / 128)], // bank 2 long
   0x0C: [2, ([a, b]) => (a * 256 + b) / 4],          // rpm
   0x0D: [1, ([a]) => a],                            // km/h
   0x2F: [1, ([a]) => round1((a * 100) / 255)],      // fuel %

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { planPolling, Poller } from '../js/poller.js';
 
 test('planSkipsUnsupported', () => {
-  assert.deepEqual(planPolling([0x0C, 0x0D, 0x05, 0x42]), { fast: [0x0D, 0x0C], slow: [0x05, 0x42], useAtrv: false });
+  assert.deepEqual(planPolling([0x0C, 0x0D, 0x05, 0x42]), { fast: [0x0D, 0x0C], slow: [0x05, 0x42], trims: [], useAtrv: false });
 });
 
 test('atrvWhenNo42', () => {

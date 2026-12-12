@@ -7,12 +7,17 @@ const SILENT_TICKS = 5;
 const SILENT_MS = 5000; // engine-off ticks are 300 ms: count time too, or a 1.5 s hiccup restarts the plug
 const RUNNING_RPM = 400;
 const SLOW = [0x05, 0x42, 0x2F, 0x5C, 0x46];
-export const KEYS = { 0x0D: 'speed', 0x0C: 'rpm', 0x05: 'coolant', 0x42: 'volts', 0x2F: 'fuel', 0x5C: 'oil', 0x46: 'ambient' };
+const TRIMS = [0x06, 0x07, 0x08, 0x09]; // fuel trims: read with the slow ones, never shown as tiles
+export const KEYS = {
+  0x0D: 'speed', 0x0C: 'rpm', 0x05: 'coolant', 0x42: 'volts', 0x2F: 'fuel', 0x5C: 'oil', 0x46: 'ambient',
+  0x06: 'stft1', 0x07: 'ltft1', 0x08: 'stft2', 0x09: 'ltft2',
+};
 
 export function planPolling(supported) {
   return {
     fast: FAST.filter((p) => supported.includes(p)),
     slow: SLOW.filter((p) => supported.includes(p)),
+    trims: TRIMS.filter((p) => supported.includes(p)),
     useAtrv: !supported.includes(0x42),
   };
 }
@@ -70,7 +75,7 @@ export class Poller {
     // While silent, the slower reads wait, so a dead plug is noticed in seconds, not a minute.
     if (!silent && started >= this.nextSlow) {
       this.nextSlow = started + this.slowMs;
-      for (const pid of this.plan.slow) await this.guard(() => this.read(pid));
+      for (const pid of [...this.plan.slow, ...(this.plan.trims || [])]) await this.guard(() => this.read(pid));
       if (this.plan.useAtrv) {
         await this.guard(async () => {
           const v = await this.elm.volts();

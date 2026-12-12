@@ -2,6 +2,14 @@
 
 export const STRINGS = {
   en: {
+    fuelLine: 'Engine fuel balance needs a check',
+    fuelLearning: 'Fuel balance: still learning. It needs about 5 minutes of warm driving.',
+    fuelGood: 'Fuel balance, last 7 days: good (bank 1 {b1}, bank 2 {b2}).',
+    fuelBank: 'bank {n}',
+    fuelBoth: 'both banks',
+    fuel_lean: 'Fuel balance: {side} keeps adding fuel (bank 1 {b1}, bank 2 {b2}). Usually an air leak (intake gasket, vacuum hose) or weak fuel pressure. Have it checked.',
+    fuel_rich: 'Fuel balance: {side} keeps taking fuel away (bank 1 {b1}, bank 2 {b2}). Usually a leaking injector, high fuel pressure or an oxygen sensor. Have it checked.',
+    fuel_uneven: 'Fuel balance: the two banks differ a lot (bank 1 {b1}, bank 2 {b2}). Usually a leak or a weak injector on one side. Have it checked.',
     warnLine: '⚠ {event} warning until {until}',
     warnLineSoon: '⚠ {event} warning from {from}',
     warnTitle: 'Weather warnings',
@@ -196,6 +204,14 @@ export const STRINGS = {
     'svc_Periodic Inspection': 'Periodic inspection',
   },
   ar: {
+    fuelLine: 'توازن الوقود في المحرك يحتاج فحصًا',
+    fuelLearning: 'توازن الوقود: ما زال يتعلم، ويحتاج نحو 5 دقائق من القيادة والمحرك حار.',
+    fuelGood: 'توازن الوقود في آخر 7 أيام: جيد (الجهة 1 {b1}، الجهة 2 {b2}).',
+    fuelBank: 'الجهة {n}',
+    fuelBoth: 'الجهتان',
+    fuel_lean: 'توازن الوقود: {side} تزيد الوقود باستمرار (الجهة 1 {b1}، الجهة 2 {b2}). السبب غالبًا تسريب هواء (جوان الثلاجة أو لي فاكيوم) أو ضعف ضغط البنزين. افحصه.',
+    fuel_rich: 'توازن الوقود: {side} تنقص الوقود باستمرار (الجهة 1 {b1}، الجهة 2 {b2}). السبب غالبًا بخاخ يسرّب أو ضغط بنزين عالٍ أو حساس الأكسجين. افحصه.',
+    fuel_uneven: 'توازن الوقود: فرق كبير بين الجهتين (الجهة 1 {b1}، الجهة 2 {b2}). السبب غالبًا تسريب أو بخاخ ضعيف في جهة واحدة. افحصه.',
     warnLine: '⚠ تنبيه {event} حتى {until}',
     warnLineSoon: '⚠ تنبيه {event} من {from}',
     warnTitle: 'تنبيهات الطقس',
