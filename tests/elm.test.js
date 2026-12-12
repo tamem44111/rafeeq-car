@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { FakeLink } from './fake-link.js';
-import { Elm } from '../js/elm.js';
+import { Elm, allowedCommand } from '../js/elm.js';
 
 const OK = 'OK\r\r>';
 
@@ -154,4 +154,51 @@ test('init ignores a stored protocol that is not a protocol digit', async () => 
   const r = await new Elm(link).init({ protocol: '6; ATMA' });
   assert.ok(link.written.includes('ATSP0\r'));
   assert.equal(r.protocolDigit, '6');
+});
+
+test('read-only: anything but the allowed reads is refused before it reaches the plug', async () => {
+  const link = new FakeLink({});
+  const elm = new Elm(link, { timeoutMs: 20 });
+  for (const cmd of ['2E1E1C00', '3101FF00', '14FFFFFF', '1001', '221E1D', '0A', '08', 'ATPP00SV00', 'ATMA', '01 0D', '010D\r04', 'atz']) {
+    await assert.rejects(elm.send(cmd), /BLOCKED/, cmd);
+  }
+  assert.deepEqual(link.written, []);
+});
+
+test('read-only: the reads the app needs all pass', () => {
+  for (const cmd of ['ATZ', 'ATE0', 'ATL0', 'ATS0', 'ATH0', 'ATAT1', 'ATSP0', 'ATSP6', 'ATDPN', 'ATRV', 'ATSH7E0', 'ATSH7DF',
+    '0100', '010D', '01A6', '03', '07', '04', '0902', '221E1C']) {
+    assert.equal(allowedCommand(cmd), true, cmd);
+  }
+});
+
+test('gearbox temperature: asks the engine computer, then sets the header back', async () => {
+  const link = new FakeLink({ ATSH7E0: OK, '221E1C': '62 1E 1C 05 40\r\r>', ATSH7DF: OK });
+  const elm = new Elm(link);
+  assert.equal(await elm.gearTemp(), 84);
+  assert.deepEqual(link.written, ['ATSH7E0\r', '221E1C\r', 'ATSH7DF\r']);
+});
+
+test('gearbox temperature: a refusal, odd value or other answer is null, and the header is still set back', async () => {
+  for (const answer of ['7F 22 31\r\r>', 'NO DATA\r\r>', '62 1E 1C 0F A0\r\r>', '62 1E 1D 05 40\r\r>', '62 1E 1C FC 00\r\r>']) {
+    const link = new FakeLink({ ATSH7E0: OK, '221E1C': answer, ATSH7DF: OK });
+    assert.equal(await new Elm(link).gearTemp(), null, answer);
+    assert.equal(link.written.at(-1), 'ATSH7DF\r');
+  }
+  const silent = new FakeLink({ ATSH7E0: OK, ATSH7DF: OK });
+  await assert.rejects(new Elm(silent, { timeoutMs: 20, settleMs: 0 }).gearTemp(), /TIMEOUT/);
+  assert.equal(silent.written.at(-1), 'ATSH7DF\r');
+});
+
+test('gearbox temperature: below zero is read as a signed number', async () => {
+  const link = new FakeLink({ ATSH7E0: OK, '221E1C': '62 1E 1C FF 60\r\r>', ATSH7DF: OK });
+  assert.equal(await new Elm(link).gearTemp(), -10);
+});
+
+test('gearbox temperature is only asked on CAN cars', async () => {
+  const link = new FakeLink({});
+  const elm = new Elm(link);
+  elm.isCan = false;
+  assert.equal(await elm.gearTemp(), null);
+  assert.deepEqual(link.written, []);
 });

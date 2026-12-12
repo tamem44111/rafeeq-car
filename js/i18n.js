@@ -2,6 +2,8 @@
 
 export const STRINGS = {
   en: {
+    roadLimitsSet: 'Show road speed limits (uses location on this phone only)',
+    roadLimitsHint: 'Main roads in the Eastern Province and to Riyadh. Limits from the OpenStreetMap map may be missing or out of date: the road signs come first.',
     fuelLine: 'Engine fuel balance needs a check',
     fuelLearning: 'Fuel balance: still learning. It needs about 5 minutes of warm driving.',
     fuelGood: 'Fuel balance, last 7 days: good (bank 1 {b1}, bank 2 {b2}).',
@@ -133,6 +135,8 @@ export const STRINGS = {
     alert_SPEEDING_IFTAR: 'Iftar is close, no need to rush. Slow down',
     alert_HEAT_RISING: 'Engine temperature is climbing fast',
     alert_NEW_DTC: 'New fault: {title}',
+    alert_GEAR_HOT: 'Gearbox temperature is high',
+    gearbox: 'Gearbox',
     alert_MIL_ON: 'The check-engine light is on',
     prayer_fajr: 'Fajr',
     prayer_dhuhr: 'Dhuhr',
@@ -204,6 +208,8 @@ export const STRINGS = {
     'svc_Periodic Inspection': 'Periodic inspection',
   },
   ar: {
+    roadLimitsSet: 'إظهار حدود السرعة على الطرق (يستخدم الموقع داخل الجوال فقط)',
+    roadLimitsHint: 'الطرق الرئيسية في الشرقية وطريق الرياض. الحدود من خريطة مفتوحة وقد تكون ناقصة أو قديمة: اللوحات على الطريق هي المعتمدة.',
     fuelLine: 'توازن الوقود في المحرك يحتاج فحصًا',
     fuelLearning: 'توازن الوقود: ما زال يتعلم، ويحتاج نحو 5 دقائق من القيادة والمحرك حار.',
     fuelGood: 'توازن الوقود في آخر 7 أيام: جيد (الجهة 1 {b1}، الجهة 2 {b2}).',
@@ -335,6 +341,8 @@ export const STRINGS = {
     alert_SPEEDING_IFTAR: 'الفطور قريب، لا تستعجل. خفف السرعة',
     alert_HEAT_RISING: 'حرارة المحرك ترتفع بسرعة',
     alert_NEW_DTC: 'عطل جديد: {title}',
+    alert_GEAR_HOT: 'حرارة القير مرتفعة',
+    gearbox: 'القير',
     alert_MIL_ON: 'لمبة فحص المحرك اشتعلت',
     prayer_fajr: 'الفجر',
     prayer_dhuhr: 'الظهر',

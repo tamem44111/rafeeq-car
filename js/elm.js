@@ -7,6 +7,12 @@ import { parseDtcBytes } from './dtc.js';
 
 const hex2 = (n) => n.toString(16).toUpperCase().padStart(2, '0');
 
+// Read-only by construction: nothing else ever reaches the plug. AT commands set up the plug
+// itself; mode 01 and 09 read data, 03 and 07 read fault codes, 04 clears them (offered only
+// while stopped, after a confirm), and 221E1C reads Ford's gearbox temperature (a mode 22 read).
+const ALLOWED = /^(?:AT(?:Z|E0|L0|S0|H0|AT1|SP[0-9A-C]|DPN|RV|SH7E0|SH7DF)|01[0-9A-F]{2}|09[0-9A-F]{2}|03|07|04|221E1C)$/;
+export const allowedCommand = (cmd) => typeof cmd === 'string' && ALLOWED.test(cmd);
+
 export class Elm {
   constructor(link, { timeoutMs = 2000, settleMs = 500 } = {}) {
     this.link = link;
@@ -36,6 +42,7 @@ export class Elm {
 
   /** Sends one command after the ones before it finish. Resolves with the raw answer up to '>'. */
   send(cmd, timeoutMs = this.timeoutMs) {
+    if (!allowedCommand(cmd)) return Promise.reject(new Error('BLOCKED'));
     const run = async () => {
       if (this.settle) {
         const ms = this.settle;
@@ -119,6 +126,24 @@ export class Elm {
     const stored = await codes('03', 0x43);
     const pending = await codes('07', 0x47);
     return { stored, pending, milOn: status.milOn, monitors: status.monitors };
+  }
+
+  /**
+   * Gearbox temperature in °C from Ford's engine computer (it also runs the gearbox), or null if
+   * the car has no sensible answer. Asked of the engine computer alone, then the header goes back.
+   */
+  async gearTemp() {
+    if (!this.isCan) return null;
+    await this.send('ATSH7E0');
+    try {
+      const r = cleanResponse(await this.send('221E1C'));
+      if (!r.ok || r.bytes.length < 5 || r.bytes[0] !== 0x62 || r.bytes[1] !== 0x1E || r.bytes[2] !== 0x1C) return null;
+      const raw = r.bytes[3] * 256 + r.bytes[4];
+      const c = (raw >= 0x8000 ? raw - 0x10000 : raw) / 16;
+      return c >= -40 && c <= 180 ? Math.round(c) : null;
+    } finally {
+      await this.send('ATSH7DF').catch(() => {});
+    }
   }
 
   /** Mode 04. The screen only offers it while stopped, after a confirm. */

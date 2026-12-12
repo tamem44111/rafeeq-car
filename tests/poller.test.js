@@ -126,3 +126,29 @@ test('silence means 5 s without an answer, not 5 quick engine-off ticks', async 
   poller.stop();
   assert.ok(silentAt !== null && silentAt >= 5000, `declared silent at ${silentAt} ms`);
 });
+
+test('gearbox temperature: tried once per drive, then read with the slow readings only if it answered', async () => {
+  const make = (answer) => {
+    const asked = [];
+    const elm = {
+      isCan: true,
+      async pid(p) { return { 0x0D: 50, 0x0C: 1500 }[p] ?? null; },
+      async volts() { return 14.1; },
+      async dtcs() { return { stored: [], pending: [], milOn: false }; },
+      async gearTemp() { asked.push('gear'); return answer; },
+    };
+    return { asked, elm };
+  };
+  for (const [answer, times] of [[null, 1], [85, 2]]) {
+    const { asked, elm } = make(answer);
+    const readings = {};
+    const poller = new Poller(elm, { fast: [0x0D, 0x0C], slow: [], trims: [], useAtrv: false }, {
+      onReading: (k, v) => { readings[k] = v; }, fastMs: 5, slowMs: 10, dtcMs: 1000,
+    });
+    poller.start();
+    await new Promise((r) => setTimeout(r, 28));
+    poller.stop();
+    assert.equal(asked.length >= times && (answer === null ? asked.length === 1 : true), true, `${answer}: ${asked.length}`);
+    assert.equal(readings.gear, answer === null ? undefined : 85);
+  }
+});

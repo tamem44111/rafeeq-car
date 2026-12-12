@@ -26,7 +26,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export const app = {
   lang: store.get('lang', 'ar'),
-  settings: { ...DEFAULT_SETTINGS, parkSpot: false, ridingDua: true, ...store.get('settings', {}) },
+  settings: { ...DEFAULT_SETTINGS, parkSpot: false, ridingDua: true, roadLimits: false, ...store.get('settings', {}) },
   readings: {},
   tripMoved: false,    // moved since the engine started (the riding dua goes, a parking spot is saved at the stop)
   wasMoving: false,
@@ -318,6 +318,7 @@ const FORMAT = {
   oil: (v) => String(Math.round(v)),
   ambient: (v) => String(Math.round(v)),
   fuel: (v) => String(Math.round(v)),
+  gear: (v) => String(Math.round(v)),
 };
 
 export function render() {
@@ -339,10 +340,11 @@ export function render() {
 
   const shown = new Set(['speed', 'rpm', 'volts']);
   if (app.plan) app.plan.slow.forEach((p) => shown.add(SLOW_KEYS[p]));
+  if (app.readings.gear) shown.add('gear'); // only once the car has answered the gearbox read
   $$('[data-key]').forEach((el) => {
     const key = el.dataset.key;
     const r = app.readings[key];
-    el.hidden = !!app.plan && !shown.has(key);
+    el.hidden = (!!app.plan && !shown.has(key)) || (key === 'gear' && !r);
     el.querySelector('.num').textContent = r ? FORMAT[key](r.value) : '—';
     el.classList.toggle('stale', !r || isStale(key, r.atMs, now));
   });
@@ -511,7 +513,7 @@ async function shareCodes() {
 // ---------- settings sheet ----------
 
 const NUMBER_FIELDS = ['speedLimit', 'coolantMax', 'fuelMin', 'chargeMin', 'batteryMin'];
-const SWITCHES = ['ridingDua', 'parkSpot'];
+const SWITCHES = ['ridingDua', 'parkSpot', 'roadLimits'];
 
 function openSettings() {
   for (const name of NUMBER_FIELDS) $(`[name="${name}"]`).value = app.settings[name];
@@ -553,7 +555,7 @@ function saveSettings() {
   for (const name of SWITCHES) next[name] = $(`[name="${name}"]`).checked;
   next.coolantRearm = next.coolantMax - 5;
   next.fuelRearm = next.fuelMin + 5;
-  const askLocation = next.parkSpot && !app.settings.parkSpot;
+  const askLocation = (next.parkSpot && !app.settings.parkSpot) || (next.roadLimits && !app.settings.roadLimits);
   app.settings = next;
   store.set('settings', next);
   openSettings();

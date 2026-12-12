@@ -40,6 +40,7 @@ export class Poller {
     this.silentSince = null;
     this.nextSlow = 0;
     this.nextDtc = 0;
+    this.gear = 'try'; // gearbox temperature: tried once per drive, kept only if the car answers
     this.tick();
   }
 
@@ -76,6 +77,7 @@ export class Poller {
     if (!silent && started >= this.nextSlow) {
       this.nextSlow = started + this.slowMs;
       for (const pid of [...this.plan.slow, ...(this.plan.trims || [])]) await this.guard(() => this.read(pid));
+      if (this.gear !== 'no' && this.elm.isCan && this.elm.gearTemp) await this.guard(() => this.readGear());
       if (this.plan.useAtrv) {
         await this.guard(async () => {
           const v = await this.elm.volts();
@@ -93,6 +95,13 @@ export class Poller {
     if (!this.running) return;
     const every = engineOff ? this.crankMs : this.fastMs;
     this.timer = setTimeout(() => this.tick(), Math.max(0, every - (this.now() - started)));
+  }
+
+  async readGear() {
+    const v = await this.elm.gearTemp().catch((e) => { if (this.gear === 'try') return null; throw e; });
+    if (v === null) { if (this.gear === 'try') this.gear = 'no'; return; }
+    this.gear = 'yes';
+    if (this.running) this.onReading('gear', v, this.now());
   }
 
   /** One reading; true if the car answered. */

@@ -23,6 +23,7 @@ export function createDemoLink() {
       case '0107': return '41 07 84\r\r>';
       case '0108': return '41 08 81\r\r>';
       case '0109': return '41 09 83\r\r>';
+      case '221E1C': return '62 1E 1C 05 50\r\r>';            // gearbox 85 °C
       case '0120': return '41 20 80 03 00 01\r\r>';           // 21 2F 30 40
       case '0140': return '41 40 44 00 00 10\r\r>';           // 42 46 5C
       case '010D': return `41 0D ${hex(speed)}\r\r>`;

@@ -62,7 +62,8 @@ button.danger { border-color: var(--bad); color: #ffb4ab; }
 
 /* speed + rpm */
 .gauges { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; min-height: 0; }
-.gauge { display: flex; flex-direction: column; align-items: center; }
+.gauge { position: relative; display: flex; flex-direction: column; align-items: center; }
+.road-sign { position: absolute; top: 4px; inset-inline-end: -78px; display: grid; place-items: center; width: 64px; height: 64px; border: 7px solid #d63a2f; border-radius: 50%; background: #f4efe4; color: #111; font-size: 24px; font-weight: 750; }
 .gauge .big { font-size: min(34vh, 22vw); font-weight: 600; line-height: 0.95; letter-spacing: -0.02em; }
 .gauge[data-key="rpm"] .big { font-size: min(22vh, 13vw); color: #cfc8b8; }
 .gauge.stale .big { color: #4d544f; } /* old readings grey out, rpm included */

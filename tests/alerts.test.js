@@ -168,3 +168,15 @@ test('a car that goes silent at speed has not stopped; one silent while standing
   assert.equal(stoppedAtEnd('drop', { value: 60, atMs: now - 1000 }, now), false);
   assert.equal(stoppedAtEnd('drop', undefined, now), false);
 });
+
+test('GEAR_HOT at 110 °C once, again only after it drops under 100 °C', () => {
+  assert.deepEqual(run([[0, { gear: 105 }], [1, { gear: 110 }], [2, { gear: 112 }], [3, { gear: 101 }], [4, { gear: 111 }], [5, { gear: 99 }], [6, { gear: 110 }]]),
+    [[], ['GEAR_HOT'], [], [], [], [], ['GEAR_HOT']]);
+});
+
+test('a posted road limit lowers the speed alert to limit + 5, never raises it past the setting', () => {
+  assert.deepEqual(run([[0, { speed: 84, roadLimit: 80 }], [1, { speed: 86, roadLimit: 80 }], [2, { speed: 79, roadLimit: 80 }], [3, { speed: 86, roadLimit: 80 }]]),
+    [[], ['SPEEDING'], [], ['SPEEDING']]);
+  assert.deepEqual(run([[0, { speed: 125, roadLimit: 140 }]]), [['SPEEDING']], 'the 120 setting stays');
+  assert.deepEqual(run([[0, { speed: 100 }]]), [[]], 'no road limit known: only the setting');
+});

@@ -8,6 +8,9 @@ export const DEFAULT_SETTINGS = {
   batteryMin: 12.2, fuelMin: 15, fuelRearm: 20, speedLimit: 120,
 };
 
+const GEAR_HOT_C = 110;   // gearbox oil: over about 110 °C it ages fast
+const GEAR_REARM_C = 100;
+
 // Speed and rpm are read every second, the rest every 10 s, so each has its own age limit.
 const FAST_KEYS = ['speed', 'rpm'];
 const SHOW_AGE_MS = { fast: 5000, slow: 15000 };  // the screen greys out older numbers
@@ -30,7 +33,7 @@ export function isStale(key, atMs, nowMs) {
 
 const FRESH_STATE = {
   coolantArmed: true, heatArmed: true, coolantLog: [], chargeArmed: true, chargeLowSince: null, chargeAtMs: null, batteryArmed: true,
-  fuelArmed: true, speedArmed: true, seenCodes: [], milOn: false,
+  fuelArmed: true, speedArmed: true, seenCodes: [], milOn: false, gearArmed: true,
 };
 
 /**
@@ -97,10 +100,18 @@ export function evaluate(state, readings, settings, nowMs) {
     else if (!s.fuelArmed && fuel > cfg.fuelRearm) s.fuelArmed = true;
   }
 
-  const speed = val('speed');
+  // A posted road limit (js/limits.js, when turned on) lowers the alert to limit + 5, never past the setting.
+  const speed = val('speed'), road = val('roadLimit');
+  const limit = road !== null ? Math.min(cfg.speedLimit, road + 5) : cfg.speedLimit;
   if (speed !== null) {
-    if (s.speedArmed && speed > cfg.speedLimit) { fired.push({ id: 'SPEEDING' }); s.speedArmed = false; }
-    else if (!s.speedArmed && speed <= cfg.speedLimit - 5) s.speedArmed = true;
+    if (s.speedArmed && speed > limit) { fired.push({ id: 'SPEEDING' }); s.speedArmed = false; }
+    else if (!s.speedArmed && speed <= limit - 5) s.speedArmed = true;
+  }
+
+  const gear = val('gear');
+  if (gear !== null) {
+    if (s.gearArmed && gear >= GEAR_HOT_C) { fired.push({ id: 'GEAR_HOT' }); s.gearArmed = false; }
+    else if (!s.gearArmed && gear < GEAR_REARM_C) s.gearArmed = true;
   }
 
   const dtc = readings.dtc;
