@@ -66,7 +66,7 @@ Open `https://tamem44111.github.io/rafeeq-car/` in Bluefy and bookmark it.
 | R4 | Answer R3 with "low", then on the next 2 cold mornings again "low" | A warning line about the coolant appears after the second "low" | |
 | R5 | Stopped: tap **Help** | Emergency numbers 911 / 993 / 996 and Najm 920000560 with call buttons. **Check Najm's number on najm.sa or the Najm app:** | |
 | R6 | Settings → **Road speed limits** on → Save, then drive the Dhahran–Dammam highway (or Abu Hadriyah road) | A round sign by the speed shows the posted limit (120 or 140). Write any road where the sign was wrong: | |
-| R7 | With R6 on, go 6+ km/h over the road's limit for a moment (only where safe and legal to test, or with the passenger reading it) | The speeding voice alert speaks at the limit + 5, not later | |
+| R7 | With R6 on, just drive normally (**never speed to test this**; the alert itself is covered by the app's tests) | The speeding alert never speaks while you are under the sign's limit. If it does, write the road and the sign shown: | |
 | R8 | A dusty or rainy day with an official warning for Dammam (ncm.gov.sa) | Stopped: a warning line at the bottom; tapping it lists the warning in Arabic. Moving: the line is gone | |
 | R9 | Before R8 works: the weather-warnings feed must be on GitHub (needs your OK to push the workflow) | github.com/tamem44111/rafeeq-car → Actions shows "NCM feed" running every 30 min and a branch named **feed** | |
 
