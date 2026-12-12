@@ -56,6 +56,20 @@ Open `https://tamem44111.github.io/rafeeq-car/` in Bluefy and bookmark it.
 | N17 | Engine running, parked: turn on the AC fan full and the headlights | No new "did not start" line under the battery | |
 | N18 | Ramadan, first night (7 Feb 2027) and Eid eve: compare Isha in Rafeeq with the mosque | Same time, or note the difference: | |
 
+### Round 2 checks (added 12 Dec 2026)
+
+| # | Check | Expected | Result |
+|---|---|---|---|
+| R1 | Connect parked, engine running 5+ min: look for a **Gearbox** tile | It shows a temperature (about 40–90° after a short drive). If there is no Gearbox tile at all, write "no tile" (the car did not answer the Ford request; nothing else changes): | |
+| R2 | After 15+ minutes of steady driving, stopped: open the fault-codes sheet | A line "Fuel balance: …" — "still learning" for the first days, then "good". If it says lean/rich/uneven, write it: | |
+| R3 | A morning with the car parked overnight, Connect before starting | The **Coolant check** card asks "Is the coolant between MIN and MAX?" over the gauges. Answer it (look under the bonnet, engine cold). It must not show while driving or with a warm engine | |
+| R4 | Answer R3 with "low", then on the next 2 cold mornings again "low" | A warning line about the coolant appears after the second "low" | |
+| R5 | Stopped: tap **Help** | Emergency numbers 911 / 993 / 996 and Najm 920000560 with call buttons. **Check Najm's number on najm.sa or the Najm app:** | |
+| R6 | Settings → **Road speed limits** on → Save, then drive the Dhahran–Dammam highway (or Abu Hadriyah road) | A round sign by the speed shows the posted limit (120 or 140). Write any road where the sign was wrong: | |
+| R7 | With R6 on, go 6+ km/h over the road's limit for a moment (only where safe and legal to test, or with the passenger reading it) | The speeding voice alert speaks at the limit + 5, not later | |
+| R8 | A dusty or rainy day with an official warning for Dammam (ncm.gov.sa) | Stopped: a warning line at the bottom; tapping it lists the warning in Arabic. Moving: the line is gone | |
+| R9 | Before R8 works: the weather-warnings feed must be on GitHub (needs your OK to push the workflow) | github.com/tamem44111/rafeeq-car → Actions shows "NCM feed" running every 30 min and a branch named **feed** | |
+
 ## Part 2. Every drive, 7 days
 
 Glance at these at a red light or after parking, never while moving.
