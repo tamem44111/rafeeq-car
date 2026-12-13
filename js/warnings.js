@@ -74,3 +74,21 @@ export function activeAt(feed, lat, lon, nowMs) {
     .filter((a) => a.polygons.some((p) => insidePolygon(lat, lon, p)))
     .sort((a, b) => b.level - a.level || a.onsetMs - b.onsetMs);
 }
+
+const DAYS = {
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+};
+
+/** "3:00 PM", "tomorrow 3:30 AM" or "Tuesday 12:00 PM" (Saudi time), so a long warning never reads as today. */
+export function whenText(ms, nowMs, lang) {
+  const ar = lang === 'ar';
+  const local = new Date(ms + 3 * 3600000); // Riyadh is UTC+3 all year
+  const h = local.getUTCHours(), m = local.getUTCMinutes();
+  const time = `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? (ar ? 'ص' : 'AM') : (ar ? 'م' : 'PM')}`;
+  const day = (x) => Math.floor((x + 3 * 3600000) / 86400000);
+  const ahead = day(ms) - day(nowMs);
+  if (ahead === 0) return time;
+  if (ahead === 1) return (ar ? 'غدًا ' : 'tomorrow ') + time;
+  return DAYS[ar ? 'ar' : 'en'][local.getUTCDay()] + ' ' + time;
+}

@@ -4,8 +4,10 @@ import { capLinks, parseCap, inRegion, buildFeed } from '../tools/ncm-feed.mjs';
 
 // Shapes follow the National Center for Meteorology's public feed; the content is made up.
 const rss = (links) => `<?xml version="1.0"?><rss><channel>${links.map((l) => `<item><title>x</title><link>${l}</link></item>`).join('')}</channel></rss>`;
-const cap = ({ event = 'ضباب', headline = 'الإنذار أصفر, ضباب', severity = 'Moderate', polygon = '26.0,49.5 26.0,50.5 27.0,50.5 27.0,49.5 26.0,49.5' } = {}) =>
-  `<?xml version="1.0" encoding="UTF-8"?><alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>abc</identifier><info><event>${event}</event>`
+const cap = ({ event = 'ضباب', headline = 'الإنذار أصفر, ضباب', severity = 'Moderate', polygon = '26.0,49.5 26.0,50.5 27.0,50.5 27.0,49.5 26.0,49.5',
+  status = 'Actual', msgType = 'Alert', response = 'Prepare' } = {}) =>
+  `<?xml version="1.0" encoding="UTF-8"?><alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>abc</identifier>`
+  + `<status>${status}</status><msgType>${msgType}</msgType><info><responseType>${response}</responseType><event>${event}</event>`
   + `<severity>${severity}</severity><onset>2026-12-13T04:00:00+03:00</onset><expires>2026-12-13T14:00:00+03:00</expires>`
   + `<headline>${headline}</headline><area><areaDesc>x</areaDesc><polygon>${polygon}</polygon></area></info></alert>`;
 const ID = '645f1225-b203-49f6-9b61-5fc79b1c20cc';
@@ -51,4 +53,12 @@ test('buildFeed keeps both languages and rounds the corners', () => {
   assert.deepEqual(f.alerts[0].event, { ar: 'ضباب', en: 'Fog' });
   assert.deepEqual(f.alerts[0].polygons[0][0], [26.123, 49.5]);
   assert.match(f.licence, /CC BY 4\.0/);
+});
+
+test('only real alerts count: no tests, exercises, cancellations or all-clears', () => {
+  assert.notEqual(parseCap(cap({ msgType: 'Update' })), null);
+  assert.equal(parseCap(cap({ status: 'Test' })), null);
+  assert.equal(parseCap(cap({ status: 'Exercise' })), null);
+  assert.equal(parseCap(cap({ msgType: 'Cancel' })), null);
+  assert.equal(parseCap(cap({ response: 'AllClear' })), null);
 });

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { insidePolygon, validFeed, activeAt, levelOf, FEED_URL } from '../js/warnings.js';
+import { whenText } from '../js/warnings.js';
 
 const SQUARE = [[26, 49.5], [26, 50.5], [27, 50.5], [27, 49.5]]; // around Dammam
 const NOW = Date.parse('2026-12-13T06:00:00Z');
@@ -59,4 +60,14 @@ test('levelOf reads the colour in Arabic or English, else the severity', () => {
   assert.equal(levelOf('', 'Extreme'), 3);
   assert.equal(levelOf('', 'Severe'), 2);
   assert.equal(levelOf('', ''), 1);
+});
+
+test('warning times say the day when it is not today, with AM/PM', () => {
+  const now = Date.parse('2026-12-13T09:00:00+03:00'); // a Sunday
+  assert.equal(whenText(Date.parse('2026-12-13T15:00:00+03:00'), now, 'en'), '3:00 PM');
+  assert.equal(whenText(Date.parse('2026-12-13T15:00:00+03:00'), now, 'ar'), '3:00 م');
+  assert.equal(whenText(Date.parse('2026-12-14T03:30:00+03:00'), now, 'en'), 'tomorrow 3:30 AM');
+  assert.equal(whenText(Date.parse('2026-12-14T03:30:00+03:00'), now, 'ar'), 'غدًا 3:30 ص');
+  assert.equal(whenText(Date.parse('2026-12-15T12:00:00+03:00'), now, 'en'), 'Tuesday 12:00 PM');
+  assert.equal(whenText(Date.parse('2026-12-15T00:10:00+03:00'), now, 'ar'), 'الثلاثاء 12:10 ص');
 });

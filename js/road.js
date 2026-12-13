@@ -4,7 +4,7 @@
 // out here: the phone's position if the owner turned on a location feature, else Dammam.
 
 import { app, tr, moving, render, tripEvents } from './app.js';
-import { FEED_URL, validFeed, activeAt } from './warnings.js';
+import { FEED_URL, validFeed, activeAt, whenText } from './warnings.js';
 import { lastFix } from './where.js';
 
 const DAMMAM = { lat: 26.4207, lon: 50.0888 };
@@ -15,10 +15,6 @@ const $ = (sel) => document.querySelector(sel);
 let feed = null;
 let lastTry = 0;
 
-export function clock12(ms) {
-  const [h, m] = new Date(ms + 3 * 3600000).toISOString().slice(11, 16).split(':').map(Number); // Riyadh time
-  return `${h % 12 || 12}:${String(m).padStart(2, '0')}`;
-}
 
 async function refresh() {
   const now = Date.now();
@@ -54,8 +50,8 @@ function renderLine(now) {
   if (list.length) {
     const w = list[0];
     btn.textContent = w.onsetMs > now
-      ? tr('warnLineSoon', { event: eventName(w), from: clock12(w.onsetMs) })
-      : tr('warnLine', { event: eventName(w), until: clock12(w.expiresMs) });
+      ? tr('warnLineSoon', { event: eventName(w), from: whenText(w.onsetMs, now, app.lang) })
+      : tr('warnLine', { event: eventName(w), until: whenText(w.expiresMs, now, app.lang) });
     btn.classList.toggle('alarm', w.level >= 2);
   }
   $('#helpBtn').hidden = !still;
@@ -77,12 +73,12 @@ function openWarnings() {
     const when = document.createElement('div');
     when.className = 'hint';
     const times = document.createElement('bdi');
-    times.textContent = tr('warnTimes', { from: clock12(w.onsetMs), until: clock12(w.expiresMs) });
+    times.textContent = tr('warnTimes', { from: whenText(w.onsetMs, now, app.lang), until: whenText(w.expiresMs, now, app.lang) });
     when.append(times);
     item.append(name, when);
     return item;
   }));
-  $('#warnSource').textContent = tr('warnSource', { at: clock12(feed ? feed.atMs : now) });
+  $('#warnSource').textContent = tr('warnSource', { at: whenText(feed ? feed.atMs : now, now, app.lang) });
   $('#warnDlg').showModal();
 }
 

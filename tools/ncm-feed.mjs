@@ -53,8 +53,11 @@ function polygon(text) {
 export function parseCap(xml) {
   const s = String(xml);
   if (/<!DOCTYPE|<!ENTITY/i.test(s)) return null;
+  // only real alerts: no tests, exercises, cancellations or all-clears
+  const msgType = tag(s, 'msgType');
+  if (tag(s, 'status') !== 'Actual' || !(msgType === 'Alert' || msgType === 'Update')) return null;
   const info = (s.match(/<info>([\s\S]*?)<\/info>/) || [])[1];
-  if (!info) return null;
+  if (!info || tag(info, 'responseType') === 'AllClear') return null;
   const onset = Date.parse(tag(info, 'onset') || tag(info, 'effective'));
   const expires = Date.parse(tag(info, 'expires'));
   const polygons = [...info.matchAll(/<polygon>([^<]*)<\/polygon>/g)].map((m) => polygon(m[1])).filter(Boolean);
