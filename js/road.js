@@ -47,6 +47,8 @@ function renderLine(now) {
   const list = still ? current(now) : [];
   const btn = $('#warnBtn');
   btn.hidden = list.length === 0;
+  // a warning at the start of a drive must not hide behind the dua or the coolant card
+  document.body.classList.toggle('warn-on', list.length > 0);
   if (list.length) {
     const w = list[0];
     btn.textContent = w.onsetMs > now

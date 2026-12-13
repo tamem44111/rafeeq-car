@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validCheck, dueCheck, answerCheck, engineCold, lowWarning } from '../js/coolant.js';
+import { validCheck, dueCheck, answerCheck, engineCold, lowWarning, showCheckCard } from '../js/coolant.js';
 
 const DAY = 86400000;
 const T = Date.parse('2026-12-13T06:00:00Z');
@@ -44,4 +44,15 @@ test('the engine counts as cold with no reading, a reading over 30 min old, or u
 
 test('storage is never trusted as is', () => {
   assert.deepEqual(validCheck({ lastAtMs: 'x', lowStreak: -3, laterUntilMs: 1e20 }), { lastAtMs: 0, lowStreak: 0, laterUntilMs: 0, lastLow: false });
+});
+
+test('the check card: only parked before the first move of a trip, never over the dua or while moving', () => {
+  const base = { live: true, moving: false, tripMoved: false, duaShown: false, due: true, cold: true };
+  assert.equal(showCheckCard(base), true);
+  assert.equal(showCheckCard({ ...base, tripMoved: true }), false); // a red light on the way, not a parked start
+  assert.equal(showCheckCard({ ...base, moving: true }), false);
+  assert.equal(showCheckCard({ ...base, duaShown: true }), false);
+  assert.equal(showCheckCard({ ...base, live: false }), false);
+  assert.equal(showCheckCard({ ...base, due: false }), false);
+  assert.equal(showCheckCard({ ...base, cold: false }), false);
 });

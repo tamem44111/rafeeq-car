@@ -180,3 +180,15 @@ test('a posted road limit lowers the speed alert to limit + 5, never raises it p
   assert.deepEqual(run([[0, { speed: 125, roadLimit: 140 }]]), [['SPEEDING']], 'the 120 setting stays');
   assert.deepEqual(run([[0, { speed: 100 }]]), [[]], 'no road limit known: only the setting');
 });
+
+test('a road limit that comes and goes does not repeat the speed alert', () => {
+  // 100 km/h on an 80 road; the map match drops out every other fix
+  const steps = [];
+  for (let i = 0; i < 10; i++) steps.push([i * 1000, i % 2 ? { speed: 100 } : { speed: 100, roadLimit: 80 }]);
+  assert.deepEqual(run(steps).flat(), ['SPEEDING']);
+});
+
+test('after a minute the speed alert works on the new road as usual', () => {
+  assert.deepEqual(run([[0, { speed: 90, roadLimit: 80 }], [61000, { speed: 110 }], [62000, { speed: 126 }]]),
+    [['SPEEDING'], [], ['SPEEDING']]);
+});

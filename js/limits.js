@@ -82,3 +82,11 @@ export function matchLimit(index, lat, lon, heading) {
   }
   return best;
 }
+
+export const HOLD_MS = 10000;
+
+/** The road limit to keep after a fix: a new match at once; a missed one keeps the last for 10 s (GPS drift). */
+export function heldLimit(last, matched, nowMs) {
+  if (matched !== null) return { value: matched, atMs: nowMs };
+  return last && nowMs - last.atMs <= HOLD_MS ? last : null;
+}

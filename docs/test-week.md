@@ -62,8 +62,8 @@ Open `https://tamem44111.github.io/rafeeq-car/` in Bluefy and bookmark it.
 |---|---|---|---|
 | R1 | Connect parked, engine running 5+ min: look for a **Gearbox** tile | It shows a temperature (about 40–90° after a short drive). If there is no Gearbox tile at all, write "no tile" (the car did not answer the Ford request; nothing else changes): | |
 | R2 | After 15+ minutes of steady driving, stopped: open the fault-codes sheet | A line "Fuel balance: …" — "still learning" for the first days, then "good". If it says lean/rich/uneven, write it: | |
-| R3 | A morning with the car parked overnight, Connect before starting | The **Coolant check** card asks "Is the coolant between MIN and MAX?" over the gauges. Answer it (look under the bonnet, engine cold). It must not show while driving or with a warm engine | |
-| R4 | Answer R3 with "low", then on the next 2 cold mornings again "low" | A warning line about the coolant appears after the second "low" | |
+| R3 | A morning with the car parked overnight, Connect before starting (tap the dua away, or turn it off) | The **Coolant check** card asks whether the coolant tank is at the MIN line or above, over the gauges. Answer it (look under the bonnet, engine cold, never open the cap hot). It must not show while driving, at a red light, or with a warm engine | |
+| R4 | Answer R3 with **Below it**; Rafeeq asks again 2 days later (cold engine); answer **Below it** again | After the second "Below it" a line says the coolant keeps dropping (have the water pump checked) | |
 | R5 | Stopped: tap **Help** | Emergency numbers 911 / 993 / 996 and Najm 920000560 with call buttons. **Check Najm's number on najm.sa or the Najm app:** | |
 | R6 | Settings → **Road speed limits** on → Save, then drive the Dhahran–Dammam highway (or Abu Hadriyah road) | A round sign by the speed shows the posted limit (120 or 140). Write any road where the sign was wrong: | |
 | R7 | With R6 on, just drive normally (**never speed to test this**; the alert itself is covered by the app's tests) | The speeding alert never speaks while you are under the sign's limit. If it does, write the road and the sign shown: | |

@@ -383,7 +383,7 @@ let duaFitFor = ''; // the screen size and language the dua text was last fitted
 function fitDua() {
   const card = $('#duaCard');
   if (card.hidden) { duaFitFor = ''; return; }
-  const key = `${innerWidth}x${innerHeight}:${app.lang}`;
+  const key = `${innerWidth}x${innerHeight}:${app.lang}:${document.body.classList.contains('warn-on')}`;
   if (key === duaFitFor) return;
   duaFitFor = key;
   const text = card.querySelector('.dua-text');

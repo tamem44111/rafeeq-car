@@ -33,8 +33,9 @@ export function isStale(key, atMs, nowMs) {
 
 const FRESH_STATE = {
   coolantArmed: true, heatArmed: true, coolantLog: [], chargeArmed: true, chargeLowSince: null, chargeAtMs: null, batteryArmed: true,
-  fuelArmed: true, speedArmed: true, seenCodes: [], milOn: false, gearArmed: true,
+  fuelArmed: true, speedArmed: true, seenCodes: [], milOn: false, gearArmed: true, speedFiredLimit: null, speedFiredAt: null,
 };
+const SPEED_TIE_MS = 60000; // for a minute after a speed alert, re-arming needs the lower of the limits seen
 
 /**
  * Has the car stopped, now that the session ended this way? 'silent': speed and rpm stopped
@@ -104,8 +105,14 @@ export function evaluate(state, readings, settings, nowMs) {
   const speed = val('speed'), road = val('roadLimit');
   const limit = road !== null ? Math.min(cfg.speedLimit, road + 5) : cfg.speedLimit;
   if (speed !== null) {
-    if (s.speedArmed && speed > limit) { fired.push({ id: 'SPEEDING' }); s.speedArmed = false; }
-    else if (!s.speedArmed && speed <= limit - 5) s.speedArmed = true;
+    // a road limit that comes and goes (GPS drift, gaps in the map) must not re-arm the alert
+    const tied = s.speedFiredAt !== null && nowMs - s.speedFiredAt < SPEED_TIE_MS ? Math.min(limit, s.speedFiredLimit) : limit;
+    if (s.speedArmed && speed > limit) {
+      fired.push({ id: 'SPEEDING' });
+      s.speedArmed = false;
+      s.speedFiredLimit = limit;
+      s.speedFiredAt = nowMs;
+    } else if (!s.speedArmed && speed <= tied - 5) s.speedArmed = true;
   }
 
   const gear = val('gear');

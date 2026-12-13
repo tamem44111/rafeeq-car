@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildIndex, matchLimit, bearing, validLimits } from '../js/limits.js';
+import { buildIndex, matchLimit, bearing, validLimits, heldLimit } from '../js/limits.js';
 import { parseMaxspeed, simplify, buildLimits } from '../tools/osm-limits.mjs';
 
 // Made up: an east-west highway (120, both ways), a service road (80) 22 m north of it,
@@ -72,4 +72,12 @@ test('buildLimits keeps ways with a usable limit, rounds to 5 decimals, credits 
     { s: 80, o: 1, p: [[26.1, 50], [26, 50]] },
   ]);
   assert.match(out.licence, /OpenStreetMap contributors.*ODbL/);
+});
+
+test('a missed match keeps the last limit for 10 s, then lets it go', () => {
+  const last = { value: 80, atMs: 1000 };
+  assert.deepEqual(heldLimit(last, 120, 2000), { value: 120, atMs: 2000 }); // a new match wins at once
+  assert.equal(heldLimit(last, null, 9000), last);                           // GPS drift: keep 80
+  assert.equal(heldLimit(last, null, 11001), null);                          // really left the road
+  assert.equal(heldLimit(null, null, 5000), null);
 });

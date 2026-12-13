@@ -4,7 +4,7 @@
 // check, as a line.
 
 import { app, tr, moving, render, showBanner, readingHooks } from './app.js';
-import { validCheck, dueCheck, answerCheck, engineCold, lowWarning } from './coolant.js';
+import { validCheck, dueCheck, answerCheck, engineCold, lowWarning, showCheckCard } from './coolant.js';
 import { validTrimLog, addSample, sampleOk, verdict } from './trims.js';
 import { riyadhDate } from './prayer.js';
 import * as store from './store.js';
@@ -16,8 +16,9 @@ let check = validCheck(store.get('coolantCheck', null));
 function renderCoolant(now) {
   const card = $('#coolantCard');
   const live = app.status === 'connected' || app.status === 'demo'; // never over the Connect button
-  card.hidden = !live || moving() || !$('#duaCard').hidden || !dueCheck(check, now) || !engineCold(app.readings.coolant, now);
-  $('#coolantWarn').hidden = !lowWarning(check);
+  card.hidden = !showCheckCard({ live, moving: moving(), tripMoved: app.tripMoved, duaShown: !$('#duaCard').hidden,
+    due: dueCheck(check, now), cold: engineCold(app.readings.coolant, now) });
+  $('#coolantWarn').hidden = !lowWarning(check) || moving(); // lines stay off the screen while driving
 }
 
 function onAnswer(answer) {
@@ -49,7 +50,7 @@ const pct = (v) => (typeof v !== 'number' ? '—' : `${v > 0 ? '+' : ''}${v.toFi
 function renderFuel(now) {
   const v = verdict(trimLog, riyadhDate(now));
   const bad = v.state === 'lean' || v.state === 'rich' || v.state === 'uneven';
-  $('#fuelBtn').hidden = !bad;
+  $('#fuelBtn').hidden = !bad || moving();
   const p = $('#fuelBalance');
   const supported = !!(app.plan && app.plan.trims && app.plan.trims.length);
   p.hidden = v.state === 'learning' && !supported;
@@ -63,6 +64,7 @@ function renderFuel(now) {
 }
 
 function openFuel() {
+  if (moving()) return;
   $('#codesBtn').click(); // the fuel balance is in the fault-codes sheet
 }
 

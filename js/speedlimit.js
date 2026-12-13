@@ -4,7 +4,7 @@
 // speed alert to limit + 5; the owner's own speed setting still applies as the upper bound.
 
 import { app, render } from './app.js';
-import { validLimits, buildIndex, matchLimit, bearing } from './limits.js';
+import { validLimits, buildIndex, matchLimit, bearing, heldLimit } from './limits.js';
 import { setFix } from './where.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -41,8 +41,9 @@ function onFix(pos) {
   }
   if (!prev || metres(prev, here) >= MIN_MOVE_M) prev = here;
   const limit = index ? matchLimit(index, here.lat, here.lon, heading) : null;
-  if (limit === null) delete app.readings.roadLimit;
-  else app.readings.roadLimit = { value: limit, atMs: now };
+  const held = heldLimit(app.readings.roadLimit || null, limit, now);
+  if (held === null) delete app.readings.roadLimit;
+  else app.readings.roadLimit = held;
   render();
 }
 

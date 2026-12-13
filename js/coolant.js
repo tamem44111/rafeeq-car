@@ -38,3 +38,8 @@ export function engineCold(reading, nowMs) {
 }
 
 export const lowWarning = (s) => s.lowStreak >= 2;
+
+/** The check card: parked before the first move of a trip (never at a red light), not over the dua. */
+export function showCheckCard({ live, moving, tripMoved, duaShown, due, cold }) {
+  return !!(live && !moving && !tripMoved && !duaShown && due && cold);
+}

@@ -156,6 +156,7 @@ fieldset:disabled .file-btn { pointer-events: none; }
 .bar { grid-row: 1; } .gauges { grid-row: 2; } .foot { grid-row: 3; } .places { grid-row: 4; }
 .dua-card { grid-row: 2 / -1; grid-column: 1; position: relative; z-index: 2; min-height: 0; overflow: auto; margin: 6px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px 28px; border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb, var(--panel) 95%, transparent); text-align: center; }
 .dua-card p { margin: 0; }
+.warn-on .dua-card, .warn-on .check-card { grid-row: 2; } /* the warning line below stays in sight */
 .dua-title { color: var(--accent); font-size: 20px; }
 .dua-text { font-size: 32px; line-height: 1.8; } /* app.js fits it to the screen */
 .dua-meaning { color: var(--muted); font-size: 18px; max-width: 46em; }
