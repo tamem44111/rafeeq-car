@@ -1,6 +1,8 @@
 // One-off checks with the real OBD plug (plan Task 1). Every step is logged on screen;
-// "Copy report" gathers the answers for docs/spike-report.md. Read-only: only AT commands
-// and OBD modes 01, 09 and 22 are sent, never 04 (clear codes).
+// "Copy report" gathers the answers for docs/spike-report.md. Read-only: the app's own guard
+// (allowedCommand) refuses anything else, and 04 (clear codes) is never sent from here.
+
+import { allowedCommand } from './elm.js';
 
 const SERVICES = [0xFFF0, 0xFFE0, 0x18F0, 'e7810a71-73ae-499d-8c15-faa9aef0c3f2'];
 const PROPS = ['read', 'write', 'writeWithoutResponse', 'notify', 'indicate'];
@@ -82,6 +84,7 @@ async function write(text) {
 }
 
 function send(cmd, timeoutMs = 3000) {
+  if (!allowedCommand(cmd) || cmd === '04') return Promise.resolve({ raw: 'BLOCKED', timeout: false });
   buffer = '';
   const answer = new Promise((resolve) => {
     const timer = setTimeout(() => { waiting = null; resolve({ raw: buffer, timeout: true }); }, timeoutMs);
@@ -144,10 +147,10 @@ async function elm() {
   const m = odo.toUpperCase().match(/41\s*A6\s*([0-9A-F]{2})\s*([0-9A-F]{2})\s*([0-9A-F]{2})\s*([0-9A-F]{2})/);
   if (m) log('Odometer (01A6): ' + Math.round(parseInt(m.slice(1, 5).join(''), 16) / 10) + ' km');
   await ask('ATSH7E0');
-  report.checks.fordOdometer22DD01 = /62\s*DD\s*01/i.test(await ask('22DD01', 4000, { hide: true }));
+  report.checks.gearbox221E1C = /62\s*1E\s*1C/i.test(await ask('221E1C', 4000));
   await ask('ATSH7DF');
   await ask('ATRV');
-  log(`Odometer: 01A6 ${report.checks.odometer01A6 ? 'yes' : 'no'}, Ford 22DD01 ${report.checks.fordOdometer22DD01 ? 'yes' : 'no'}`);
+  log(`Odometer: 01A6 ${report.checks.odometer01A6 ? 'yes' : 'no'}; gearbox 221E1C ${report.checks.gearbox221E1C ? 'yes' : 'no'}`);
   log('Car readings done.');
 }
 

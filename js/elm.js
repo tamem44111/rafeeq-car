@@ -22,6 +22,7 @@ export class Elm {
     this.buffer = '';
     this.pending = null;
     this.queue = Promise.resolve();
+    this.headerDirty = false; // the plug may still be talking to one computer only (see gearTemp)
     this.isCan = true; // set by init(); every car sold since 2008 uses CAN
     this.protocol = null;
     this.supported = [];
@@ -43,7 +44,19 @@ export class Elm {
   /** Sends one command after the ones before it finish. Resolves with the raw answer up to '>'. */
   send(cmd, timeoutMs = this.timeoutMs) {
     if (!allowedCommand(cmd)) return Promise.reject(new Error('BLOCKED'));
-    const run = async () => {
+    return this.exclusive(async (ask) => {
+      const raw = await ask(cmd, timeoutMs);
+      if (cmd === 'ATZ') this.headerDirty = false; // a reset sets the header back too
+      return raw;
+    }, !cmd.startsWith('AT'));
+  }
+
+  /**
+   * Runs `fn` with the plug to itself: nothing else is sent until it finishes. `toCar`: the
+   * commands go to the car, so a header left on one computer is put back first.
+   */
+  exclusive(fn, toCar = true) {
+    const ask = async (cmd, timeoutMs = this.timeoutMs) => {
       if (this.settle) {
         const ms = this.settle;
         this.settle = 0;
@@ -51,12 +64,20 @@ export class Elm {
       }
       return this.ask(cmd, timeoutMs);
     };
+    const run = async () => {
+      if (toCar && this.headerDirty) {
+        await ask('ATSH7DF');
+        this.headerDirty = false;
+      }
+      return fn(ask);
+    };
     const result = this.queue.then(run, run);
     this.queue = result.catch(() => {});
     return result;
   }
 
-  ask(cmd, timeoutMs) {
+  ask(cmd, timeoutMs = this.timeoutMs) {
+    if (!allowedCommand(cmd)) return Promise.reject(new Error('BLOCKED'));
     return new Promise((resolve, reject) => {
       this.buffer = '';
       const timer = setTimeout(() => { this.pending = null; this.settle = this.settleMs; reject(new Error('TIMEOUT')); }, timeoutMs);
@@ -134,16 +155,23 @@ export class Elm {
    */
   async gearTemp() {
     if (!this.isCan) return null;
-    await this.send('ATSH7E0');
-    try {
-      const r = cleanResponse(await this.send('221E1C'));
-      if (!r.ok || r.bytes.length < 5 || r.bytes[0] !== 0x62 || r.bytes[1] !== 0x1E || r.bytes[2] !== 0x1C) return null;
-      const raw = r.bytes[3] * 256 + r.bytes[4];
-      const c = (raw >= 0x8000 ? raw - 0x10000 : raw) / 16;
-      return c >= -40 && c <= 180 ? Math.round(c) : null;
-    } finally {
-      await this.send('ATSH7DF').catch(() => {});
-    }
+    // One block: nothing else (say a Clear codes tap) can slip in while the header is changed.
+    return this.exclusive(async (ask) => {
+      this.headerDirty = true; // from the first try: a timed-out ATSH7E0 may still have been taken
+      try {
+        await ask('ATSH7E0');
+        const r = cleanResponse(await ask('221E1C'));
+        if (!r.ok || r.bytes.length < 5 || r.bytes[0] !== 0x62 || r.bytes[1] !== 0x1E || r.bytes[2] !== 0x1C) return null;
+        const raw = r.bytes[3] * 256 + r.bytes[4];
+        const c = (raw >= 0x8000 ? raw - 0x10000 : raw) / 16;
+        return c >= -40 && c <= 180 ? Math.round(c) : null;
+      } finally {
+        try {
+          await ask('ATSH7DF');
+          this.headerDirty = false;
+        } catch { /* tried again before the next request to the car */ }
+      }
+    }, false);
   }
 
   /** Mode 04. The screen only offers it while stopped, after a confirm. */

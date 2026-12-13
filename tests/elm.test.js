@@ -202,3 +202,49 @@ test('gearbox temperature is only asked on CAN cars', async () => {
   assert.equal(await elm.gearTemp(), null);
   assert.deepEqual(link.written, []);
 });
+
+test('read-only: the low-level ask is guarded too', async () => {
+  const link = new FakeLink({});
+  const elm = new Elm(link, { timeoutMs: 20 });
+  await assert.rejects(elm.ask('2E1E1C00', 20), /BLOCKED/);
+  assert.deepEqual(link.written, []);
+});
+
+test('gearbox temperature: nothing else reaches the car while the header is changed', async () => {
+  const link = new FakeLink({ ATSH7E0: OK, '221E1C': '62 1E 1C 05 40\r\r>', ATSH7DF: OK, '04': '44\r\r>' });
+  const elm = new Elm(link);
+  const gear = elm.gearTemp();
+  const clear = elm.clearDtcs(); // tapped at the same moment
+  assert.deepEqual(await Promise.all([gear, clear]), [84, true]);
+  assert.deepEqual(link.written, ['ATSH7E0\r', '221E1C\r', 'ATSH7DF\r', '04\r']);
+});
+
+test('gearbox temperature: a header change that timed out is still put back', async () => {
+  const link = new FakeLink({ ATSH7DF: OK }); // no answer to ATSH7E0, but the plug may have taken it
+  const elm = new Elm(link, { timeoutMs: 20, settleMs: 0 });
+  await assert.rejects(elm.gearTemp(), /TIMEOUT/);
+  assert.deepEqual(link.written, ['ATSH7E0\r', 'ATSH7DF\r']);
+});
+
+test('gearbox temperature: a failed put-back is tried again before the next request to the car', async () => {
+  const script = { ATSH7E0: OK, '221E1C': '62 1E 1C 05 40\r\r>', '010D': '41 0D 3C\r\r>', ATRV: '14.2V\r\r>' };
+  const link = new FakeLink(script);
+  const elm = new Elm(link, { timeoutMs: 20, settleMs: 0 });
+  assert.equal(await elm.gearTemp(), 84); // ATSH7DF went unanswered
+  script.ATSH7DF = OK;
+  await elm.send('ATRV'); // to the plug itself: the header does not matter
+  assert.equal(link.written.at(-1), 'ATRV\r');
+  await elm.send('010D');
+  assert.deepEqual(link.written.slice(-2), ['ATSH7DF\r', '010D\r']);
+  await elm.send('010D');
+  assert.deepEqual(link.written.slice(-2), ['010D\r', '010D\r']); // put back once is enough
+});
+
+test('read-only: the spike test page only sends allowed commands, and checks them too', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../js/spike.js', import.meta.url), 'utf8');
+  const literals = [...src.matchAll(/ask\('([^']+)'/g), ...src.matchAll(/\['(AT[^']*)'/g)].map((m) => m[1]);
+  assert.ok(literals.length >= 10);
+  for (const cmd of literals) assert.equal(allowedCommand(cmd), true, cmd);
+  assert.match(src, /allowedCommand\(cmd\)/); // send() refuses anything else, built at run time or not
+});

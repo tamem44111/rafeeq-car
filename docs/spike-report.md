@@ -8,7 +8,8 @@ Waiting for the plug. When it arrives: park, engine running, open
 
 - Screen on: wake lock / video method / Auto-Lock "Never" while driving
 - Sound: beep + voice / beep only / visual only
-- Send km to AutoCare: shown automatically if the car answers 01A6 (Ford 22DD01: not used unless it answers)
+- Send km to AutoCare: shown automatically if the car answers 01A6
+- Gearbox temperature: the spike also asks Ford's 221E1C (the app shows a Gearbox tile only if the car answers)
 - Open without signal: service worker yes / no
 
 ## Report
